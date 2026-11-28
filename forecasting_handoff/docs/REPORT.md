@@ -37,7 +37,7 @@ Histogram gradient boosting and XGBoost were within 0.20 minutes of ExtraTrees o
 
 ## 2. Feature ablation
 
-Each row refits the same ExtraTrees configuration on the same splits using the indicated feature set.
+To measure the contribution of each feature block, we refit the seed-498 ExtraTrees model for each of the three targets. All five fits per target use the same donors, 123 validation cutoffs and 265 test cutoffs across targets, and identical labels on matching dates. The full model has 24 inputs. Removing the 12 clock-phase terms leaves 12 inputs, removing the five duration terms leaves 19, and adding the 32 physiology summaries gives 56.
 
 | Inputs | Validation MAE (min) | Test MAE (min) |
 |---|---:|---:|
@@ -51,14 +51,14 @@ Moving from 9 to 24 schedule features lowered test MAE by **0.90 minutes**. Remo
 
 ## 3. History length, missing values, and parameter sensitivity
 
-The forecast horizon remains seven days. The original policy requires at least five observed nights in the last seven days and ten in the last fourteen. The single-lookback alternatives apply the corresponding minimum independently. The filling policy carries forward the previous observation for at most one consecutive missing night and permits one fewer observed night per input window, while retaining the original minimum counts after filling. All labels still require at least five actual future nights. The 265 shared dates isolate forecast error from changes in coverage.
+We varied one tree parameter at a time and refit the model for each alternative history policy. The forecast horizon remains seven days. The original policy requires at least five observed nights in the last seven days and ten in the last fourteen. The single-lookback alternatives apply the corresponding minimum independently. The filling policy carries forward the previous observation for at most one consecutive missing night and permits one fewer observed night per input window, while retaining the original minimum counts after filling. All labels still require at least five actual future nights. The 265 shared dates isolate forecast error from changes in coverage.
 
-| Input policy | Shared-date MAE (min) | All eligible windows | All-date MAE (min) |
-|---|---:|---:|---:|
-| **7- and 14-day history, observed nights** | **12.93** | 265 | **12.93** |
-| 7-day history only | 13.26 | 265 | 13.26 |
-| 14-day history only | 13.14 | 273 | 15.21 |
-| 7- and 14-day history, past-only filling | 13.06 | 273 | 15.23 |
+| Input policy | Validation MAE (min) | Shared-date MAE (min) | All eligible windows | All-date MAE (min) |
+|---|---:|---:|---:|---:|
+| **7- and 14-day history, observed nights** | 15.29 | **12.93** | 265 | **12.93** |
+| 7-day history only | 16.08 | 13.26 | 265 | 13.26 |
+| 14-day history only | 15.20 | 13.14 | 273 | 15.21 |
+| 7- and 14-day history, past-only filling | 15.47 | 13.06 | 273 | 15.23 |
 
 The longer-only and filling policies both added eight windows, about **3%** more coverage. Each was slightly worse on the shared dates and had higher MAE across all dates it served. For the weekly report, the observed-night policy sets a defensible minimum for issuing a forecast.
 
@@ -74,6 +74,8 @@ The frozen model stayed within **0.34 minutes** of every tested setting. A six-w
 
 ## 4. Training pool and robustness
 
+We tested how donor availability and outcome completeness affect the frozen forecast. For each condition, we compare the model and the personal historical median on the same target dates. MAE gives each of the three target records equal weight.
+
 | Test or training condition | Test windows | ExtraTrees MAE (min) | Matched median MAE (min) |
 |---|---:|---:|---:|
 | Original rolling evaluation | 265 | 12.93 | 14.63 |
@@ -81,10 +83,34 @@ The frozen model stayed within **0.34 minutes** of every tested setting. A six-w
 | Two additional Oura streams used for training only | 265 | 13.18 | 14.63 |
 | Reports issued on Sundays | 39 | 11.50 | 14.07 |
 | Future week has seven actual nights | 207 | 8.16 | 8.91 |
+| Future week has five or six actual nights | 58 | 17.56 | 19.13 |
 
 The wider Oura pool admitted two streams that could supply fit windows but had too few validation windows for the original full evaluation. This raised the donor count from seven to nine per target and increased MAE by **0.24 minutes**. In the earlier strictly chronological Fitbit experiment, only Own Oura could use the later Fitbit records. Its MAE rose from **11.28 to 11.67** after adding 132 night-filtered windows and to **12.49** after adding 1,613 windows with a wider time-of-day rule. The Fitbit timing fields came from the project’s preprocessed table and lacked timezone offsets.
 
 An exploratory paired bootstrap resampled 14-day calendar blocks independently within each of the three fixed records. Its 95% interval for the mean gain over the personal median was **0.45 to 3.61 minutes**. The complete-future-week subset still improved on average, but the model was worse than the median for sleep-2.csv on that subset (8.19 vs 6.79 minutes, 16 windows). The bootstrap captures variation across time blocks within these records. It does not estimate how results vary across new participants.
+
+### Paired uncertainty across calendar blocks
+
+We resampled calendar blocks with replacement within each record 10,000 times, recomputing the equal-record mean difference in absolute error per draw. Positive values denote minutes saved by ExtraTrees. The intervals describe variability over time within these three records with the fitted models held fixed.
+
+| Comparator | Mean gain (min) | 7-day blocks, 95% interval | 14-day blocks, 95% interval | 28-day blocks, 95% interval |
+|---|---:|---:|---:|---:|
+| Personal historical median | 1.69 | 0.52 to 3.12 | 0.45 to 3.61 | 0.36 to 5.75 |
+| Histogram gradient boosting | 0.18 | −1.34 to 1.38 | −1.40 to 1.31 | −3.02 to 1.21 |
+
+The gain over the personal median remained positive across block sizes. All three intervals for the comparison with histogram gradient boosting included zero.
+
+### Missing observed input nights
+
+Starting from the 265 eligible test cutoffs, we removed observations from the most recent seven calendar days. We held the fitted model, normalization, future labels and minimum history requirements fixed. For random removal we enumerated every equally likely mask at each cutoff and averaged absolute errors across masks before averaging across cutoffs within each record.
+
+| Input removed | Eligible cutoffs | Masked MAE (min) | Clean MAE on the same cutoffs (min) | All-cutoff MAE with median fallback (min) |
+|---|---:|---:|---:|---:|
+| Most recent observed night | 243/265 (91.7%) | 10.95 | 11.31 | 13.14 |
+| One random observed night | 243/265 (91.7%) | 10.99 | 11.31 | 13.15 |
+| Two random observed nights | 204/265 (77.0%) | 9.16 | 9.42 | 13.35 |
+
+Coverage fell most for sleep-2.csv, where only 15 of 47 cutoffs remained eligible after removing two nights. The last column assigns the training-period personal median to ineligible cutoffs and scores all 265 original cutoffs. All three fallback errors exceeded the clean all-cutoff MAE of 12.93 minutes. The smaller error on the surviving two-night-removal subset reflects a different mix of dates.
 
 ## Weekly reporting
 
