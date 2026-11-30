@@ -91,6 +91,7 @@ def main():
 
     other = other_table(matched, metrics)
     if len(other):
+        other.to_csv(args.run/'summary_other.csv', index=False)
         text = ('## Ablation, sensitivity and robustness vs. frozen ExtraTrees (test, minutes)\n\n'
                 'Negative delta = better than the reference on the same dates.\n\n' + markdown(other) + '\n')
         (args.run/'summary_other.md').write_text(text, encoding='utf-8')
