@@ -119,3 +119,5 @@ The primary weekly output is the predicted variability in minutes, accompanied b
 ## Reproducibility
 
 See the [module README](../README.md) for the shared data contract and commands. The model comparison, feature ablation, and sensitivity runs use the original Oura splits. The weekly direction and Fitbit figures summarize separate research analyses.
+
+The [experiment results index](../results/README.md) links sections 1–4 to the saved predictions, matched-window comparisons and robustness tables.

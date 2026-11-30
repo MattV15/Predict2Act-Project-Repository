@@ -71,3 +71,5 @@ Choose the `--study` option for your workstream and use a distinct output direct
 - Each experiment writes `predictions.csv`, `metrics_by_target.csv`, `metrics.csv`, and `matched_metrics.csv`. Use the latter for paired accuracy versus ExtraTrees when a policy changes eligible dates. Compare window counts separately. The study-wide MAE gives each target record equal weight.
 
 The prediction runner expects labeled historical windows for evaluation. A live reporting feature would need an inference entry point that constructs the same past-only features without requiring future labels.
+
+Browse the [saved predictions, metrics and robustness tables](results/README.md) for the report and the five-seed model comparison.

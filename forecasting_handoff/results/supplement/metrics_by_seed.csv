@@ -1,0 +1,265 @@
+section,method,seed,period,source,mae,windows
+ablation,Remove clock phase,498,test,own_oura,11.8260030403967,158
+ablation,Remove clock phase,498,test,sleep-2.csv,21.776886259070153,47
+ablation,Remove clock phase,498,test,sleep-5.csv,7.198663819534259,60
+ablation,Remove clock phase,498,validation,own_oura,14.516638231917407,84
+ablation,Remove clock phase,498,validation,sleep-2.csv,9.661005397264885,11
+ablation,Remove clock phase,498,validation,sleep-5.csv,25.44376082173295,28
+ablation,Remove duration,498,test,own_oura,11.246589016798506,158
+ablation,Remove duration,498,test,sleep-2.csv,21.033024694258906,47
+ablation,Remove duration,498,test,sleep-5.csv,6.83193802626711,60
+ablation,Remove duration,498,validation,own_oura,14.633802889585782,84
+ablation,Remove duration,498,validation,sleep-2.csv,6.068614573861454,11
+ablation,Remove duration,498,validation,sleep-5.csv,25.449444648425303,28
+ablation,expanded_all,498,test,own_oura,11.62752356644294,158
+ablation,expanded_all,498,test,sleep-2.csv,26.172272211551327,47
+ablation,expanded_all,498,test,sleep-5.csv,6.929231492026712,60
+ablation,expanded_all,498,validation,own_oura,14.72144225687063,84
+ablation,expanded_all,498,validation,sleep-2.csv,13.49296741452032,11
+ablation,expanded_all,498,validation,sleep-5.csv,26.172674423786752,28
+ablation,schedule,498,test,own_oura,11.9373262098323,158
+ablation,schedule,498,test,sleep-2.csv,22.55163395013897,47
+ablation,schedule,498,test,sleep-5.csv,7.009820888321613,60
+ablation,schedule,498,validation,own_oura,14.474853701956576,84
+ablation,schedule,498,validation,sleep-2.csv,6.831625087698523,11
+ablation,schedule,498,validation,sleep-5.csv,25.45733775666189,28
+history,14,498,test,own_oura,11.213100847622089,158
+history,14,498,test,sleep-2.csv,27.38201046625922,55
+history,14,498,test,sleep-5.csv,7.044313613912262,60
+history,14,498,validation,own_oura,14.287332839465304,84
+history,14,498,validation,sleep-2.csv,6.7331467291182125,11
+history,14,498,validation,sleep-5.csv,24.58659535289059,28
+history,7,498,test,own_oura,11.794873800361799,158
+history,7,498,test,sleep-2.csv,21.360693717977355,47
+history,7,498,test,sleep-5.csv,6.616566380450661,60
+history,7,498,validation,own_oura,15.690058934443858,84
+history,7,498,validation,sleep-2.csv,6.822404737556473,11
+history,7,498,validation,sleep-5.csv,25.722375813029327,28
+missing,fill,498,test,own_oura,11.023144065577819,158
+missing,fill,498,test,sleep-2.csv,27.975262409614643,55
+missing,fill,498,test,sleep-5.csv,6.695341961356577,60
+missing,fill,498,validation,own_oura,14.10604593694828,84
+missing,fill,498,validation,sleep-2.csv,7.508384847982504,11
+missing,fill,498,validation,sleep-5.csv,24.803484944107595,28
+models,ExtraTrees,498,test,own_oura,11.282088184670803,158
+models,ExtraTrees,498,test,sleep-2.csv,20.783031052660615,47
+models,ExtraTrees,498,test,sleep-5.csv,6.731838553084597,60
+models,ExtraTrees,498,validation,own_oura,14.200306018858923,84
+models,ExtraTrees,498,validation,sleep-2.csv,6.193087945080297,11
+models,ExtraTrees,498,validation,sleep-5.csv,25.467045245234317,28
+models,Histogram gradient boosting,498,test,own_oura,11.430926617559075,158
+models,Histogram gradient boosting,498,test,sleep-2.csv,20.47690624972395,47
+models,Histogram gradient boosting,498,test,sleep-5.csv,7.416505359128002,60
+models,Histogram gradient boosting,498,validation,own_oura,14.55419736841171,84
+models,Histogram gradient boosting,498,validation,sleep-2.csv,6.372660766758321,11
+models,Histogram gradient boosting,498,validation,sleep-5.csv,26.093601243018757,28
+models,KNN (k=15),498,test,own_oura,10.500343424935464,158
+models,KNN (k=15),498,test,sleep-2.csv,20.314321599261977,47
+models,KNN (k=15),498,test,sleep-5.csv,7.581318601456848,60
+models,KNN (k=15),498,validation,own_oura,16.324160308610324,84
+models,KNN (k=15),498,validation,sleep-2.csv,10.695026946136833,11
+models,KNN (k=15),498,validation,sleep-5.csv,25.31754963164463,28
+models,KNN (k=30),498,test,own_oura,11.278358393176743,158
+models,KNN (k=30),498,test,sleep-2.csv,19.45646069480925,47
+models,KNN (k=30),498,test,sleep-5.csv,7.4063701077773585,60
+models,KNN (k=30),498,validation,own_oura,15.60270153050566,84
+models,KNN (k=30),498,validation,sleep-2.csv,9.106937108542219,11
+models,KNN (k=30),498,validation,sleep-5.csv,25.05284569804005,28
+models,KNN (k=60),498,test,own_oura,11.604818050618446,158
+models,KNN (k=60),498,test,sleep-2.csv,21.101536589614387,47
+models,KNN (k=60),498,test,sleep-5.csv,6.90083018965157,60
+models,KNN (k=60),498,validation,own_oura,14.779289956750093,84
+models,KNN (k=60),498,validation,sleep-2.csv,7.090171585055788,11
+models,KNN (k=60),498,validation,sleep-5.csv,25.03187247586333,28
+models,Kernel ridge RBF (alpha=1),498,test,own_oura,11.971407825804155,158
+models,Kernel ridge RBF (alpha=1),498,test,sleep-2.csv,21.13840102396042,47
+models,Kernel ridge RBF (alpha=1),498,test,sleep-5.csv,7.027968290688039,60
+models,Kernel ridge RBF (alpha=1),498,validation,own_oura,15.301481308211013,84
+models,Kernel ridge RBF (alpha=1),498,validation,sleep-2.csv,9.670150841169525,11
+models,Kernel ridge RBF (alpha=1),498,validation,sleep-5.csv,25.453052109931928,28
+models,Kernel ridge RBF (alpha=10),498,test,own_oura,12.313620417699394,158
+models,Kernel ridge RBF (alpha=10),498,test,sleep-2.csv,21.901836707739733,47
+models,Kernel ridge RBF (alpha=10),498,test,sleep-5.csv,6.936395542477622,60
+models,Kernel ridge RBF (alpha=10),498,validation,own_oura,14.840010129268846,84
+models,Kernel ridge RBF (alpha=10),498,validation,sleep-2.csv,7.502776924895183,11
+models,Kernel ridge RBF (alpha=10),498,validation,sleep-5.csv,25.266771213802237,28
+models,Kernel ridge RBF (alpha=100),498,test,own_oura,13.174001478523396,158
+models,Kernel ridge RBF (alpha=100),498,test,sleep-2.csv,22.560017760835937,47
+models,Kernel ridge RBF (alpha=100),498,test,sleep-5.csv,7.517790741934834,60
+models,Kernel ridge RBF (alpha=100),498,validation,own_oura,15.491661957300591,84
+models,Kernel ridge RBF (alpha=100),498,validation,sleep-2.csv,6.107409412602167,11
+models,Kernel ridge RBF (alpha=100),498,validation,sleep-5.csv,25.24042726288193,28
+models,Lasso (alpha=0.01),498,test,own_oura,11.836188120570773,158
+models,Lasso (alpha=0.01),498,test,sleep-2.csv,20.928154552345298,47
+models,Lasso (alpha=0.01),498,test,sleep-5.csv,7.766511297460759,60
+models,Lasso (alpha=0.01),498,validation,own_oura,15.179696432973467,84
+models,Lasso (alpha=0.01),498,validation,sleep-2.csv,8.987949761619207,11
+models,Lasso (alpha=0.01),498,validation,sleep-5.csv,24.657615676471682,28
+models,Lasso (alpha=0.05),498,test,own_oura,11.951140847059822,158
+models,Lasso (alpha=0.05),498,test,sleep-2.csv,21.68664981793838,47
+models,Lasso (alpha=0.05),498,test,sleep-5.csv,7.442167491412926,60
+models,Lasso (alpha=0.05),498,validation,own_oura,15.502955222524903,84
+models,Lasso (alpha=0.05),498,validation,sleep-2.csv,6.521742107505261,11
+models,Lasso (alpha=0.05),498,validation,sleep-5.csv,25.370824873152532,28
+models,Lasso (alpha=0.1),498,test,own_oura,12.543116011803367,158
+models,Lasso (alpha=0.1),498,test,sleep-2.csv,21.934358082588712,47
+models,Lasso (alpha=0.1),498,test,sleep-5.csv,7.386575846422678,60
+models,Lasso (alpha=0.1),498,validation,own_oura,15.685646478062191,84
+models,Lasso (alpha=0.1),498,validation,sleep-2.csv,6.152114385090642,11
+models,Lasso (alpha=0.1),498,validation,sleep-5.csv,25.50135609429083,28
+models,Linear regression,498,test,own_oura,12.29523977959454,158
+models,Linear regression,498,test,sleep-2.csv,20.357603783538586,47
+models,Linear regression,498,test,sleep-5.csv,8.001906174594696,60
+models,Linear regression,498,validation,own_oura,15.527923490971272,84
+models,Linear regression,498,validation,sleep-2.csv,11.262053548416592,11
+models,Linear regression,498,validation,sleep-5.csv,25.0198282901718,28
+models,"MLP (hidden=16, alpha=1)",498,test,own_oura,12.304754302445359,158
+models,"MLP (hidden=16, alpha=1)",498,test,sleep-2.csv,44.42201546687749,47
+models,"MLP (hidden=16, alpha=1)",498,test,sleep-5.csv,10.3420803779915,60
+models,"MLP (hidden=16, alpha=1)",498,validation,own_oura,14.878070691279204,84
+models,"MLP (hidden=16, alpha=1)",498,validation,sleep-2.csv,17.390838189864613,11
+models,"MLP (hidden=16, alpha=1)",498,validation,sleep-5.csv,27.26341426110192,28
+models,"MLP (hidden=16, alpha=10)",498,test,own_oura,11.799037081522854,158
+models,"MLP (hidden=16, alpha=10)",498,test,sleep-2.csv,21.742595961130693,47
+models,"MLP (hidden=16, alpha=10)",498,test,sleep-5.csv,7.1570166998041636,60
+models,"MLP (hidden=16, alpha=10)",498,validation,own_oura,15.044136059694939,84
+models,"MLP (hidden=16, alpha=10)",498,validation,sleep-2.csv,14.759929064308057,11
+models,"MLP (hidden=16, alpha=10)",498,validation,sleep-5.csv,26.528579447125104,28
+models,"MLP (hidden=16, alpha=30)",498,test,own_oura,12.252033279789277,158
+models,"MLP (hidden=16, alpha=30)",498,test,sleep-2.csv,21.703718450081887,47
+models,"MLP (hidden=16, alpha=30)",498,test,sleep-5.csv,6.961286296344592,60
+models,"MLP (hidden=16, alpha=30)",498,validation,own_oura,15.649764610093515,84
+models,"MLP (hidden=16, alpha=30)",498,validation,sleep-2.csv,6.725325966134587,11
+models,"MLP (hidden=16, alpha=30)",498,validation,sleep-5.csv,25.640313293364592,28
+models,"MLP (hidden=32-16, alpha=1)",498,test,own_oura,14.032215323433665,158
+models,"MLP (hidden=32-16, alpha=1)",498,test,sleep-2.csv,32.61416936509318,47
+models,"MLP (hidden=32-16, alpha=1)",498,test,sleep-5.csv,9.096142862607925,60
+models,"MLP (hidden=32-16, alpha=1)",498,validation,own_oura,16.614428190022927,84
+models,"MLP (hidden=32-16, alpha=1)",498,validation,sleep-2.csv,24.78508214564184,11
+models,"MLP (hidden=32-16, alpha=1)",498,validation,sleep-5.csv,24.744501170995886,28
+models,"MLP (hidden=32-16, alpha=10)",498,test,own_oura,12.77432748929332,158
+models,"MLP (hidden=32-16, alpha=10)",498,test,sleep-2.csv,20.025558930431185,47
+models,"MLP (hidden=32-16, alpha=10)",498,test,sleep-5.csv,6.929039959908342,60
+models,"MLP (hidden=32-16, alpha=10)",498,validation,own_oura,15.817450489432925,84
+models,"MLP (hidden=32-16, alpha=10)",498,validation,sleep-2.csv,9.608098001943874,11
+models,"MLP (hidden=32-16, alpha=10)",498,validation,sleep-5.csv,25.884130729842123,28
+models,"MLP (hidden=32-16, alpha=30)",498,test,own_oura,12.802032860187522,158
+models,"MLP (hidden=32-16, alpha=30)",498,test,sleep-2.csv,22.902144193374948,47
+models,"MLP (hidden=32-16, alpha=30)",498,test,sleep-5.csv,7.395297995423623,60
+models,"MLP (hidden=32-16, alpha=30)",498,validation,own_oura,15.814055394201162,84
+models,"MLP (hidden=32-16, alpha=30)",498,validation,sleep-2.csv,5.972368302946825,11
+models,"MLP (hidden=32-16, alpha=30)",498,validation,sleep-5.csv,25.490935869330627,28
+models,Personal median,498,test,own_oura,13.639323756732313,158
+models,Personal median,498,test,sleep-2.csv,22.516714262454794,47
+models,Personal median,498,test,sleep-5.csv,7.719498242883576,60
+models,Personal median,498,validation,own_oura,15.617298879344096,84
+models,Personal median,498,validation,sleep-2.csv,5.819037076100451,11
+models,Personal median,498,validation,sleep-5.csv,25.152434300165684,28
+models,Random Forest,498,test,own_oura,11.49113642116399,158
+models,Random Forest,498,test,sleep-2.csv,21.172942914634785,47
+models,Random Forest,498,test,sleep-5.csv,6.948156833428512,60
+models,Random Forest,498,validation,own_oura,14.499413709869941,84
+models,Random Forest,498,validation,sleep-2.csv,16.41147597017207,11
+models,Random Forest,498,validation,sleep-5.csv,25.585519448420957,28
+models,Recent 4-week median,498,test,own_oura,12.250600110148566,158
+models,Recent 4-week median,498,test,sleep-2.csv,24.67852692402437,47
+models,Recent 4-week median,498,test,sleep-5.csv,9.067351981059838,60
+models,Recent 4-week median,498,validation,own_oura,18.222418888053053,84
+models,Recent 4-week median,498,validation,sleep-2.csv,9.891693279797066,11
+models,Recent 4-week median,498,validation,sleep-5.csv,28.01845190832845,28
+models,Reuse last 14-day score,498,test,own_oura,13.478885688120828,158
+models,Reuse last 14-day score,498,test,sleep-2.csv,42.86413724199222,47
+models,Reuse last 14-day score,498,test,sleep-5.csv,10.137584542480688,60
+models,Reuse last 14-day score,498,validation,own_oura,19.393506447353687,84
+models,Reuse last 14-day score,498,validation,sleep-2.csv,13.814737147603745,11
+models,Reuse last 14-day score,498,validation,sleep-5.csv,37.679995081386906,28
+models,Reuse last 7-day score,498,test,own_oura,15.203287664999236,158
+models,Reuse last 7-day score,498,test,sleep-2.csv,34.53307441907502,47
+models,Reuse last 7-day score,498,test,sleep-5.csv,11.90303309022495,60
+models,Reuse last 7-day score,498,validation,own_oura,18.66635518636651,84
+models,Reuse last 7-day score,498,validation,sleep-2.csv,13.42392625250351,11
+models,Reuse last 7-day score,498,validation,sleep-5.csv,41.348925044298696,28
+models,Ridge (alpha=1),498,test,own_oura,12.321280563342624,158
+models,Ridge (alpha=1),498,test,sleep-2.csv,20.219660120572147,47
+models,Ridge (alpha=1),498,test,sleep-5.csv,7.970249484434904,60
+models,Ridge (alpha=1),498,validation,own_oura,15.47100017123361,84
+models,Ridge (alpha=1),498,validation,sleep-2.csv,11.097609822268183,11
+models,Ridge (alpha=1),498,validation,sleep-5.csv,25.00355449499863,28
+models,Ridge (alpha=10),498,test,own_oura,12.306728363565325,158
+models,Ridge (alpha=10),498,test,sleep-2.csv,19.607653143306713,47
+models,Ridge (alpha=10),498,test,sleep-5.csv,7.793539384443509,60
+models,Ridge (alpha=10),498,validation,own_oura,15.24293092816929,84
+models,Ridge (alpha=10),498,validation,sleep-2.csv,10.28969549819837,11
+models,Ridge (alpha=10),498,validation,sleep-5.csv,24.889625710856716,28
+models,Ridge (alpha=100),498,test,own_oura,11.849205849989186,158
+models,Ridge (alpha=100),498,test,sleep-2.csv,20.20032950323563,47
+models,Ridge (alpha=100),498,test,sleep-5.csv,7.498477125972486,60
+models,Ridge (alpha=100),498,validation,own_oura,15.027730522718068,84
+models,Ridge (alpha=100),498,validation,sleep-2.csv,8.970970664486952,11
+models,Ridge (alpha=100),498,validation,sleep-5.csv,24.865540971688393,28
+models,SVR RBF (C=0.3),498,test,own_oura,11.8474756840828,158
+models,SVR RBF (C=0.3),498,test,sleep-2.csv,21.53122705718927,47
+models,SVR RBF (C=0.3),498,test,sleep-5.csv,7.2303703362559055,60
+models,SVR RBF (C=0.3),498,validation,own_oura,15.154588514042032,84
+models,SVR RBF (C=0.3),498,validation,sleep-2.csv,8.802279088536881,11
+models,SVR RBF (C=0.3),498,validation,sleep-5.csv,25.27402583072879,28
+models,SVR RBF (C=1),498,test,own_oura,11.552231307781845,158
+models,SVR RBF (C=1),498,test,sleep-2.csv,21.615530352829513,47
+models,SVR RBF (C=1),498,test,sleep-5.csv,7.2590547543518165,60
+models,SVR RBF (C=1),498,validation,own_oura,15.640643372364439,84
+models,SVR RBF (C=1),498,validation,sleep-2.csv,8.744281773034647,11
+models,SVR RBF (C=1),498,validation,sleep-5.csv,25.705450280046332,28
+models,SVR RBF (C=3),498,test,own_oura,11.321884178494532,158
+models,SVR RBF (C=3),498,test,sleep-2.csv,22.14480928203908,47
+models,SVR RBF (C=3),498,test,sleep-5.csv,7.257777453628493,60
+models,SVR RBF (C=3),498,validation,own_oura,15.826797227676929,84
+models,SVR RBF (C=3),498,validation,sleep-2.csv,14.858710846696857,11
+models,SVR RBF (C=3),498,validation,sleep-5.csv,25.88955343844253,28
+models,XGBoost (depth=2),498,test,own_oura,12.608801000351638,158
+models,XGBoost (depth=2),498,test,sleep-2.csv,19.132229853722958,47
+models,XGBoost (depth=2),498,test,sleep-5.csv,7.62498870341385,60
+models,XGBoost (depth=2),498,validation,own_oura,14.552549008274392,84
+models,XGBoost (depth=2),498,validation,sleep-2.csv,12.629068598567303,11
+models,XGBoost (depth=2),498,validation,sleep-5.csv,25.246524653248702,28
+models,XGBoost (depth=4),498,test,own_oura,12.669795891474974,158
+models,XGBoost (depth=4),498,test,sleep-2.csv,19.891354043103856,47
+models,XGBoost (depth=4),498,test,sleep-5.csv,7.532091828026294,60
+models,XGBoost (depth=4),498,validation,own_oura,14.45792406132452,84
+models,XGBoost (depth=4),498,validation,sleep-2.csv,17.197803547852637,11
+models,XGBoost (depth=4),498,validation,sleep-5.csv,25.854981537360377,28
+parameter,"Depth 3, leaf 12",498,test,own_oura,11.472884441646624,158
+parameter,"Depth 3, leaf 12",498,test,sleep-2.csv,21.435344623713142,47
+parameter,"Depth 3, leaf 12",498,test,sleep-5.csv,6.906959120661637,60
+parameter,"Depth 3, leaf 12",498,validation,own_oura,14.632624008597293,84
+parameter,"Depth 3, leaf 12",498,validation,sleep-2.csv,6.022638465572695,11
+parameter,"Depth 3, leaf 12",498,validation,sleep-5.csv,25.481120184176213,28
+parameter,"Depth 5, leaf 24",498,test,own_oura,11.509470168598723,158
+parameter,"Depth 5, leaf 24",498,test,sleep-2.csv,21.300558273201364,47
+parameter,"Depth 5, leaf 24",498,test,sleep-5.csv,6.715110455038944,60
+parameter,"Depth 5, leaf 24",498,validation,own_oura,14.418429844050578,84
+parameter,"Depth 5, leaf 24",498,validation,sleep-2.csv,6.222484095508273,11
+parameter,"Depth 5, leaf 24",498,validation,sleep-5.csv,25.496908993997938,28
+parameter,"Depth 5, leaf 6",498,test,own_oura,11.429821019089864,158
+parameter,"Depth 5, leaf 6",498,test,sleep-2.csv,20.604595372445797,47
+parameter,"Depth 5, leaf 6",498,test,sleep-5.csv,6.836134300270455,60
+parameter,"Depth 5, leaf 6",498,validation,own_oura,14.348689599585176,84
+parameter,"Depth 5, leaf 6",498,validation,sleep-2.csv,6.005891917903167,11
+parameter,"Depth 5, leaf 6",498,validation,sleep-5.csv,25.495721138931803,28
+parameter,"Depth 8, leaf 12",498,test,own_oura,11.065461082986026,158
+parameter,"Depth 8, leaf 12",498,test,sleep-2.csv,20.889249273717432,47
+parameter,"Depth 8, leaf 12",498,test,sleep-5.csv,6.843970440850285,60
+parameter,"Depth 8, leaf 12",498,validation,own_oura,14.166477697550565,84
+parameter,"Depth 8, leaf 12",498,validation,sleep-2.csv,6.53757139658019,11
+parameter,"Depth 8, leaf 12",498,validation,sleep-5.csv,25.657894514798503,28
+pool,asof,498,test,own_oura,11.282088184670803,158
+pool,asof,498,test,sleep-2.csv,21.923066156944166,47
+pool,asof,498,test,sleep-5.csv,7.692753744912368,60
+pool,asof,498,validation,own_oura,14.200306018858923,84
+pool,asof,498,validation,sleep-2.csv,6.727614933928109,11
+pool,asof,498,validation,sleep-5.csv,26.280924592828097,28
+pool,wider,498,test,own_oura,11.94964707757213,158
+pool,wider,498,test,sleep-2.csv,20.806128724857203,47
+pool,wider,498,test,sleep-5.csv,6.770241806949091,60
+pool,wider,498,validation,own_oura,14.703369662677423,84
+pool,wider,498,validation,sleep-2.csv,7.287712544516842,11
+pool,wider,498,validation,sleep-5.csv,25.359373346303112,28
