@@ -80,11 +80,17 @@ def summarize(predictions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--modeling', type=Path, required=True, help='Matt’s modeling_dataset.csv')
+    parser.add_argument('--targets-from', type=Path, help='Select evaluation records from top3_study selection.csv')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     nightly, manifest = load_matt_study(args.modeling)
     original = manifest.index[manifest.status.eq('included')]
     targets = manifest.index[manifest.is_target.eq(1)]
+    if args.targets_from:
+        selection = pd.read_csv(args.targets_from).query('selected')
+        if selection.empty or not set(selection.source) <= set(targets):
+            parser.error('The selection must contain eligible test records.')
+        targets = pd.Index(selection.source)
     predictions, coverage = run(nightly, manifest, original, targets)
     predictions['absolute_error'] = (predictions.prediction - predictions[Y]).abs()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -110,7 +116,7 @@ def main():
         matched_mae=('mae', 'mean'), matched_windows=('windows', 'sum'))
     all_metrics.join(matched_metrics).to_csv(args.output / 'horizon.csv')
 
-    histories = [predictions.query("horizon == 7 and method == 'Full method'").assign(method='7+14')]
+    histories = [predictions.query("horizon == 7 and source in @targets and method == 'Full method'").assign(method='7+14')]
     for policy, columns in [('7', cols7), ('14', cols14)]:
         frames = {}
         for source, nights in nightly.groupby('source'):
