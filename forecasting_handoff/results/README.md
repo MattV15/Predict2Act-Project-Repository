@@ -39,3 +39,24 @@ python -m forecasting.summarize --run runs/models-five-seeds
 | Performance by evaluation condition and target record | [robustness.csv](supplement/robustness/robustness.csv) |
 | Paired calendar-block bootstrap intervals | [paired_block_bootstrap.csv](supplement/robustness/paired_block_bootstrap.csv) |
 | Missing-night coverage and errors, summarized and by forecast cutoff | [missing_night_summary.csv](supplement/robustness/missing_night_summary.csv), [missing_night_by_cutoff.csv](supplement/robustness/missing_night_by_cutoff.csv) |
+
+## 19-person pool (Matt's modeling dataset)
+
+[`pool20/`](pool20/) repeats both runs on the wider pool built by
+[`from_modeling_dataset.py`](../forecasting/from_modeling_dataset.py): 19 people, 3,929 real nights,
+13 eligible donors, same three test people and dates. Rules, findings and open issues are in
+[POOL20.md](../docs/POOL20.md). The headline report still uses the 10-person study above.
+
+| Evidence | Files |
+|---|---|
+| Full study at seed 498, with training-period predictions | [pool20/supplement/](pool20/supplement/), incl. [train_vs_test.csv](pool20/supplement/train_vs_test.csv) and [train_predictions.csv](pool20/supplement/train_predictions.csv) |
+| Five-seed model comparison | [pool20/models-five-seeds/](pool20/models-five-seeds/) |
+
+```sh
+python -m forecasting.from_modeling_dataset --modeling data/study/modeling_dataset.csv --old-study data/study --output data/pool20
+python -m forecasting.experiments --study all --data data/pool20 --output runs/pool20-all --save-train
+python -m forecasting.experiments --study models --seeds 5 --data data/pool20 --output runs/pool20-seeds
+python -m forecasting.summarize --run runs/pool20-all
+python -m forecasting.summarize --run runs/pool20-seeds
+python -m forecasting.robustness --data data/pool20 --run runs/pool20-all --output runs/pool20-all/robustness
+```
