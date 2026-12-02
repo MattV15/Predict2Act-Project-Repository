@@ -15,6 +15,8 @@ from forecasting.windows import make_expanded
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--modeling', required=True, type=Path)
+    parser.add_argument('--expanded-input-only', action='store_true',
+                        help='Export input for all eligible test records and skip the primary ablation run.')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     nights, manifest = load_matt_study(args.modeling)
@@ -31,8 +33,13 @@ def main():
     study = args.output / 'input'
     study.mkdir(exist_ok=True)
     usable = manifest.weekly_fit_windows.gt(0) | manifest.weekly_test_windows.gt(0)
-    manifest.loc[usable].assign(is_target=lambda m: m.index.isin(targets).astype(int)).to_csv(study / 'splits.csv')
+    evaluation = manifest.loc[usable].copy()
+    if not args.expanded_input_only:
+        evaluation['is_target'] = evaluation.index.isin(targets).astype(int)
+    evaluation.to_csv(study / 'splits.csv')
     nights[nights.source.isin(manifest.index[usable])].to_csv(study / 'nightly.csv', index=False)
+    if args.expanded_input_only:
+        return
     included = manifest.query("status == 'included'").index
     windows = {key: split(make_expanded(frame), key, manifest)
                for key, frame in nights.groupby('source') if key in included}

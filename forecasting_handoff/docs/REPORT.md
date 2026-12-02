@@ -1,9 +1,9 @@
 # Predict2Act | Forecasting next-week sleep timing variability
 
-The [Matt data study with three high-completeness targets](../results/matt-top3/README.md) reports the unified benchmark, method experiments, and Act replay.
+The [current Matt-data report](../results/matt-top3/README.md) uses ExtraTrees for ablation, sensitivity and robustness. The three highest-completeness records form the primary evaluation. The expanded robustness check covers all 11 eligible records. Five-seed test MAE is 11.59 versus 12.97 minutes for the personal median on the primary three records, and 17.22 versus 18.21 minutes on all 11.
 
 
-The [updated method validation on Matt’s modeling dataset](../results/method-validation/README.md) is the current analysis for ablation, sensitivity and robustness. Sections 1–4 below document the earlier Oura study and its original evaluation protocol.
+The [earlier single-seed method validation on Matt’s modeling dataset](../results/method-validation/README.md) provides additional historical context. Sections 1–4 below document the earlier Oura study and its original evaluation protocol.
 
 The selected ExtraTrees model reduced mean absolute error (MAE) from **14.63 to 12.93 minutes**, an **11.6% reduction** relative to each record’s historical median. It also outperformed forecasts that simply reused recent variability. The gain persisted when donor data were restricted to records available before the target validation period, though it fell to **6.8%**. These results support a weekly forecast for the three high-completeness Oura records studied.
 

@@ -5,7 +5,7 @@ The [report](../docs/REPORT.md) uses the [full study at seed 498](supplement/). 
 
 The [method validation on Matt’s modeling dataset](method-validation/README.md) is the updated analysis for cross-person training and scaling ablations, history and horizon sensitivity, and leave-one-record-out robustness. Its inputs, splits and results are documented with the study.
 
-See the [Matt data study with three high-completeness targets](matt-top3/README.md) for the unified model comparison, ablation, sensitivity, robustness, and Act replay.
+See the [Matt data study with three high-completeness targets](matt-top3/README.md) for the current model comparison, ExtraTrees ablation and sensitivity, expanded 11-record robustness, and Act replay.
 
 ## From input to result
 

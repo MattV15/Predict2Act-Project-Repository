@@ -154,6 +154,8 @@ def evaluate(windows, cols, model_factory, name, section, inv, targets, original
             model=model_factory(seed)
             model.fit(pd.concat(a),pd.concat(y),**fit_kwargs(model,srcweights(ids)))
         for period, frame in [('validation',val),('test',test)]:
+            if frame.empty:
+                continue
             if model_factory:
                 pred=b+scale*model.predict((frame[cols]-c)/k)
             elif baseline=='median':

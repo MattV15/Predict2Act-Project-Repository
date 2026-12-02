@@ -22,9 +22,11 @@ Settings within each family are chosen by validation MAE. ExtraTrees, Random For
 | Random Forest | 18.89 | 10.81 ± 0.04 |
 | XGBoost (depth 2) | 19.43 | 11.61 |
 
-KNN is the best learned model on validation. The personal historical median ranks first overall on validation. Random Forest has the lowest test MAE. KNN’s test improvement over the personal historical median is 10.9%, with a margin of 0.13 minutes over the recent four-week median. The next three sections preserve the previous fixed ExtraTrees specification at seed 498 so that the method comparisons isolate the planned changes.
+KNN is the best learned model on validation. The personal historical median ranks first overall on validation. Random Forest has the lowest test MAE. KNN’s test improvement over the personal historical median is 10.9%, with a margin of 0.13 minutes over the recent four-week median. We use the existing 24-feature ExtraTrees specification as the project’s forecasting method and hold it fixed for the method experiments. This choice preserves continuity across the planned comparisons. The ablation, sensitivity and stress tests use seed 498. The expanded-cohort check uses the same five seeds for both cohorts.
 
 ## 2. Ablation
+
+This study asks how cross-person training and per-person scaling affect the fixed ExtraTrees method. All variants use identical test dates and forecast the same seven-day target.
 
 | ExtraTrees method | Validation MAE (min) | Test MAE (min) |
 | --- | ---: | ---: |
@@ -37,6 +39,8 @@ The full configuration beats personal-only training by 2.04 minutes on test. Per
 
 ## 3. Sensitivity
 
+We hold the model settings fixed and vary input history and forecast horizon in separate comparisons.
+
 On the same 192 weekly test windows, 7-day, 14-day, and combined 7 + 14-day histories score 12.78, 11.68, and 11.56 minutes. [History comparison](history.csv)
 
 | Forecast horizon | Eligible test windows | Model MAE on 162 common cutoffs (min) | Horizon-specific baseline MAE (min) | Gain (min) |
@@ -48,6 +52,22 @@ On the same 192 weekly test windows, 7-day, 14-day, and combined 7 + 14-day hist
 Each horizon defines a separate target. Its historical median is computed from its own fit labels. The 3-, 7-, and 14-day targets require at least 3, 5, and 10 observed future nights, respectively. Seven days has the largest gain on common cutoffs. [Horizon comparison](horizon.csv)
 
 ## 4. Robustness
+
+### Expanded participant coverage
+
+We rerun the same ExtraTrees configuration with seeds 498–502 for all 11 eligible test records. Each round still fits on the other 13 eligible records. The expanded cohort includes the original three, so the eight additional records are also reported separately. One record has only two test windows and no validation windows. The study reports a check excluding that record. [Cohort comparison](expanded_extratrees_cohorts.csv) · [Per-record results](expanded_extratrees_by_record.csv) · [Expanded model comparison](expanded_models.md)
+
+| Test cohort | Records improved | Test windows | ExtraTrees MAE (min) | Personal median MAE (min) | Relative gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three highest-completeness records | 2/3 | 192 | 11.59 | 12.97 | 10.7% |
+| All eligible records | 6/11 | 450 | 17.22 | 18.21 | 5.4% |
+| Eight additional records | 4/8 | 258 | 19.33 | 20.17 | 4.2% |
+| All eligible, excluding the two-window record | 5/10 | 448 | 16.59 | 17.08 | 2.8% |
+
+ExtraTrees retains a positive average gain in the broader cohort. The gain is smaller, and four of the eight added records improve. Excluding the two-window record leaves a gain of 0.49 minutes.
+
+### Earlier donor data and missing observations
+
 
 The frozen weekly reference beats the personal historical median on two of the three targets. Restricting donors to training windows available before the target validation period raises MAE from 11.56 to 11.88 minutes. The personal baseline is 12.97 throughout. The paired 14-day block bootstrap gives an interval of 0.82–2.10 minutes of gain within these records. [Temporal and evaluation conditions](robustness.csv) · [Bootstrap intervals](paired_block_bootstrap.csv)
 
@@ -65,7 +85,7 @@ The event is a week whose observed variability exceeded the target’s own 75th 
 | Recent four-week median | 9 of 9 | 14 | 39% |
 | Personal historical median | 9 of 9 | 11 | 45% |
 
-KNN’s nine hits describe high-variability weeks under the historical-percentile definition. The personal-median rule captures the same events with fewer false reminders in this replay. The proposed interface is an optional schedule check-in with forecast context. It uses synthetic values and has no production inference connection. [Interactive preview](act-preview.html) · [Weekly test results](weekly_test.csv) · [Validation thresholds](validation_thresholds.csv)
+ExtraTrees captures all nine high-variability weeks under the historical-percentile definition and raises 15 false reminders. The personal-median rule captures the same events with fewer false reminders in this replay. The proposed interface is an optional schedule check-in with forecast context. It uses synthetic values and has no production inference connection. [Interactive preview](act-preview.html) · [Weekly test results](weekly_test.csv) · [Validation thresholds](validation_thresholds.csv)
 
 ## Reproduce
 
@@ -78,6 +98,9 @@ python -m forecasting.experiments --study all --seeds 5 --data "$study/input" --
 python -m forecasting.summarize --run "$study/benchmark"
 python -m forecasting.validate_method --modeling data/study/modeling_dataset.csv --targets-from "$study/selection.csv" --output "$study/horizon"
 python -m forecasting.robustness --data "$study/input" --run "$study/benchmark" --output "$study/robustness"
+python -m forecasting.top3_study --modeling data/study/modeling_dataset.csv --expanded-input-only --output "$study/expanded"
+python -m forecasting.experiments --study models --seeds 5 --data "$study/expanded/input" --output "$study/expanded/benchmark"
+python -m forecasting.summarize --run "$study/expanded/benchmark"
 python -m forecasting.act_replay --data "$study/input" --benchmark "$study/benchmark" --output "$study/act"
 ```
 
