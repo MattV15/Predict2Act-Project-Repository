@@ -35,6 +35,8 @@ def add_recent_baseline(w, weeks=4, minimum=2):
     i.e. it belongs to cutoff t-7, t-14, ... . Needs `minimum` such labels; otherwise
     NaN, and evaluate() falls back to the personal median.
     """
+    if w.empty:   # a person with no complete window (too few nights) contributes nothing
+        return w.assign(recent4=pd.Series(dtype=float))
     by_cutoff = w.set_index('cutoff')[Y]
     values = []
     for t in w.cutoff:
@@ -125,19 +127,24 @@ def linear(model):
 
 
 def evaluate(windows, cols, model_factory, name, section, inv, targets, original, pool='original',
-             baseline=None, seed=REFERENCE_SEED):
+             baseline=None, seed=REFERENCE_SEED, train_log=None):
     """Fit per held-out target and predict its validation and test windows.
 
     CHANGE: model_factory now takes the random seed as its one argument.
     Baselines (model_factory=None) are chosen with `baseline`: 'median' for the
     personal historical median, or a window column such as 'mid_sd7' / 'recent4'
     (missing values fall back to the personal median).
+
+    CHANGE (train error): if `train_log` is a list, fitted models also predict
+      * 'train'      - the donor windows they were trained on (in-sample), in each donor's minutes;
+      * 'target_fit' - the held-out person's own early windows (never trained on).
+    Rows are appended to `train_log`, not returned, so predictions.csv keeps its format.
     """
     rows=[]
     for s in targets:
         fit,val,test=split(windows[s],s,inv)
         c,k,b,scale=normfit(fit[cols],fit[Y])
-        a, y, ids=[],[],[]
+        a, y, ids, donor_rows=[],[],[],[]
         if model_factory:
             for other in (sorted(windows) if pool=='wider' else sorted(original)):
                 if other==s:
@@ -151,8 +158,16 @@ def evaluate(windows, cols, model_factory, name, section, inv, targets, original
                 a.append((donor[cols]-dc)/dk)
                 y.append((donor[Y]-db)/dy)
                 ids.extend([other]*len(donor))
+                donor_rows.append(donor[['cutoff','target_end','future_n',Y]].assign(donor=other,base=db,yscale=dy))
             model=model_factory(seed)
             model.fit(pd.concat(a),pd.concat(y),**fit_kwargs(model,srcweights(ids)))
+            if train_log is not None:
+                d=pd.concat(donor_rows,ignore_index=True)
+                d['prediction']=np.maximum(0,d.base+d.yscale*model.predict(pd.concat(a)))
+                own=fit[['cutoff','target_end','future_n',Y]].assign(donor=s)
+                own['prediction']=np.maximum(0,b+scale*model.predict((fit[cols]-c)/k)) if len(fit) else []
+                for period,frame_ in [('train',d.drop(columns=['base','yscale'])),('target_fit',own)]:
+                    train_log.append(frame_.assign(source=s,period=period,section=section,method=name,seed=seed))
         for period, frame in [('validation',val),('test',test)]:
             if model_factory:
                 pred=b+scale*model.predict((frame[cols]-c)/k)
@@ -179,6 +194,9 @@ def main():
     # CHANGE: a missing XGBoost used to be skipped silently; now it stops the run unless this flag is given.
     parser.add_argument("--skip-xgboost", action="store_true",
                         help="run without XGBoost if it is not installed")
+    # CHANGE: also save training-period predictions of the ExtraTrees reference (Assignment 3 Part II Q4).
+    parser.add_argument("--save-train", action="store_true",
+                        help="write train_predictions.csv (donor in-sample + target's own early windows)")
     args = parser.parse_args()
     if args.seeds < 1:
         parser.error("--seeds must be at least 1.")
@@ -206,10 +224,12 @@ def main():
                              "or pass --skip-xgboost to compare without it.")
             print('XGBoost unavailable, skipped:',exc,flush=True)
     result=[]
+    train_log=[] if args.save_train else None
     def run(section,name,factory=None,cols=X,data=windows,pool='original',baseline=None,stochastic=False):
         """stochastic=True: repeat over every --seeds seed; otherwise run once with the reference seed."""
         for seed in (seeds if stochastic else [REFERENCE_SEED]):
-            result.append(evaluate(data,cols,factory,name,section,inv,targets,original,pool,baseline,seed))
+            log=train_log if (section=='models' and name=='ExtraTrees') else None
+            result.append(evaluate(data,cols,factory,name,section,inv,targets,original,pool,baseline,seed,log))
         print(section,name,flush=True)
 
     # Baselines. CHANGE: readable names, plus the new recent 4-week median baseline.
@@ -261,6 +281,16 @@ def main():
     assert (p.target_end-p.cutoff).dt.days.eq(7).all()
     args.output.mkdir(parents=True,exist_ok=True)
     p.to_csv(args.output/'predictions.csv',index=False)
+    if train_log:
+        t=pd.concat(train_log,ignore_index=True)
+        t.to_csv(args.output/'train_predictions.csv',index=False)
+        t['absolute_error']=(t.prediction-t[Y]).abs()
+        # Train vs validation vs test MAE for the ExtraTrees reference, per held-out person.
+        held=p.query("section=='models' and method=='ExtraTrees'").assign(absolute_error=lambda q:(q.prediction-q[Y]).abs())
+        both=pd.concat([t,held],ignore_index=True)
+        per=both.groupby(['seed','period','source']).absolute_error.agg(mae='mean',windows='size')
+        per.groupby(level=['period','source']).agg(mae=('mae','mean'),windows=('windows','first')).to_csv(
+            args.output/'train_vs_test.csv')
     p['absolute_error'] = (p.prediction-p[Y]).abs()
     # CHANGE: metrics are computed per seed, then averaged; mae_sd is the spread across seeds
     # (blank when only one seed ran). With --seeds 1 every mae equals the original output.
