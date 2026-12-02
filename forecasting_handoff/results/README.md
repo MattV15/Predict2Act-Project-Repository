@@ -2,6 +2,8 @@
 
 The [report](../docs/REPORT.md) uses the [full study at seed 498](supplement/). It includes all model settings, feature ablations, sensitivity variants and robustness checks. The [five-seed model comparison](models-five-seeds/) repeats the randomized model fits with seeds 498–502. Use the single-seed results to reproduce the report tables and the five-seed results to examine variation across fits.
 
+
+The [formal method validation](method-validation/README.md) adds cross-person training and scaling ablations, a 3/7/14-day horizon comparison, and leave-one-record-out evaluation.
 ## From input to result
 
 1. Start with the [nightly observations and chronological split manifest](../data/study/). The [feature and label documentation](../docs/MODELING_DATASET_DOCUMENTATION.md) describes how each forecast window is constructed.

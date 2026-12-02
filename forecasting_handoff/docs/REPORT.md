@@ -116,6 +116,12 @@ Coverage fell most for sleep-2.csv, where only 15 of 47 cutoffs remained eligibl
 
 The primary weekly output is the predicted variability in minutes, accompanied by recent observed variability for context. The earlier direction replay had 28 weeks shared by all three comparators. ExtraTrees predicted the correct direction in **23/28**, the personal-median forecast in **21/28**, and prior-week momentum in **10/28**. On all 29 weeks in the direction analysis, counting changes within ±10 minutes as stable lowered ExtraTrees three-class accuracy to **51.7%**, and the model identified none of the ten observed increases above 10 minutes. The continuous forecast therefore has stronger support for a user-facing report than an alert for substantial worsening. The study measured forecast accuracy. An effect on sleep behavior would require evaluating the resulting intervention.
 
+## Validation of the forecasting method
+
+The [formal method validation](../results/method-validation/README.md) retains the original ExtraTrees settings. On the 265 original test windows, the full method scored 12.93 minutes MAE, versus 15.57 for training on each target's own early history and 15.45 for cross-person training without per-person scaling. The personal median scored 14.63. The personal-only comparison also changes the available training sample size.
+
+Across 220 common cutoffs, the 3-, 7- and 14-day forecasts improved on their horizon-specific personal baselines by 0.37, 1.00 and 0.82 minutes, respectively. Rotating the held-out record across all eight eligible records, the weekly method improved on the baseline in six cases. Equal-record MAE declined from 14.51 to 14.09 minutes across 614 test windows.
+
 ## Reproducibility
 
 See the [module README](../README.md) for the shared data contract and commands. The model comparison, feature ablation, and sensitivity runs use the original Oura splits. The weekly direction and Fitbit figures summarize separate research analyses.

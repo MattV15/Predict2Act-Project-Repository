@@ -1,0 +1,15 @@
+horizon,source,fit,validation,test,original_target
+3,own_oura,237,85,156,True
+3,sleep-2.csv,56,12,29,True
+3,sleep-5.csv,74,24,56,True
+7,own_oura,242,84,158,True
+7,sleep-2.csv,58,11,47,True
+7,sleep-2_副本.csv,135,44,94,False
+7,sleep-4.csv,44,16,39,False
+7,sleep-4_副本.csv,116,35,82,False
+7,sleep-5.csv,79,28,60,True
+7,sleep-6.csv,69,15,54,False
+7,sleep_副本.csv,112,32,80,False
+14,own_oura,235,77,151,True
+14,sleep-2.csv,51,4,49,True
+14,sleep-5.csv,72,23,53,True
