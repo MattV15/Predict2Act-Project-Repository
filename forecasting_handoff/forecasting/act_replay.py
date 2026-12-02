@@ -26,6 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', required=True, type=Path)
     parser.add_argument('--benchmark', required=True, type=Path)
+    parser.add_argument('--candidate', type=Path, help='Optional prediction CSV from knn_study')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     nightly = pd.read_csv(args.data / 'nightly.csv', parse_dates=['day'], float_precision='round_trip')
@@ -40,27 +41,46 @@ def main():
     winner = summary.loc[~summary.is_baseline].sort_values('validation_mae').iloc[0].selected
     predictions = pd.read_csv(args.benchmark / 'predictions.csv', parse_dates=['cutoff', 'target_end'])
     predictions = predictions.query("section == 'models' and seed == @REFERENCE_SEED").copy()
+    if args.candidate:
+        candidate = pd.read_csv(args.candidate, parse_dates=['cutoff', 'target_end'])
+        keys = ['source', 'cutoff', 'target_end', 'period', Y]
+        gold = predictions.query("method == 'Personal median'")[keys]
+        if len(gold.merge(candidate[keys], on=keys, validate='one_to_one')) != len(gold) or len(candidate) != len(gold):
+            raise ValueError('Candidate and benchmark must share evaluation windows and labels.')
+        winner = candidate.method.unique().item()
+        predictions = pd.concat([predictions, candidate], ignore_index=True)
     predictions['personal_threshold'] = predictions.source.map(thresholds)
     predictions['event'] = predictions[Y] > predictions.personal_threshold
     predictions['ratio'] = predictions.prediction / predictions.personal_threshold
     assert predictions.personal_threshold.gt(0).all()
-    methods = dict.fromkeys([winner, 'ExtraTrees', 'Reuse last 7-day score', 'Recent 4-week median', 'Personal median'])
-    scores, choices, details = [], [], []
+    models = [winner, 'KNN (k=60)'] if args.candidate else [winner]
+    methods = dict.fromkeys([*models, 'ExtraTrees', 'Reuse last 7-day score', 'Recent 4-week median', 'Personal median'])
+    scores, choices, details, direct = [], [], [], []
     for method in methods:
         rows = predictions[predictions.method.eq(method)].copy()
         val = rows.query("period == 'validation'")
-        # Tune the score threshold on validation only. Ties favor fewer reminders.
-        candidates = [(.6 + .05 * step) for step in range(13)]
-        threshold = max(candidates, key=lambda k: (score(val, (val.ratio >= k).to_numpy())['f1'], k))
+        # The candidate trial favors precision for an optional prompt and retains a direct-rule comparison.
+        candidates = [step / 20 for step in range(12, 33 if args.candidate else 25)]
+        def objective(k):
+            counts = score(val, (val.ratio >= k).to_numpy())
+            if not args.candidate:
+                return counts['f1'], k
+            tp, fp, fn = (counts[key] for key in ('tp', 'fp', 'fn'))
+            denominator = 1.25 * tp + fp + .25 * fn
+            return (1.25 * tp / denominator if denominator else 0.0), k
+        threshold = max(candidates, key=objective)
         choices.append(dict(method=method, threshold_ratio=threshold,
                             **score(val, (val.ratio >= threshold).to_numpy())))
         test = rows.query("period == 'test' and cutoff.dt.dayofweek == 6").copy()
         test['reminder'] = test.ratio >= threshold
         scores.append(dict(method=method, **score(test, test.reminder.to_numpy())))
+        direct.append(dict(method=method, **score(test, (test.ratio >= 1).to_numpy())))
         details.append(test)
     args.output.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(choices).to_csv(args.output / 'validation_thresholds.csv', index=False)
     pd.DataFrame(scores).to_csv(args.output / 'weekly_test.csv', index=False)
+    if args.candidate:
+        pd.DataFrame(direct).to_csv(args.output / 'direct_rule_test.csv', index=False)
     pd.concat(details, ignore_index=True).to_csv(args.output / 'weekly_replay.csv', index=False)
 
 

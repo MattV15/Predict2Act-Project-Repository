@@ -1,6 +1,6 @@
 # Predict2Act | Forecasting next-week sleep timing variability
 
-The [current Matt-data report](../results/matt-top3/README.md) uses ExtraTrees for ablation, sensitivity and robustness. The three highest-completeness records form the primary evaluation. The expanded robustness check covers all 11 eligible records. Five-seed test MAE is 11.59 versus 12.97 minutes for the personal median on the primary three records, and 17.22 versus 18.21 minutes on all 11.
+The [current Matt-data KNN report](../results/matt-knn/README.md) evaluates the model and its ablations, sensitivity, expanded-cohort robustness and weekly Act check-in. The [ExtraTrees study](../results/matt-top3/README.md) preserves the previous comparison on the same primary cohort.
 
 
 The [earlier single-seed method validation on Matt’s modeling dataset](../results/method-validation/README.md) provides additional historical context. Sections 1–4 below document the earlier Oura study and its original evaluation protocol.
