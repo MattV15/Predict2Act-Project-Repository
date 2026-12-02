@@ -43,19 +43,34 @@ python -m forecasting.summarize   --run runs/pool20-seeds
 python -m forecasting.robustness  --data data/pool20 --run runs/pool20-all --output runs/pool20-all/robustness
 ```
 
-## Check run (cloud, scikit-learn 1.9.1, no XGBoost — rerun with the pinned versions before reporting)
+## Results (pinned versions: Python 3.13, scikit-learn 1.7.2, XGBoost 3.4.1)
+
+Saved in [`results/pool20/`](../results/pool20/). The 10-person rows reproduce the published
+results exactly on the same setup.
 
 | Run | ExtraTrees test MAE | Personal median | Gain |
 |---|---|---|---|
-| Old study data (10 people), unchanged code | 12.93 | 14.63 | 11.6% |
-| Same 10 people, old data renamed to par_ ids | 12.93 | 14.63 | 11.6% |
-| Same 10 people, Matt's nights (without the 2021-01-15 evening sleep) | 13.20 | 14.63 | 9.8% |
-| 19-person pool, Matt's nights | 17.31 | 18.55 | 6.7% |
-| 19-person pool, without par_13's 2021-01-15 evening sleep | 13.82 | 14.63 | 5.5% |
+| 10-person study (published) | 12.93 (5 seeds: 12.98 ± 0.04) | 14.63 | 11.6% |
+| 19-person pool | 17.31 (5 seeds: 17.27 ± 0.08) | 18.55 | 6.9% |
 
-ExtraTrees is still best on validation MAE in the 19-person pool (15.04), so it remains the
-selected model. Training error (donor windows, in-sample) is 12.4–13.2 min vs test 7.0–33.1 min
-per person — no sign of overfitting; the gap is driven by which person is being predicted.
+Per test person (5 seeds): own_oura 11.82, par_13 32.99, par_21 6.99 min.
+
+- ExtraTrees is still best on validation MAE (14.99) and stays the selected model. KNN has a lower
+  test MAE (17.15) but a worse validation MAE (15.58); choosing it would select on test.
+- Block bootstrap gain over the personal median: 1.24 min, 95% interval −0.24 to 3.16 (7-day
+  blocks). In the 10-person study the interval was 0.45 to 3.61. With par_13's inflated weeks the
+  improvement is no longer clearly above zero.
+- Training error (`train_vs_test.csv`): about 12 min on the donor windows for every test person,
+  vs test 11.8 / 33.1 / 7.0. No sign of overfitting; the spread comes from the person predicted.
+- Ablation vs ExtraTrees: physiology +0.40, no clock phase +0.52, basic 9 features +0.40,
+  no duration −0.18 (duration is time in bed here, not actual sleep).
+
+Cloud check runs (scikit-learn 1.9.1) isolating the causes, same three test people:
+
+| Run | ExtraTrees | Personal median |
+|---|---|---|
+| Same 10 people, Matt's nights, without par_13's 2021-01-15 evening sleep | 13.20 | 14.63 |
+| 19-person pool without that night | 13.82 | 14.63 |
 
 ## Open issues
 

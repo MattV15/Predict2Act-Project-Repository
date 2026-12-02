@@ -1,0 +1,63 @@
+section,method,period,mae,mae_sd,seeds,windows
+models,ExtraTrees,test,17.26634085687816,0.07692555823004674,5,265
+models,ExtraTrees,validation,14.99163913339155,0.06313295287407668,5,123
+models,Histogram gradient boosting,test,17.617344948045027,,1,265
+models,Histogram gradient boosting,validation,16.02889207990001,,1,123
+models,KNN (k=15),test,17.941284254616328,,1,265
+models,KNN (k=15),validation,16.93483142454315,,1,123
+models,KNN (k=30),test,17.898374659470228,,1,265
+models,KNN (k=30),validation,16.06714769066691,,1,123
+models,KNN (k=60),test,17.154022688639547,,1,265
+models,KNN (k=60),validation,15.579502399450257,,1,123
+models,Kernel ridge RBF (alpha=1),test,17.85723348353149,,1,265
+models,Kernel ridge RBF (alpha=1),validation,15.770621057757735,,1,123
+models,Kernel ridge RBF (alpha=10),test,17.795202855104005,,1,265
+models,Kernel ridge RBF (alpha=10),validation,15.103971743057466,,1,123
+models,Kernel ridge RBF (alpha=100),test,18.333823144847067,,1,265
+models,Kernel ridge RBF (alpha=100),validation,15.322093658515422,,1,123
+models,Lasso (alpha=0.01),test,18.597249320298637,,1,265
+models,Lasso (alpha=0.01),validation,16.31821249446494,,1,123
+models,Lasso (alpha=0.05),test,17.475315084856135,,1,265
+models,Lasso (alpha=0.05),validation,15.404185800872007,,1,123
+models,Lasso (alpha=0.1),test,18.328363720563868,,1,265
+models,Lasso (alpha=0.1),validation,15.365173436117951,,1,123
+models,Linear regression,test,19.834080825460916,,1,265
+models,Linear regression,validation,16.372070435213345,,1,123
+models,"MLP (hidden=16, alpha=1)",test,22.64880691241644,2.454598661656833,5,265
+models,"MLP (hidden=16, alpha=1)",validation,18.956260300603894,2.6440757146525886,5,123
+models,"MLP (hidden=16, alpha=10)",test,17.655096684585892,0.2632322731400109,5,265
+models,"MLP (hidden=16, alpha=10)",validation,15.54884887268403,0.24096925209257172,5,123
+models,"MLP (hidden=16, alpha=30)",test,17.63082747180011,0.05217916582278633,5,265
+models,"MLP (hidden=16, alpha=30)",validation,15.394232810826455,0.06653170136267982,5,123
+models,"MLP (hidden=32-16, alpha=1)",test,23.73825008582071,0.9512724866289778,5,265
+models,"MLP (hidden=32-16, alpha=1)",validation,21.813607371127496,2.8979268957720667,5,123
+models,"MLP (hidden=32-16, alpha=10)",test,17.693479776118323,0.20153390216731285,5,265
+models,"MLP (hidden=32-16, alpha=10)",validation,15.362348861153638,0.09711478067378658,5,123
+models,"MLP (hidden=32-16, alpha=30)",test,18.335058446216227,0.025392325402104093,5,265
+models,"MLP (hidden=32-16, alpha=30)",validation,15.383790853442685,0.03618858702091871,5,123
+models,Personal median,test,18.549419747027283,,1,265
+models,Personal median,validation,15.399430290689047,,1,123
+models,Random Forest,test,17.542285714130763,0.1310097411594017,5,265
+models,Random Forest,validation,16.101582202333795,0.20771324263113675,5,123
+models,Recent 4-week median,test,19.195551635161276,,1,265
+models,Recent 4-week median,validation,18.727534841563102,,1,123
+models,Reuse last 14-day score,test,25.67232557960753,,1,265
+models,Reuse last 14-day score,validation,23.54545393188923,,1,123
+models,Reuse last 7-day score,test,26.21645006375587,,1,265
+models,Reuse last 7-day score,validation,24.222799655599857,,1,123
+models,Ridge (alpha=1),test,19.805005017461777,,1,265
+models,Ridge (alpha=1),validation,16.39046404161495,,1,123
+models,Ridge (alpha=10),test,19.615022636924472,,1,265
+models,Ridge (alpha=10),validation,16.473552671641116,,1,123
+models,Ridge (alpha=100),test,18.85740050593348,,1,265
+models,Ridge (alpha=100),validation,16.322916026615477,,1,123
+models,SVR RBF (C=0.3),test,17.56959803045685,,1,265
+models,SVR RBF (C=0.3),validation,15.593798531255075,,1,123
+models,SVR RBF (C=1),test,17.886097575419424,,1,265
+models,SVR RBF (C=1),validation,16.296672534547156,,1,123
+models,SVR RBF (C=3),test,18.292685370349854,,1,265
+models,SVR RBF (C=3),validation,17.652214666756233,,1,123
+models,XGBoost (depth=2),test,18.55659330048811,,1,265
+models,XGBoost (depth=2),validation,17.600804630357914,,1,123
+models,XGBoost (depth=4),test,18.2436919141381,,1,265
+models,XGBoost (depth=4),validation,17.450462388842485,,1,123
