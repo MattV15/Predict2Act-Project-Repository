@@ -127,7 +127,7 @@ def linear(model):
 
 
 def evaluate(windows, cols, model_factory, name, section, inv, targets, original, pool='original',
-             baseline=None, seed=REFERENCE_SEED, train_log=None):
+             baseline=None, seed=REFERENCE_SEED, train_log=None, *, personal_scaling=True):
     """Fit per held-out target and predict its validation and test windows.
 
     CHANGE: model_factory now takes the random seed as its one argument.
@@ -139,6 +139,8 @@ def evaluate(windows, cols, model_factory, name, section, inv, targets, original
       * 'train'      - the donor windows they were trained on (in-sample), in each donor's minutes;
       * 'target_fit' - the held-out person's own early windows (never trained on).
     Rows are appended to `train_log`, not returned, so predictions.csv keeps its format.
+    When personal scaling is disabled, the model outputs minutes directly.
+    With the personal-only pool, the target fit windows are the training windows.
     """
     rows=[]
     for s in targets:
@@ -146,31 +148,51 @@ def evaluate(windows, cols, model_factory, name, section, inv, targets, original
         c,k,b,scale=normfit(fit[cols],fit[Y])
         a, y, ids, donor_rows=[],[],[],[]
         if model_factory:
-            for other in (sorted(windows) if pool=='wider' else sorted(original)):
-                if other==s:
+            training_sources = [s] if pool == 'personal' else sorted(windows if pool == 'wider' else original)
+            for other in training_sources:
+                if other == s and pool != 'personal':
                     continue
                 donor=split(windows[other],other,inv)[0]
                 if pool=='asof':
                     donor=donor[donor.target_end<val.cutoff.min()-purge]
                 if len(donor)<25:
                     continue
-                dc,dk,db,dy=normfit(donor[cols],donor[Y])
-                a.append((donor[cols]-dc)/dk)
-                y.append((donor[Y]-db)/dy)
+                features, labels = donor[cols], donor[Y]
+                if personal_scaling:
+                    dc, dk, db, dy = normfit(features, labels)
+                    features, labels = (features - dc) / dk, (labels - db) / dy
+                a.append(features)
+                y.append(labels)
                 ids.extend([other]*len(donor))
-                donor_rows.append(donor[['cutoff','target_end','future_n',Y]].assign(donor=other,base=db,yscale=dy))
+                if train_log is not None:
+                    base, yscale = (db, dy) if personal_scaling else (0.0, 1.0)
+                    donor_rows.append(donor[['cutoff', 'target_end', 'future_n', Y]].assign(
+                        donor=other, base=base, yscale=yscale))
             model=model_factory(seed)
             model.fit(pd.concat(a),pd.concat(y),**fit_kwargs(model,srcweights(ids)))
             if train_log is not None:
                 d=pd.concat(donor_rows,ignore_index=True)
                 d['prediction']=np.maximum(0,d.base+d.yscale*model.predict(pd.concat(a)))
-                own=fit[['cutoff','target_end','future_n',Y]].assign(donor=s)
-                own['prediction']=np.maximum(0,b+scale*model.predict((fit[cols]-c)/k)) if len(fit) else []
-                for period,frame_ in [('train',d.drop(columns=['base','yscale'])),('target_fit',own)]:
+                logged = [('train', d.drop(columns=['base', 'yscale']))]
+                if pool != 'personal':
+                    own = fit[['cutoff', 'target_end', 'future_n', Y]].assign(donor=s)
+                    if fit.empty:
+                        own['prediction'] = []
+                    else:
+                        inputs = (fit[cols] - c) / k if personal_scaling else fit[cols]
+                        prediction = model.predict(inputs)
+                        own['prediction'] = np.maximum(0, b + scale * prediction
+                                                       if personal_scaling else prediction)
+                    logged.append(('target_fit', own))
+                for period, frame_ in logged:
                     train_log.append(frame_.assign(source=s,period=period,section=section,method=name,seed=seed))
         for period, frame in [('validation',val),('test',test)]:
+            if frame.empty:
+                continue
             if model_factory:
-                pred=b+scale*model.predict((frame[cols]-c)/k)
+                features = frame[cols]
+                pred = (b + scale * model.predict((features - c) / k)
+                        if personal_scaling else model.predict(features))
             elif baseline=='median':
                 pred=np.full(len(frame),b)
             else:

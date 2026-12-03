@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict2Act | Weekly check-in</title>
+<style>
+:root { color-scheme: light; font: 17px/1.5 "Instrument Sans", system-ui, sans-serif; color: #192a27; background: #f4f5ec; }
+body { margin: 0; }
+main { max-width: 620px; margin: 64px auto; padding: 0 22px; }
+header { color: #356054; margin-bottom: 14px; font-weight: 650; }
+article { background: #fff; padding: clamp(20px, 5vw, 38px); border: 1px solid #dce4da; border-radius: 22px; }
+h1 { font: 500 clamp(32px, 7vw, 49px)/1.05 "Instrument Serif", Georgia, serif; margin: 0; }
+h2 { font-size: 1.1rem; margin-bottom: 4px; }
+p { margin-top: 6px; }
+form { margin: 24px 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend, label { font-weight: 650; }
+label { display: block; margin: 10px 0 4px; }
+select, textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 9px; border: 1px solid #91a69c; border-radius: 8px; background: white; color: inherit; }
+textarea { min-height: 84px; resize: vertical; }
+#context { background: #e8f1e9; padding: 14px 18px; border-radius: 12px; }
+small { color: #486358; }
+</style>
+</head>
+<body>
+<main>
+<header>Predict2Act · Demo with example values</header>
+<article>
+<h1>Weekly schedule check-in</h1>
+<form>
+<fieldset>
+<legend>Example forecast</legend>
+<label for="scenario">Forecast scenario</label>
+<select id="scenario">
+<option value="usual">Within usual range</option>
+<option value="variable">More variable than usual</option>
+<option value="missing">Insufficient recorded nights</option>
+</select>
+</fieldset>
+</form>
+<section id="context" aria-live="polite">
+<h2 id="headline"></h2>
+<p id="detail"></p>
+</section>
+<h2 id="prompt">Look at your upcoming week</h2>
+<p id="action"></p>
+<label for="note">Optional note for this check-in</label>
+<textarea id="note" placeholder="For example, my Thursday shift ends late."></textarea>
+<small>This example uses simulated values. The forecast measures variation in sleep timing. Your note stays on this page until you close or reload it.</small>
+</article>
+</main>
+<script>
+const scenarios = {
+  usual: {
+    headline: 'Near your usual range',
+    detail: 'Example forecast: 18 minutes of sleep-midpoint variability. Your historical upper-quartile cutoff in this example is 28 minutes.',
+    action: 'You can review next week’s calendar if you have plans that could shift your sleep times.'
+  },
+  variable: {
+    headline: 'Above your historical range for most weeks',
+    detail: 'Example forecast: 33 minutes of sleep-midpoint variability, above the 28-minute upper-quartile cutoff from your example history. This is an estimate.',
+    action: 'Check your calendar for one event that might shift your sleep times, such as a late shift or travel. If you find one, note it here for your weekly review.'
+  },
+  missing: {
+    headline: 'Forecast unavailable',
+    detail: 'This example has too few recent recorded nights for the weekly forecast.',
+    action: 'You can still review your calendar and note a planned schedule change.'
+  }
+};
+const selector = document.getElementById('scenario');
+function showScenario() {
+  for (const [key, value] of Object.entries(scenarios[selector.value])) {
+    document.getElementById(key).textContent = value;
+  }
+}
+selector.addEventListener('change', showScenario);
+showScenario();
+</script>
+</body>
+</html>

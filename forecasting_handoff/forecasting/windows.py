@@ -1,3 +1,4 @@
+from math import ceil
 import numpy as np,pandas as pd
 from sklearn.pipeline import make_pipeline
 from sklearn.impute import SimpleImputer
@@ -8,14 +9,17 @@ from sklearn.svm import SVR
 from sklearn.kernel_ridge import KernelRidge
 from .features import midpoint,dispersion,circ_mean,SCHEDULE,PHYS_COLS
 
-def make_expanded(nights):
+def make_expanded(nights, horizon=7):
+ if horizon < 1:
+  raise ValueError("horizon must be positive")
+ minimum_future = ceil(5 * horizon / 7)
  g=nights.set_index('day').sort_index().asfreq('D').copy()
  g['mid']=midpoint(g.bedtime,g.wake);rows=[]
- for t in range(13,len(g)-7):
-  h7=g.iloc[t-6:t+1];h14=g.iloc[t-13:t+1];f=g.iloc[t+1:t+8]
+ for t in range(13,len(g)-horizon):
+  h7=g.iloc[t-6:t+1];h14=g.iloc[t-13:t+1];f=g.iloc[t+1:t+horizon+1]
   a=h7.dropna(subset=['mid','wake','duration']);b=h14.dropna(subset=['mid','wake','duration']);future=f.dropna(subset=['mid','wake','duration'])
-  if len(a)<5 or len(b)<10 or len(future)<5:continue
-  row=dict(cutoff=g.index[t],target_end=g.index[t+7],future_n=len(future),target_mid=dispersion(future.mid),target_wake=dispersion(future.wake))
+  if len(a)<5 or len(b)<10 or len(future)<minimum_future:continue
+  row=dict(cutoff=g.index[t],target_end=g.index[t+horizon],future_n=len(future),target_mid=dispersion(future.mid),target_wake=dispersion(future.wake))
   # Original common timing features.
   row.update(mid_sd7=dispersion(a.mid),mid_sd14=dispersion(b.mid),wake_sd7=dispersion(a.wake),wake_sd14=dispersion(b.wake))
   prev=g.iloc[t-13:t-6].dropna(subset=['mid']);row['mid_drift']=((circ_mean(a.mid)-circ_mean(prev.mid)+720)%1440-720) if len(prev)>=3 else np.nan

@@ -1,0 +1,5 @@
+method,mae,windows,training_windows_min,training_windows_max
+Full method,17.29247844633538,450,1342,1596
+Personal median,18.20773292686222,450,0,0
+Personal-history only,18.09165362473835,450,38,292
+Without per-person scaling,14.8681505777006,450,1342,1596

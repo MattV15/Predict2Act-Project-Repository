@@ -1,0 +1,17 @@
+method,period,mae,windows
+Basic schedule,test,10.958004531015588,192
+Basic schedule,validation,12.825108870718312,149
+KNN without personal scaling (k=60),test,10.713154251616693,192
+KNN without personal scaling (k=60),validation,14.29267724732693,149
+Personal history only,test,13.017707348539313,192
+Personal history only,validation,14.818632248273119,149
+Personal median,test,12.973278342471096,192
+Personal median,validation,14.831587952426496,149
+Remove clock phase,test,10.881246021819146,192
+Remove clock phase,validation,12.897953161642533,149
+Remove duration,test,11.992484561229693,192
+Remove duration,validation,15.148807660481777,149
+Schedule plus physiology,test,10.245797134628639,192
+Schedule plus physiology,validation,14.00952965165383,149
+With personal scaling,test,11.55348816167831,192
+With personal scaling,validation,15.128727939134313,149

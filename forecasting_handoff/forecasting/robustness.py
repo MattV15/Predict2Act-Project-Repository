@@ -105,16 +105,18 @@ def masked_features(nights, dates, observed, count, latest):
     return features
 
 
-def stress_test(raw, windows, inv, targets, donors, reference, median):
+def stress_test(raw, windows, inv, targets, donors, reference, median, *,
+                model_factory=et, method='ExtraTrees', personal_scaling=True):
     # Capture one fitted pipeline per target from the canonical evaluation path.
     fitted = []
 
     def capture(seed):
-        model = et(seed=seed)
+        model = model_factory(seed=seed)
         fitted.append(model)
         return model
 
-    replay = evaluate(windows, X, capture, 'ExtraTrees', 'models', inv, targets, donors)
+    replay = evaluate(windows, X, capture, method, 'models', inv, targets, donors,
+                      personal_scaling=personal_scaling)
     paired = align(replay, reference)
     np.testing.assert_allclose(paired.prediction, paired.prediction_reference, rtol=0, atol=1e-10)
     rows = []
@@ -137,7 +139,10 @@ def stress_test(raw, windows, inv, targets, donors, reference, median):
                     assert features.n14.eq(len(observed) - count).all()
                     assert features.future_n.eq(row.future_n).all()
                     np.testing.assert_allclose(features[Y], row.target_mid, rtol=0, atol=1e-10)
-                    prediction = np.maximum(0, base + target_scale * model.predict((features[X] - center) / scale))
+                    inputs = features[X]
+                    prediction = (base + target_scale * model.predict((inputs - center) / scale)
+                                  if personal_scaling else model.predict(inputs))
+                    prediction = np.maximum(0, prediction)
                     error = np.abs(prediction - row.target_mid).mean()
                     masks = len(features)
                 rows.append({'scenario': scenario, 'source': source, 'cutoff': row.cutoff,

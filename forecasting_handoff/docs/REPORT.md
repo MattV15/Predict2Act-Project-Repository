@@ -1,5 +1,10 @@
 # Predict2Act | Forecasting next-week sleep timing variability
 
+The [current Matt-data KNN report](../results/matt-knn/README.md) evaluates the model and its ablations, sensitivity, expanded-cohort robustness and weekly Act check-in. The [ExtraTrees study](../results/matt-top3/README.md) preserves the previous comparison on the same primary cohort.
+
+
+The [earlier single-seed method validation on Matt’s modeling dataset](../results/method-validation/README.md) provides additional historical context. Sections 1–4 below document the earlier Oura study and its original evaluation protocol.
+
 The selected ExtraTrees model reduced mean absolute error (MAE) from **14.63 to 12.93 minutes**, an **11.6% reduction** relative to each record’s historical median. It also outperformed forecasts that simply reused recent variability. The gain persisted when donor data were restricted to records available before the target validation period, though it fell to **6.8%**. These results support a weekly forecast for the three high-completeness Oura records studied.
 
 ## Task, data, and model
@@ -115,6 +120,12 @@ Coverage fell most for sleep-2.csv, where only 15 of 47 cutoffs remained eligibl
 ## Weekly reporting
 
 The primary weekly output is the predicted variability in minutes, accompanied by recent observed variability for context. The earlier direction replay had 28 weeks shared by all three comparators. ExtraTrees predicted the correct direction in **23/28**, the personal-median forecast in **21/28**, and prior-week momentum in **10/28**. On all 29 weeks in the direction analysis, counting changes within ±10 minutes as stable lowered ExtraTrees three-class accuracy to **51.7%**, and the model identified none of the ten observed increases above 10 minutes. The continuous forecast therefore has stronger support for a user-facing report than an alert for substantial worsening. The study measured forecast accuracy. An effect on sleep behavior would require evaluating the resulting intervention.
+
+## Validation on Matt’s modeling dataset
+
+The updated [method validation](../results/method-validation/README.md) uses Matt’s modeling table as its only data source. The 24-feature ExtraTrees reference scored 17.29 minutes versus 18.21 for the personal median across 450 weekly windows and improved on the baseline for six of 11 held-out records. Personal-history-only training scored 18.09 minutes. Removing per-person scaling improved the cross-person model to 14.87 minutes, so the experiment supports cross-person training while raising a question about the value of scaling under the new data protocol.
+
+At a fixed seven-day horizon, the 7-day, 14-day, and combined lookbacks scored 17.18, 17.82, and 17.29 minutes on matched windows. Across 308 cutoffs shared by all horizons, the 3-, 7-, and 14-day gains over their respective baselines were −0.67, +0.09, and −0.03 minutes. The linked validation report gives the new split rules and coverage.
 
 ## Reproducibility
 

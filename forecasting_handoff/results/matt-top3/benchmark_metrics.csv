@@ -1,0 +1,89 @@
+section,method,period,mae,mae_sd,seeds,windows
+ablation,Remove clock phase,test,12.097659198238679,,1,192
+ablation,Remove clock phase,validation,15.090870589163453,,1,149
+ablation,Remove duration,test,11.657810438135746,,1,192
+ablation,Remove duration,validation,16.65258405840486,,1,149
+ablation,expanded_all,test,11.962344539363142,,1,192
+ablation,expanded_all,validation,16.330749593016936,,1,149
+ablation,schedule,test,12.245676253961582,,1,192
+ablation,schedule,validation,15.180295958088253,,1,149
+history,14,test,11.678563087990456,,1,192
+history,14,validation,16.817832955532815,,1,149
+history,7,test,12.77944397820633,,1,192
+history,7,validation,15.534822756112284,,1,149
+missing,fill,test,11.922995533281236,,1,192
+missing,fill,validation,16.361597133955712,,1,149
+models,ExtraTrees,test,11.59152150349681,0.05361758174307529,5,192
+models,ExtraTrees,validation,16.464804585384393,0.09727521331125583,5,149
+models,Histogram gradient boosting,test,11.1213287065109,,1,192
+models,Histogram gradient boosting,validation,16.691239423942307,,1,149
+models,KNN (k=15),test,11.968329380712229,,1,192
+models,KNN (k=15),validation,15.831606173185525,,1,149
+models,KNN (k=30),test,11.72652013948607,,1,192
+models,KNN (k=30),validation,15.535202029387152,,1,149
+models,KNN (k=60),test,11.55348816167831,,1,192
+models,KNN (k=60),validation,15.128727939134313,,1,149
+models,Kernel ridge RBF (alpha=1),test,12.48689474264919,,1,192
+models,Kernel ridge RBF (alpha=1),validation,19.588075386807407,,1,149
+models,Kernel ridge RBF (alpha=10),test,11.921031650230447,,1,192
+models,Kernel ridge RBF (alpha=10),validation,16.703916357769813,,1,149
+models,Kernel ridge RBF (alpha=100),test,12.583711396945667,,1,192
+models,Kernel ridge RBF (alpha=100),validation,15.154599773108536,,1,149
+models,Lasso (alpha=0.01),test,12.535169634033862,,1,192
+models,Lasso (alpha=0.01),validation,16.800479952394237,,1,149
+models,Lasso (alpha=0.05),test,13.04080935536573,,1,192
+models,Lasso (alpha=0.05),validation,15.2893808499393,,1,149
+models,Lasso (alpha=0.1),test,13.131566735175895,,1,192
+models,Lasso (alpha=0.1),validation,15.24322082826555,,1,149
+models,Linear regression,test,12.998246923338622,,1,192
+models,Linear regression,validation,19.003189243293715,,1,149
+models,"MLP (hidden=16, alpha=1)",test,14.780511663747442,0.7557736793298648,5,192
+models,"MLP (hidden=16, alpha=1)",validation,21.70042128109946,0.9941397965762732,5,149
+models,"MLP (hidden=16, alpha=10)",test,11.878453349859138,0.11376465172838819,5,192
+models,"MLP (hidden=16, alpha=10)",validation,17.690371384510737,0.4500194515941664,5,149
+models,"MLP (hidden=16, alpha=30)",test,12.719949452077042,0.08342401308792856,5,192
+models,"MLP (hidden=16, alpha=30)",validation,15.395415700167547,0.090766082518588,5,149
+models,"MLP (hidden=32-16, alpha=1)",test,14.941902093291024,1.4239245143941477,5,192
+models,"MLP (hidden=32-16, alpha=1)",validation,24.55906943036585,3.0570947254239904,5,149
+models,"MLP (hidden=32-16, alpha=10)",test,12.18559038298206,0.0739405362828455,5,192
+models,"MLP (hidden=32-16, alpha=10)",validation,15.796676759389541,0.22205611730963523,5,149
+models,"MLP (hidden=32-16, alpha=30)",test,13.157161312128306,0.025352099688058974,5,192
+models,"MLP (hidden=32-16, alpha=30)",validation,15.295321472141477,0.0934304770631763,5,149
+models,Personal median,test,12.973278342471096,,1,192
+models,Personal median,validation,14.831587952426496,,1,149
+models,Random Forest,test,10.806430971092995,0.03654442363836272,5,192
+models,Random Forest,validation,18.893703043688625,0.3181427584976707,5,149
+models,Recent 4-week median,test,11.68029433371728,,1,192
+models,Recent 4-week median,validation,17.100941846775587,,1,149
+models,Reuse last 14-day score,test,12.912057626112963,,1,192
+models,Reuse last 14-day score,validation,23.50829186814886,,1,149
+models,Reuse last 7-day score,test,14.723190191275513,,1,192
+models,Reuse last 7-day score,validation,20.445216098835495,,1,149
+models,Ridge (alpha=1),test,12.943568458921126,,1,192
+models,Ridge (alpha=1),validation,18.90987436451588,,1,149
+models,Ridge (alpha=10),test,12.74855092422493,,1,192
+models,Ridge (alpha=10),validation,18.396294561926272,,1,149
+models,Ridge (alpha=100),test,12.612058743428145,,1,192
+models,Ridge (alpha=100),validation,17.249023498514042,,1,149
+models,SVR RBF (C=0.3),test,12.23250019849941,,1,192
+models,SVR RBF (C=0.3),validation,17.456793035560974,,1,149
+models,SVR RBF (C=1),test,12.348799886071106,,1,192
+models,SVR RBF (C=1),validation,18.972310182046662,,1,149
+models,SVR RBF (C=3),test,12.562525462857197,,1,192
+models,SVR RBF (C=3),validation,19.33252900109378,,1,149
+models,XGBoost (depth=2),test,11.610103053868107,,1,192
+models,XGBoost (depth=2),validation,19.430374866048712,,1,149
+models,XGBoost (depth=4),test,12.453819063565547,,1,192
+models,XGBoost (depth=4),validation,19.767121447996246,,1,149
+parameter,"Depth 3, leaf 12",test,12.064975733569376,,1,192
+parameter,"Depth 3, leaf 12",validation,16.018849450370123,,1,149
+parameter,"Depth 5, leaf 24",test,11.835133779536003,,1,192
+parameter,"Depth 5, leaf 24",validation,16.229697080336308,,1,149
+parameter,"Depth 5, leaf 6",test,11.573179327753378,,1,192
+parameter,"Depth 5, leaf 6",validation,16.951699844305534,,1,149
+parameter,"Depth 8, leaf 12",test,11.440424338189226,,1,192
+parameter,"Depth 8, leaf 12",validation,16.70615796438008,,1,149
+pool,asof,test,11.881665039102606,,1,192
+pool,asof,validation,16.440023795533314,,1,149
+pool,wider,test,11.561480134000542,,1,192
+pool,wider,validation,16.376079562433773,,1,149
