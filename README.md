@@ -1,17 +1,13 @@
 # Predict2Act-Project-Repository
 Welcome! This is our Predict2Act Project Repository!
 
-## Forecasting study
+## Current forecasting study
 
-The study asks whether recent nightly Oura measurements improve forecasts of sleep timing variability over the next seven days. Read the evidence in this order.
+Predict2Act forecasts seven-day sleep-timing variability using Matt’s modeling dataset. The primary evaluation records are `own_oura`, `par_1`, and `par_6`. Start with the [final KNN report](forecasting_handoff/results/matt-knn/README.md) for the model comparison, method experiments, and Act prototype.
 
-| Report section | Repository material |
+| What you need | Where to find it |
 | --- | --- |
-| Research question and study scope | [Project proposal](SE498_Predict2Act_Proposal_v3.pdf) and [forecasting report](forecasting_handoff/docs/REPORT.md) |
-| Data preparation and study population | [Data documentation](forecasting_handoff/docs/MASTER_DATASET_DOCUMENTATION.md) |
-| Features, target construction and evaluation protocol | [Modeling documentation](forecasting_handoff/docs/MODELING_DATASET_DOCUMENTATION.md) |
-| Baselines and model selection | Section 1 of the [report](forecasting_handoff/docs/REPORT.md) compares models on common dates and reports results for each target record. |
-| Validation of the selected model | Sections 2–4 of the same report examine feature ablation, sensitivity to modeling choices, and robustness to changes in training data and observed nights. |
-| Reproduction | The [forecasting README](forecasting_handoff/README.md) lists the experiment commands and output locations. |
-
-The [forecasting results index](forecasting_handoff/results/README.md) links the experiment code, reproduction commands and downloadable results.
+| Final KNN numbers for the report and slides | [Final model comparison](forecasting_handoff/results/matt-knn/model_comparison.csv) and [expanded robustness comparison](forecasting_handoff/results/matt-knn/expanded_model_comparison.csv) |
+| Results from the full three-record benchmark | [Benchmark summary](forecasting_handoff/results/matt-top3/summary_models.md) and [per-record metrics](forecasting_handoff/results/matt-top3/metrics_by_target.csv) |
+| Validation and test predictions for figures | [Current result files and reproduction paths](forecasting_handoff/results/README.md) |
+| Project scope and dataset | [Original proposal](SE498_Predict2Act_Proposal_v3.pdf), [master dataset](forecasting_handoff/docs/MASTER_DATASET_DOCUMENTATION.md), and [modeling dataset](forecasting_handoff/docs/MODELING_DATASET_DOCUMENTATION.md) |

@@ -1,5 +1,7 @@
 # Predict2Act on Matt’s data
 
+This directory contains the shared three-record benchmark and the earlier ExtraTrees method analysis. The [final KNN report](../matt-knn/README.md) contains the selected method and current result tables.
+
 Can a model trained on other people’s sleep records forecast next-week sleep timing variability for a user with a nearly complete record? Can that forecast support a weekly schedule check-in?
 
 ## Data and evaluation
