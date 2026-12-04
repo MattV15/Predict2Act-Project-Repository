@@ -1,21 +1,21 @@
-# Predict2Act | 60-neighbor KNN comparison
+# Predict2Act | Main forecasting study with 60-neighbor KNN
 
-See the [main ExtraTrees report](../matt-top3/README.md) for the project’s primary forecasting method.
+This is the primary forecasting study. The [earlier ExtraTrees study](../matt-top3/README.md) documents the comparator and shared cohort construction.
 
-We use Matt’s modeling table as the sole data source and retain the [three highest-completeness targets](../matt-top3/selection.csv). For each target, the model fits the other 13 eligible records’ early windows. The primary cohort contains 149 validation and 192 test windows. The expanded cohort contains 375 validation windows across 10 records and 450 test windows across 11. MAE is averaged equally by record.
+We use Matt’s modeling table as the sole data source and exclude interpolated nights before ranking eligible records by observed-night coverage and retain the [three highest-completeness targets](../matt-top3/selection.csv). For each target, the model fits the other 13 eligible records’ early windows. The primary cohort contains 149 validation and 192 test windows. The expanded cohort contains 375 validation windows across 10 records and 450 test windows across 11. MAE is averaged equally by record.
 
 The primary configuration uses 24 schedule features from the prior 7 and 14 days to predict seven-day sleep-midpoint variability. The KNN pipeline imputes missing features with the pooled fit median, standardizes features using the pooled fit data, and averages the raw targets of its 60 nearest windows. Per-person feature and target normalization is disabled. The benchmark weights KNN neighbors equally.
 
 ## Model comparison
 
-The [full benchmark](model_comparison.csv) keeps the original model settings and adds KNN and ExtraTrees arms without per-person scaling. On the primary cohort, the fixed KNN variant has the lowest validation MAE in this full-feature benchmark. Random Forest’s five-seed test MAE is 10.81 minutes. The broader cohort still favors ExtraTrees without personal scaling over the proposed KNN. [Expanded model comparison](expanded_model_comparison.csv)
+The [full benchmark](model_comparison.csv) keeps the original model settings and adds KNN and ExtraTrees arms without per-person scaling. On the primary cohort, the fixed KNN variant has the lowest validation MAE in this full-feature benchmark. KNN was selected using the 24-feature benchmark and validation MAE on the primary cohort. Its validation MAE of 14.29 minutes beats the personal median at 14.83 and the per-person-scaled KNN at 15.13. On the expanded cohort, unscaled ExtraTrees scores lower than unscaled KNN. [Expanded model comparison](expanded_model_comparison.csv)
 
 | Method | Primary validation MAE | Primary test MAE | Expanded validation MAE | Expanded test MAE |
 | --- | ---: | ---: | ---: | ---: |
 | Personal historical median | 14.83 | 12.97 | 15.01 | 18.21 |
 | KNN with per-person scaling | 15.13 | 11.55 | 16.04 | 17.52 |
-| ExtraTrees without per-person scaling, seed 498 | 16.62 | 11.22 | 15.55 | 14.87 |
-| **Proposed KNN** | **14.29** | **10.71** | 16.42 | 15.67 |
+| ExtraTrees without per-person scaling, seed 498 | 17.05 | 11.04 | 16.17 | 15.21 |
+| **Selected KNN without personal scaling** | **14.29** | **10.71** | 16.42 | 15.67 |
 
 ## Ablation
 
@@ -29,7 +29,7 @@ Every row predicts the same 192 test cutoffs. The personal-only arm uses the sam
 | Basic schedule features | 12.83 | 10.96 |
 | Schedule plus physiology | 14.01 | 10.25 |
 
-Cross-person training lowers test MAE by 2.30 minutes in this comparison and also increases the training sample size. Removing per-person scaling lowers both validation and test MAE. The simpler schedule feature set is a promising alternative given its validation result. The physiology variant also improves both errors. We retain the fixed schedule-only method to show the results of the previously defined configuration.
+Cross-person training lowers test MAE by 2.30 minutes in this comparison and also increases the training sample size. Removing per-person scaling lowers both validation and test MAE. The simpler schedule feature set is a promising alternative given its validation result. The physiology variant also improves both errors and changes the inputs. We keep the shared 24-feature specification fixed for the main comparison and report these feature variants separately.
 
 ## Sensitivity
 
@@ -65,12 +65,14 @@ The direct KNN rule prompts on 15 of 29 Sundays and has a precision of 60%. The 
 
 ## Reproduce
 
-Use the pinned dependencies. First run the primary and expanded [benchmark commands](../matt-top3/README.md#reproduce) from `forecasting_handoff/`. The commands below assume those runs are in `runs/matt-top3`.
+Follow the [primary reproduction guide](../../README.md#reproduce-the-primary-knn-study) from `forecasting_handoff/` first. Then run the expanded benchmark and the two retrospective check-in comparisons.
 
 ```sh
 base=runs/matt-top3
 out=runs/matt-knn
-python -m forecasting.knn_study --data "$base/input" --benchmark "$base/benchmark" --output "$out/primary"
+python -m forecasting.top3_study --modeling data/study/modeling_dataset.csv --expanded-input-only --output "$base/expanded"
+python -m forecasting.experiments --study models --seeds 5 --data "$base/expanded/input" --output "$base/expanded/benchmark"
+python -m forecasting.summarize --run "$base/expanded/benchmark"
 python -m forecasting.knn_study --expanded --data "$base/expanded/input" --benchmark "$base/expanded/benchmark" --output "$out/expanded"
 python -m forecasting.act_replay --data "$base/input" --benchmark "$base/benchmark" --candidate "$out/primary/weekly_predictions.csv" --output "$out/act"
 python -m forecasting.act_replay --data "$base/input" --benchmark "$base/benchmark" --candidate "$out/primary/earlier_donor_predictions.csv" --output "$out/act-earlier"

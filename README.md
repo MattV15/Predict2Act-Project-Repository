@@ -1,13 +1,13 @@
-# Predict2Act-Project-Repository
-Welcome! This is our Predict2Act Project Repository!
+# Predict2Act
 
-## Current forecasting study
+Predict2Act uses 60-neighbor KNN to forecast the next seven days of sleep-midpoint variability, in minutes. The primary study evaluates the three eligible records with the highest coverage of observed nights: `own_oura`, `par_1`, and `par_6`. The pipeline excludes interpolated nights before ranking coverage.
 
-Predict2Act uses ExtraTrees to forecast seven-day sleep-timing variability from Matt’s modeling dataset. The primary evaluation records are `own_oura`, `par_1`, and `par_6`. Start with the [main ExtraTrees report](forecasting_handoff/results/matt-top3/README.md) for the model comparison, method experiments, and Act prototype.
+In the primary full-feature benchmark, KNN with pooled feature standardization has the lowest validation MAE (14.29 minutes). Its held-out test MAE is 10.71 minutes versus 12.97 for the personal historical median. The study uses 149 validation windows and 192 test windows.
 
-| What you need | Where to find it |
+| Start here | Contents |
 | --- | --- |
-| ExtraTrees numbers for the report and slides | [Primary model comparison](forecasting_handoff/results/matt-top3/summary_models.md) and [expanded robustness comparison](forecasting_handoff/results/matt-top3/expanded_extratrees_cohorts.csv) |
-| KNN and preprocessing alternatives | [Comparative KNN study](forecasting_handoff/results/matt-knn/README.md) |
-| Validation and test predictions for figures | [Current result files and reproduction paths](forecasting_handoff/results/README.md) |
-| Project scope and dataset | [Original proposal](SE498_Predict2Act_Proposal_v3.pdf), [master dataset](forecasting_handoff/docs/MASTER_DATASET_DOCUMENTATION.md), and [modeling dataset](forecasting_handoff/docs/MODELING_DATASET_DOCUMENTATION.md) |
+| [KNN study](forecasting_handoff/results/matt-knn/README.md) | Model selection, ablation, sensitivity, robustness, and the weekly check-in replay |
+| [Results index](forecasting_handoff/results/README.md) | Result files and plotting instructions |
+| [Reproduction guide](forecasting_handoff/README.md) | Commands to rebuild the cohort and run the study |
+| [Modeling dataset documentation](forecasting_handoff/docs/MODELING_DATASET_DOCUMENTATION.md) | Inputs, record construction, and missing nights |
+| [Previous ExtraTrees benchmark](forecasting_handoff/results/matt-top3/README.md) | Comparator results and earlier experiment records |
