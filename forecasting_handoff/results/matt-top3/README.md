@@ -1,4 +1,6 @@
-# Predict2Act on Matt’s data
+# Predict2Act | Main ExtraTrees study on Matt’s data
+
+The project’s main method is the fixed, 24-feature ExtraTrees forecast on Matt’s data. It uses 300 trees, depth 5, a minimum of 12 training windows per leaf, per-person scaling, and equal total weight per donor. It predicts future seven-day timing variability from the past 7 and 14 days. The [KNN study](../matt-knn/README.md) provides a comparison, including both models with per-person scaling disabled.
 
 Can a model trained on other people’s sleep records forecast next-week sleep timing variability for a user with a nearly complete record? Can that forecast support a weekly schedule check-in?
 
@@ -69,7 +71,7 @@ ExtraTrees retains a positive average gain in the broader cohort. The gain is sm
 ### Earlier donor data and missing observations
 
 
-The frozen weekly reference beats the personal historical median on two of the three targets. Restricting donors to training windows available before the target validation period raises MAE from 11.56 to 11.88 minutes. The personal baseline is 12.97 throughout. The paired 14-day block bootstrap gives an interval of 0.82–2.10 minutes of gain within these records. [Temporal and evaluation conditions](robustness.csv) · [Bootstrap intervals](paired_block_bootstrap.csv)
+The fixed ExtraTrees forecast beats the personal historical median on two of the three targets. Restricting donors to training windows available before the target validation period raises MAE from 11.56 to 11.88 minutes. The personal baseline is 12.97 throughout. The paired 14-day block bootstrap gives an interval of 0.82–2.10 minutes of gain within these records. [Temporal and evaluation conditions](robustness.csv) · [Bootstrap intervals](paired_block_bootstrap.csv)
 
 The model produces a forecast on all 192 cutoffs after one observed night is masked. When two observed nights are masked, 165 still qualify. Falling back to the personal median on the remaining 27 yields 11.94 minutes of MAE across all original cutoffs. [Missing-night stress test](missing_night_summary.csv)
 
