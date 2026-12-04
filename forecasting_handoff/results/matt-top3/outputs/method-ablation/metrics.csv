@@ -1,9 +1,0 @@
-period,method,mae,windows
-test,Full method,11.561480134000542,192
-test,Personal median,12.973278342471096,192
-test,Personal-history only,13.59793235764559,192
-test,Without per-person scaling,11.215037086199473,192
-validation,Full method,16.376079562433773,149
-validation,Personal median,14.831587952426496,149
-validation,Personal-history only,13.634979716648296,149
-validation,Without per-person scaling,16.620715382101398,149

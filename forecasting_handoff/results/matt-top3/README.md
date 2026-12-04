@@ -106,4 +106,8 @@ python -m forecasting.summarize --run "$study/expanded/benchmark"
 python -m forecasting.act_replay --data "$study/input" --benchmark "$study/benchmark" --output "$study/act"
 ```
 
-The [full output index](outputs/README.md) links the saved per-window predictions, metrics and reminder decisions. These commands also regenerate them in the local run directory.
+The [assignment files](outputs/README.md) provide the main forecast, aligned baseline predictions, and train-versus-test MAE. The report links its main results above. The commands regenerate the complete run locally. To reproduce the training error output for the primary three records, run:
+
+```sh
+python -m forecasting.experiments --study ablation --save-train --data "$study/input" --output "$study/assignment-train"
+```
