@@ -1,4 +1,6 @@
-# Predict2Act with 60-neighbor KNN
+# Predict2Act | 60-neighbor KNN comparison
+
+See the [main ExtraTrees report](../matt-top3/README.md) for the project’s primary forecasting method.
 
 We use Matt’s modeling table as the sole data source and retain the [three highest-completeness targets](../matt-top3/selection.csv). For each target, the model fits the other 13 eligible records’ early windows. The primary cohort contains 149 validation and 192 test windows. The expanded cohort contains 375 validation windows across 10 records and 450 test windows across 11. MAE is averaged equally by record.
 
