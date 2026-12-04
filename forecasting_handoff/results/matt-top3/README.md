@@ -106,4 +106,8 @@ python -m forecasting.summarize --run "$study/expanded/benchmark"
 python -m forecasting.act_replay --data "$study/input" --benchmark "$study/benchmark" --output "$study/act"
 ```
 
-These commands save per-window predictions and reminder decisions under the run directory. The repository results folder holds the aggregate tables used in this report.
+The [assignment and report files](outputs/README.md) provide six compact tables, including the main forecast with aligned baselines, train-versus-test MAE, and the four experiment comparisons. The commands regenerate the complete run locally. To reproduce the training error output for the primary three records, run:
+
+```sh
+python -m forecasting.experiments --study ablation --save-train --data "$study/input" --output "$study/assignment-train"
+```
