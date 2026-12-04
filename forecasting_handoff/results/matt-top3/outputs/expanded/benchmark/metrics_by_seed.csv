@@ -1,0 +1,1324 @@
+section,method,seed,period,source,mae,windows
+models,ExtraTrees,498,test,own_oura,11.757281133202465,103
+models,ExtraTrees,498,test,par_1,11.39720664016004,59
+models,ExtraTrees,498,test,par_10,24.36269339901298,2
+models,ExtraTrees,498,test,par_12,23.13019762975422,23
+models,ExtraTrees,498,test,par_13,44.70605598638806,25
+models,ExtraTrees,498,test,par_19,14.918171810189607,35
+models,ExtraTrees,498,test,par_5,14.04298162095377,34
+models,ExtraTrees,498,test,par_6,11.529952628639121,30
+models,ExtraTrees,498,test,par_7,17.00850606823815,11
+models,ExtraTrees,498,test,par_8,6.349036270902969,59
+models,ExtraTrees,498,test,par_9,11.015179722247797,69
+models,ExtraTrees,498,validation,own_oura,20.473941686275406,89
+models,ExtraTrees,498,validation,par_1,19.984903873529085,45
+models,ExtraTrees,498,validation,par_12,22.216569045262943,13
+models,ExtraTrees,498,validation,par_13,18.64150019902715,14
+models,ExtraTrees,498,validation,par_19,13.495131956623316,28
+models,ExtraTrees,498,validation,par_5,11.209808144889607,20
+models,ExtraTrees,498,validation,par_6,8.669393127496825,15
+models,ExtraTrees,498,validation,par_7,20.661951027501246,54
+models,ExtraTrees,498,validation,par_8,8.133059128593594,44
+models,ExtraTrees,498,validation,par_9,23.54754924419032,53
+models,ExtraTrees,499,test,own_oura,11.59859289706051,103
+models,ExtraTrees,499,test,par_1,11.506544688463238,59
+models,ExtraTrees,499,test,par_10,22.22852019741036,2
+models,ExtraTrees,499,test,par_12,23.324125497521297,23
+models,ExtraTrees,499,test,par_13,44.73635337312875,25
+models,ExtraTrees,499,test,par_19,15.073921094542776,35
+models,ExtraTrees,499,test,par_5,14.079659833791311,34
+models,ExtraTrees,499,test,par_6,11.83614581343785,30
+models,ExtraTrees,499,test,par_7,17.00247431254887,11
+models,ExtraTrees,499,test,par_8,6.326288498381016,59
+models,ExtraTrees,499,test,par_9,10.842504449409812,69
+models,ExtraTrees,499,validation,own_oura,20.46405795618253,89
+models,ExtraTrees,499,validation,par_1,20.37632258088898,45
+models,ExtraTrees,499,validation,par_12,21.78199959438878,13
+models,ExtraTrees,499,validation,par_13,18.723012808098186,14
+models,ExtraTrees,499,validation,par_19,13.490841117707106,28
+models,ExtraTrees,499,validation,par_5,11.242694337382677,20
+models,ExtraTrees,499,validation,par_6,8.718250309267267,15
+models,ExtraTrees,499,validation,par_7,20.40812052201367,54
+models,ExtraTrees,499,validation,par_8,8.129564371557688,44
+models,ExtraTrees,499,validation,par_9,23.41252500474229,53
+models,ExtraTrees,500,test,own_oura,11.740903533475104,103
+models,ExtraTrees,500,test,par_1,11.222780284933421,59
+models,ExtraTrees,500,test,par_10,23.97842872594084,2
+models,ExtraTrees,500,test,par_12,23.25657378674216,23
+models,ExtraTrees,500,test,par_13,44.78961178245091,25
+models,ExtraTrees,500,test,par_19,14.968335428154084,35
+models,ExtraTrees,500,test,par_5,13.741573077129692,34
+models,ExtraTrees,500,test,par_6,11.633182663106956,30
+models,ExtraTrees,500,test,par_7,16.78239047649521,11
+models,ExtraTrees,500,test,par_8,6.246133174214967,59
+models,ExtraTrees,500,test,par_9,10.881411667852037,69
+models,ExtraTrees,500,validation,own_oura,20.475260007878408,89
+models,ExtraTrees,500,validation,par_1,19.885524263156352,45
+models,ExtraTrees,500,validation,par_12,21.734363714249447,13
+models,ExtraTrees,500,validation,par_13,18.084760576972712,14
+models,ExtraTrees,500,validation,par_19,13.219348547869629,28
+models,ExtraTrees,500,validation,par_5,11.23097395131707,20
+models,ExtraTrees,500,validation,par_6,8.671845611845608,15
+models,ExtraTrees,500,validation,par_7,20.32048198477312,54
+models,ExtraTrees,500,validation,par_8,8.152996665605142,44
+models,ExtraTrees,500,validation,par_9,23.39101813592811,53
+models,ExtraTrees,501,test,own_oura,11.754324362488589,103
+models,ExtraTrees,501,test,par_1,11.462203677829292,59
+models,ExtraTrees,501,test,par_10,23.610497205755575,2
+models,ExtraTrees,501,test,par_12,23.16576994070692,23
+models,ExtraTrees,501,test,par_13,44.776156346196295,25
+models,ExtraTrees,501,test,par_19,15.107542667104719,35
+models,ExtraTrees,501,test,par_5,13.888520093043702,34
+models,ExtraTrees,501,test,par_6,11.732864715372695,30
+models,ExtraTrees,501,test,par_7,17.35395883408126,11
+models,ExtraTrees,501,test,par_8,6.274528680168583,59
+models,ExtraTrees,501,test,par_9,10.920183168501133,69
+models,ExtraTrees,501,validation,own_oura,20.510343122221098,89
+models,ExtraTrees,501,validation,par_1,20.404884307220076,45
+models,ExtraTrees,501,validation,par_12,21.382361173712617,13
+models,ExtraTrees,501,validation,par_13,18.418458470099072,14
+models,ExtraTrees,501,validation,par_19,13.580820381335593,28
+models,ExtraTrees,501,validation,par_5,11.217670462235978,20
+models,ExtraTrees,501,validation,par_6,8.6640648441271,15
+models,ExtraTrees,501,validation,par_7,20.572345454493387,54
+models,ExtraTrees,501,validation,par_8,8.084586171050203,44
+models,ExtraTrees,501,validation,par_9,23.727782060943678,53
+models,ExtraTrees,502,test,own_oura,11.635359126353462,103
+models,ExtraTrees,502,test,par_1,11.44649784634449,59
+models,ExtraTrees,502,test,par_10,23.416572152817963,2
+models,ExtraTrees,502,test,par_12,23.424226452159626,23
+models,ExtraTrees,502,test,par_13,44.93946511049385,25
+models,ExtraTrees,502,test,par_19,15.164285967603965,35
+models,ExtraTrees,502,test,par_5,13.819682726505023,34
+models,ExtraTrees,502,test,par_6,11.618982541584927,30
+models,ExtraTrees,502,test,par_7,16.36236700714255,11
+models,ExtraTrees,502,test,par_8,6.31380728188409,59
+models,ExtraTrees,502,test,par_9,10.986454487552335,69
+models,ExtraTrees,502,validation,own_oura,20.476869706075345,89
+models,ExtraTrees,502,validation,par_1,20.55864718339561,45
+models,ExtraTrees,502,validation,par_12,21.591440159533075,13
+models,ExtraTrees,502,validation,par_13,18.944623883814312,14
+models,ExtraTrees,502,validation,par_19,13.6366252627387,28
+models,ExtraTrees,502,validation,par_5,11.279177763203133,20
+models,ExtraTrees,502,validation,par_6,8.637760201206175,15
+models,ExtraTrees,502,validation,par_7,20.458951194664646,54
+models,ExtraTrees,502,validation,par_8,8.225952116218837,44
+models,ExtraTrees,502,validation,par_9,23.432180813117117,53
+models,Histogram gradient boosting,498,test,own_oura,10.54435756376616,103
+models,Histogram gradient boosting,498,test,par_1,11.098267050196638,59
+models,Histogram gradient boosting,498,test,par_10,16.80386212336374,2
+models,Histogram gradient boosting,498,test,par_12,24.864553285307398,23
+models,Histogram gradient boosting,498,test,par_13,45.68788014530853,25
+models,Histogram gradient boosting,498,test,par_19,16.38969975561973,35
+models,Histogram gradient boosting,498,test,par_5,11.82432643613687,34
+models,Histogram gradient boosting,498,test,par_6,11.7213615055699,30
+models,Histogram gradient boosting,498,test,par_7,14.695764442667404,11
+models,Histogram gradient boosting,498,test,par_8,6.748998945271601,59
+models,Histogram gradient boosting,498,test,par_9,11.059386529517358,69
+models,Histogram gradient boosting,498,validation,own_oura,21.370296000217497,89
+models,Histogram gradient boosting,498,validation,par_1,19.613897388844254,45
+models,Histogram gradient boosting,498,validation,par_12,21.580556490735717,13
+models,Histogram gradient boosting,498,validation,par_13,18.537594774404305,14
+models,Histogram gradient boosting,498,validation,par_19,15.622222050747963,28
+models,Histogram gradient boosting,498,validation,par_5,11.423347610990987,20
+models,Histogram gradient boosting,498,validation,par_6,9.089524882765172,15
+models,Histogram gradient boosting,498,validation,par_7,18.54673018687844,54
+models,Histogram gradient boosting,498,validation,par_8,7.734844051562444,44
+models,Histogram gradient boosting,498,validation,par_9,23.612978147462933,53
+models,KNN (k=15),498,test,own_oura,11.216284234951845,103
+models,KNN (k=15),498,test,par_1,14.065590717903346,59
+models,KNN (k=15),498,test,par_10,19.511878570511286,2
+models,KNN (k=15),498,test,par_12,24.61850239783366,23
+models,KNN (k=15),498,test,par_13,47.81986903521465,25
+models,KNN (k=15),498,test,par_19,16.05370472768257,35
+models,KNN (k=15),498,test,par_5,14.66989627887273,34
+models,KNN (k=15),498,test,par_6,10.6231131892815,30
+models,KNN (k=15),498,test,par_7,24.626354598643726,11
+models,KNN (k=15),498,test,par_8,7.1542740063973564,59
+models,KNN (k=15),498,test,par_9,13.17823814024984,69
+models,KNN (k=15),498,validation,own_oura,22.146721857161374,89
+models,KNN (k=15),498,validation,par_1,14.673148161205058,45
+models,KNN (k=15),498,validation,par_12,22.97510514747822,13
+models,KNN (k=15),498,validation,par_13,16.592219855409958,14
+models,KNN (k=15),498,validation,par_19,16.418201465149817,28
+models,KNN (k=15),498,validation,par_5,11.3645226252632,20
+models,KNN (k=15),498,validation,par_6,10.674948501190139,15
+models,KNN (k=15),498,validation,par_7,23.21460503946578,54
+models,KNN (k=15),498,validation,par_8,7.090230128263138,44
+models,KNN (k=15),498,validation,par_9,26.612049670340983,53
+models,KNN (k=30),498,test,own_oura,11.276845533849965,103
+models,KNN (k=30),498,test,par_1,13.028552651762682,59
+models,KNN (k=30),498,test,par_10,18.238576689273554,2
+models,KNN (k=30),498,test,par_12,24.208217428537967,23
+models,KNN (k=30),498,test,par_13,46.645427709918934,25
+models,KNN (k=30),498,test,par_19,15.872897391277313,35
+models,KNN (k=30),498,test,par_5,14.530156501382447,34
+models,KNN (k=30),498,test,par_6,10.874162232845562,30
+models,KNN (k=30),498,test,par_7,20.649401387877322,11
+models,KNN (k=30),498,test,par_8,6.352863005913644,59
+models,KNN (k=30),498,test,par_9,12.126779878978661,69
+models,KNN (k=30),498,validation,own_oura,21.605208154635683,89
+models,KNN (k=30),498,validation,par_1,15.11885150793695,45
+models,KNN (k=30),498,validation,par_12,22.141762027592826,13
+models,KNN (k=30),498,validation,par_13,17.012313053804807,14
+models,KNN (k=30),498,validation,par_19,15.0368314539166,28
+models,KNN (k=30),498,validation,par_5,11.673133815616406,20
+models,KNN (k=30),498,validation,par_6,9.881546425588823,15
+models,KNN (k=30),498,validation,par_7,21.220481482231158,54
+models,KNN (k=30),498,validation,par_8,7.134372369547979,44
+models,KNN (k=30),498,validation,par_9,25.12679756086419,53
+models,KNN (k=60),498,test,own_oura,11.601791184999637,103
+models,KNN (k=60),498,test,par_1,11.759051308543652,59
+models,KNN (k=60),498,test,par_10,21.10673306268598,2
+models,KNN (k=60),498,test,par_12,24.1117903582974,23
+models,KNN (k=60),498,test,par_13,45.11252997474125,25
+models,KNN (k=60),498,test,par_19,15.783564013155605,35
+models,KNN (k=60),498,test,par_5,14.461568900119417,34
+models,KNN (k=60),498,test,par_6,11.29962199149164,30
+models,KNN (k=60),498,test,par_7,20.014655205283056,11
+models,KNN (k=60),498,test,par_8,5.998155001354894,59
+models,KNN (k=60),498,test,par_9,11.432077164522067,69
+models,KNN (k=60),498,validation,own_oura,21.30154356483278,89
+models,KNN (k=60),498,validation,par_1,14.871302429738744,45
+models,KNN (k=60),498,validation,par_12,20.39332930457897,13
+models,KNN (k=60),498,validation,par_13,16.646194782253684,14
+models,KNN (k=60),498,validation,par_19,14.275510177639957,28
+models,KNN (k=60),498,validation,par_5,11.613124015891152,20
+models,KNN (k=60),498,validation,par_6,9.213337822831413,15
+models,KNN (k=60),498,validation,par_7,20.273239950261715,54
+models,KNN (k=60),498,validation,par_8,7.080637896243385,44
+models,KNN (k=60),498,validation,par_9,24.738346937232,53
+models,Kernel ridge RBF (alpha=1),498,test,own_oura,12.674104498317277,103
+models,Kernel ridge RBF (alpha=1),498,test,par_1,13.921059223024704,59
+models,Kernel ridge RBF (alpha=1),498,test,par_10,16.269400146339198,2
+models,Kernel ridge RBF (alpha=1),498,test,par_12,29.279409211680143,23
+models,Kernel ridge RBF (alpha=1),498,test,par_13,54.9003259400079,25
+models,Kernel ridge RBF (alpha=1),498,test,par_19,15.753833447341048,35
+models,Kernel ridge RBF (alpha=1),498,test,par_5,13.92238311811012,34
+models,Kernel ridge RBF (alpha=1),498,test,par_6,10.865520506605586,30
+models,Kernel ridge RBF (alpha=1),498,test,par_7,20.677056213972538,11
+models,Kernel ridge RBF (alpha=1),498,test,par_8,7.5568396125202115,59
+models,Kernel ridge RBF (alpha=1),498,test,par_9,10.041226803773915,69
+models,Kernel ridge RBF (alpha=1),498,validation,own_oura,22.249864947561043,89
+models,Kernel ridge RBF (alpha=1),498,validation,par_1,27.20428910257898,45
+models,Kernel ridge RBF (alpha=1),498,validation,par_12,17.843923144968592,13
+models,Kernel ridge RBF (alpha=1),498,validation,par_13,12.88506242354712,14
+models,Kernel ridge RBF (alpha=1),498,validation,par_19,13.399753799072155,28
+models,Kernel ridge RBF (alpha=1),498,validation,par_5,11.094713257251886,20
+models,Kernel ridge RBF (alpha=1),498,validation,par_6,9.3100721102822,15
+models,Kernel ridge RBF (alpha=1),498,validation,par_7,26.601738262502142,54
+models,Kernel ridge RBF (alpha=1),498,validation,par_8,8.041870673417064,44
+models,Kernel ridge RBF (alpha=1),498,validation,par_9,24.383553495900816,53
+models,Kernel ridge RBF (alpha=10),498,test,own_oura,12.307541939775902,103
+models,Kernel ridge RBF (alpha=10),498,test,par_1,12.2197695882013,59
+models,Kernel ridge RBF (alpha=10),498,test,par_10,23.737832474928023,2
+models,Kernel ridge RBF (alpha=10),498,test,par_12,24.98472030926709,23
+models,Kernel ridge RBF (alpha=10),498,test,par_13,49.07270129944832,25
+models,Kernel ridge RBF (alpha=10),498,test,par_19,14.83955813481262,35
+models,Kernel ridge RBF (alpha=10),498,test,par_5,14.334353454782779,34
+models,Kernel ridge RBF (alpha=10),498,test,par_6,11.23578342271414,30
+models,Kernel ridge RBF (alpha=10),498,test,par_7,18.407424069938713,11
+models,Kernel ridge RBF (alpha=10),498,test,par_8,6.45811850556814,59
+models,Kernel ridge RBF (alpha=10),498,test,par_9,10.459384088409449,69
+models,Kernel ridge RBF (alpha=10),498,validation,own_oura,20.80531104303956,89
+models,Kernel ridge RBF (alpha=10),498,validation,par_1,20.48211067022579,45
+models,Kernel ridge RBF (alpha=10),498,validation,par_12,19.461251539214114,13
+models,Kernel ridge RBF (alpha=10),498,validation,par_13,15.874788790097316,14
+models,Kernel ridge RBF (alpha=10),498,validation,par_19,12.274186235591255,28
+models,Kernel ridge RBF (alpha=10),498,validation,par_5,11.133628552056638,20
+models,Kernel ridge RBF (alpha=10),498,validation,par_6,8.824327360044094,15
+models,Kernel ridge RBF (alpha=10),498,validation,par_7,20.29383076024417,54
+models,Kernel ridge RBF (alpha=10),498,validation,par_8,7.84466934459248,44
+models,Kernel ridge RBF (alpha=10),498,validation,par_9,23.711891659361452,53
+models,Kernel ridge RBF (alpha=100),498,test,own_oura,13.811646018602572,103
+models,Kernel ridge RBF (alpha=100),498,test,par_1,12.764645119315709,59
+models,Kernel ridge RBF (alpha=100),498,test,par_10,27.961701063794983,2
+models,Kernel ridge RBF (alpha=100),498,test,par_12,22.309494013428647,23
+models,Kernel ridge RBF (alpha=100),498,test,par_13,47.55842255291559,25
+models,Kernel ridge RBF (alpha=100),498,test,par_19,14.531150498564982,35
+models,Kernel ridge RBF (alpha=100),498,test,par_5,14.813287161309473,34
+models,Kernel ridge RBF (alpha=100),498,test,par_6,11.174843052918721,30
+models,Kernel ridge RBF (alpha=100),498,test,par_7,16.331385740529843,11
+models,Kernel ridge RBF (alpha=100),498,test,par_8,6.218546291415785,59
+models,Kernel ridge RBF (alpha=100),498,test,par_9,11.403713418017228,69
+models,Kernel ridge RBF (alpha=100),498,validation,own_oura,20.187207421775547,89
+models,Kernel ridge RBF (alpha=100),498,validation,par_1,16.741025175674874,45
+models,Kernel ridge RBF (alpha=100),498,validation,par_12,16.00140347505876,13
+models,Kernel ridge RBF (alpha=100),498,validation,par_13,17.10619063753017,14
+models,Kernel ridge RBF (alpha=100),498,validation,par_19,12.153414750995095,28
+models,Kernel ridge RBF (alpha=100),498,validation,par_5,11.179801514295681,20
+models,Kernel ridge RBF (alpha=100),498,validation,par_6,8.535566721875188,15
+models,Kernel ridge RBF (alpha=100),498,validation,par_7,19.012161309017674,54
+models,Kernel ridge RBF (alpha=100),498,validation,par_8,8.074746651493992,44
+models,Kernel ridge RBF (alpha=100),498,validation,par_9,24.241368077172513,53
+models,Lasso (alpha=0.01),498,test,own_oura,13.092770486382,103
+models,Lasso (alpha=0.01),498,test,par_1,14.435832351485574,59
+models,Lasso (alpha=0.01),498,test,par_10,23.03064742652113,2
+models,Lasso (alpha=0.01),498,test,par_12,24.092479477582298,23
+models,Lasso (alpha=0.01),498,test,par_13,45.56774101761559,25
+models,Lasso (alpha=0.01),498,test,par_19,14.113682882621907,35
+models,Lasso (alpha=0.01),498,test,par_5,15.17707802127516,34
+models,Lasso (alpha=0.01),498,test,par_6,10.076906064234008,30
+models,Lasso (alpha=0.01),498,test,par_7,13.13499069612585,11
+models,Lasso (alpha=0.01),498,test,par_8,6.7533654259605465,59
+models,Lasso (alpha=0.01),498,test,par_9,10.303596932712892,69
+models,Lasso (alpha=0.01),498,validation,own_oura,21.537586660744424,89
+models,Lasso (alpha=0.01),498,validation,par_1,19.509368112668714,45
+models,Lasso (alpha=0.01),498,validation,par_12,20.188269130593138,13
+models,Lasso (alpha=0.01),498,validation,par_13,16.499091787322293,14
+models,Lasso (alpha=0.01),498,validation,par_19,12.403830895037213,28
+models,Lasso (alpha=0.01),498,validation,par_5,11.137707045429744,20
+models,Lasso (alpha=0.01),498,validation,par_6,9.354485083769577,15
+models,Lasso (alpha=0.01),498,validation,par_7,17.82768509178183,54
+models,Lasso (alpha=0.01),498,validation,par_8,9.192398570403281,44
+models,Lasso (alpha=0.01),498,validation,par_9,23.326661590709577,53
+models,Lasso (alpha=0.05),498,test,own_oura,14.086645337929902,103
+models,Lasso (alpha=0.05),498,test,par_1,13.636727782580724,59
+models,Lasso (alpha=0.05),498,test,par_10,27.01749226881462,2
+models,Lasso (alpha=0.05),498,test,par_12,22.72183200581532,23
+models,Lasso (alpha=0.05),498,test,par_13,46.641576156071615,25
+models,Lasso (alpha=0.05),498,test,par_19,14.559384956149865,35
+models,Lasso (alpha=0.05),498,test,par_5,14.402297295839917,34
+models,Lasso (alpha=0.05),498,test,par_6,11.399054945586563,30
+models,Lasso (alpha=0.05),498,test,par_7,16.709885396103356,11
+models,Lasso (alpha=0.05),498,test,par_8,6.509773921662836,59
+models,Lasso (alpha=0.05),498,test,par_9,11.351968011916787,69
+models,Lasso (alpha=0.05),498,validation,own_oura,20.046164816920736,89
+models,Lasso (alpha=0.05),498,validation,par_1,17.19112019813762,45
+models,Lasso (alpha=0.05),498,validation,par_12,15.53207279452811,13
+models,Lasso (alpha=0.05),498,validation,par_13,17.84484740599358,14
+models,Lasso (alpha=0.05),498,validation,par_19,12.503010962164874,28
+models,Lasso (alpha=0.05),498,validation,par_5,11.127695959784992,20
+models,Lasso (alpha=0.05),498,validation,par_6,8.63085753475955,15
+models,Lasso (alpha=0.05),498,validation,par_7,19.736327309046118,54
+models,Lasso (alpha=0.05),498,validation,par_8,8.588180918571437,44
+models,Lasso (alpha=0.05),498,validation,par_9,24.348466438899035,53
+models,Lasso (alpha=0.1),498,test,own_oura,14.154492048136275,103
+models,Lasso (alpha=0.1),498,test,par_1,13.63424168578649,59
+models,Lasso (alpha=0.1),498,test,par_10,28.281909123107937,2
+models,Lasso (alpha=0.1),498,test,par_12,22.644166848021115,23
+models,Lasso (alpha=0.1),498,test,par_13,47.31059473107189,25
+models,Lasso (alpha=0.1),498,test,par_19,14.510074803981311,35
+models,Lasso (alpha=0.1),498,test,par_5,14.690094568549679,34
+models,Lasso (alpha=0.1),498,test,par_6,11.60596647160492,30
+models,Lasso (alpha=0.1),498,test,par_7,17.030005467051797,11
+models,Lasso (alpha=0.1),498,test,par_8,6.560651905681996,59
+models,Lasso (alpha=0.1),498,test,par_9,11.380321768197927,69
+models,Lasso (alpha=0.1),498,validation,own_oura,20.025698919702258,89
+models,Lasso (alpha=0.1),498,validation,par_1,17.238863164656262,45
+models,Lasso (alpha=0.1),498,validation,par_12,15.342467557374798,13
+models,Lasso (alpha=0.1),498,validation,par_13,18.183908088435953,14
+models,Lasso (alpha=0.1),498,validation,par_19,12.284620898339389,28
+models,Lasso (alpha=0.1),498,validation,par_5,11.129813471528887,20
+models,Lasso (alpha=0.1),498,validation,par_6,8.465100400438132,15
+models,Lasso (alpha=0.1),498,validation,par_7,19.87878119868748,54
+models,Lasso (alpha=0.1),498,validation,par_8,8.71284472165052,44
+models,Lasso (alpha=0.1),498,validation,par_9,24.395720490651044,53
+models,Linear regression,498,test,own_oura,13.49825241006234,103
+models,Linear regression,498,test,par_1,15.33154486506196,59
+models,Linear regression,498,test,par_10,18.273700089220043,2
+models,Linear regression,498,test,par_12,25.636280460727033,23
+models,Linear regression,498,test,par_13,48.086585862057085,25
+models,Linear regression,498,test,par_19,14.224626666379454,35
+models,Linear regression,498,test,par_5,18.172336720227356,34
+models,Linear regression,498,test,par_6,10.164943494891567,30
+models,Linear regression,498,test,par_7,12.048282676505751,11
+models,Linear regression,498,test,par_8,6.875987699646767,59
+models,Linear regression,498,test,par_9,10.453492869140089,69
+models,Linear regression,498,validation,own_oura,21.780681528743013,89
+models,Linear regression,498,validation,par_1,25.56819356638818,45
+models,Linear regression,498,validation,par_12,23.603611620363083,13
+models,Linear regression,498,validation,par_13,14.433406022876312,14
+models,Linear regression,498,validation,par_19,14.425768188218585,28
+models,Linear regression,498,validation,par_5,12.019859605192147,20
+models,Linear regression,498,validation,par_6,9.660692634749942,15
+models,Linear regression,498,validation,par_7,16.116444006729644,54
+models,Linear regression,498,validation,par_8,9.506059216935359,44
+models,Linear regression,498,validation,par_9,23.748077890961724,53
+models,"MLP (hidden=16, alpha=1)",498,test,own_oura,17.218510936922144,103
+models,"MLP (hidden=16, alpha=1)",498,test,par_1,14.953594857147996,59
+models,"MLP (hidden=16, alpha=1)",498,test,par_10,3.841845349128107,2
+models,"MLP (hidden=16, alpha=1)",498,test,par_12,36.198736310937264,23
+models,"MLP (hidden=16, alpha=1)",498,test,par_13,61.98169461289275,25
+models,"MLP (hidden=16, alpha=1)",498,test,par_19,20.792266806742646,35
+models,"MLP (hidden=16, alpha=1)",498,test,par_5,14.250193286821101,34
+models,"MLP (hidden=16, alpha=1)",498,test,par_6,12.439450967456763,30
+models,"MLP (hidden=16, alpha=1)",498,test,par_7,14.189261401409647,11
+models,"MLP (hidden=16, alpha=1)",498,test,par_8,9.57961786106252,59
+models,"MLP (hidden=16, alpha=1)",498,test,par_9,10.505401986552128,69
+models,"MLP (hidden=16, alpha=1)",498,validation,own_oura,35.53480208686315,89
+models,"MLP (hidden=16, alpha=1)",498,validation,par_1,24.367385838804026,45
+models,"MLP (hidden=16, alpha=1)",498,validation,par_12,26.885046753238782,13
+models,"MLP (hidden=16, alpha=1)",498,validation,par_13,18.599508363793767,14
+models,"MLP (hidden=16, alpha=1)",498,validation,par_19,26.391106917634122,28
+models,"MLP (hidden=16, alpha=1)",498,validation,par_5,13.224097542775914,20
+models,"MLP (hidden=16, alpha=1)",498,validation,par_6,9.011146553062805,15
+models,"MLP (hidden=16, alpha=1)",498,validation,par_7,19.527214522163302,54
+models,"MLP (hidden=16, alpha=1)",498,validation,par_8,10.287098823735622,44
+models,"MLP (hidden=16, alpha=1)",498,validation,par_9,19.62547549391764,53
+models,"MLP (hidden=16, alpha=1)",499,test,own_oura,15.136485867768098,103
+models,"MLP (hidden=16, alpha=1)",499,test,par_1,17.355668899963952,59
+models,"MLP (hidden=16, alpha=1)",499,test,par_10,16.177694497511837,2
+models,"MLP (hidden=16, alpha=1)",499,test,par_12,31.481482987908695,23
+models,"MLP (hidden=16, alpha=1)",499,test,par_13,60.145367329737795,25
+models,"MLP (hidden=16, alpha=1)",499,test,par_19,19.366598903933752,35
+models,"MLP (hidden=16, alpha=1)",499,test,par_5,15.247703791951789,34
+models,"MLP (hidden=16, alpha=1)",499,test,par_6,10.36335002581359,30
+models,"MLP (hidden=16, alpha=1)",499,test,par_7,19.27678729340335,11
+models,"MLP (hidden=16, alpha=1)",499,test,par_8,7.932784355567455,59
+models,"MLP (hidden=16, alpha=1)",499,test,par_9,9.4568419270444,69
+models,"MLP (hidden=16, alpha=1)",499,validation,own_oura,24.841469210504435,89
+models,"MLP (hidden=16, alpha=1)",499,validation,par_1,30.517665814144035,45
+models,"MLP (hidden=16, alpha=1)",499,validation,par_12,16.932766880845914,13
+models,"MLP (hidden=16, alpha=1)",499,validation,par_13,22.10607662880985,14
+models,"MLP (hidden=16, alpha=1)",499,validation,par_19,14.513199716351048,28
+models,"MLP (hidden=16, alpha=1)",499,validation,par_5,10.958289829620085,20
+models,"MLP (hidden=16, alpha=1)",499,validation,par_6,10.080486113416297,15
+models,"MLP (hidden=16, alpha=1)",499,validation,par_7,17.618972020923593,54
+models,"MLP (hidden=16, alpha=1)",499,validation,par_8,6.938082554407587,44
+models,"MLP (hidden=16, alpha=1)",499,validation,par_9,22.501884682488228,53
+models,"MLP (hidden=16, alpha=1)",500,test,own_oura,15.644117202516234,103
+models,"MLP (hidden=16, alpha=1)",500,test,par_1,17.852842586083813,59
+models,"MLP (hidden=16, alpha=1)",500,test,par_10,5.1282291466454595,2
+models,"MLP (hidden=16, alpha=1)",500,test,par_12,31.61737247804787,23
+models,"MLP (hidden=16, alpha=1)",500,test,par_13,53.840600502316654,25
+models,"MLP (hidden=16, alpha=1)",500,test,par_19,17.60280908271594,35
+models,"MLP (hidden=16, alpha=1)",500,test,par_5,14.714433133978904,34
+models,"MLP (hidden=16, alpha=1)",500,test,par_6,12.241067532826987,30
+models,"MLP (hidden=16, alpha=1)",500,test,par_7,12.916206452876377,11
+models,"MLP (hidden=16, alpha=1)",500,test,par_8,6.743477545467503,59
+models,"MLP (hidden=16, alpha=1)",500,test,par_9,11.66521070939243,69
+models,"MLP (hidden=16, alpha=1)",500,validation,own_oura,21.614415056569115,89
+models,"MLP (hidden=16, alpha=1)",500,validation,par_1,29.679848171336705,45
+models,"MLP (hidden=16, alpha=1)",500,validation,par_12,22.653410757540403,13
+models,"MLP (hidden=16, alpha=1)",500,validation,par_13,16.497249518453312,14
+models,"MLP (hidden=16, alpha=1)",500,validation,par_19,19.015329998191486,28
+models,"MLP (hidden=16, alpha=1)",500,validation,par_5,12.978981274365927,20
+models,"MLP (hidden=16, alpha=1)",500,validation,par_6,9.429418638836259,15
+models,"MLP (hidden=16, alpha=1)",500,validation,par_7,25.698688319778327,54
+models,"MLP (hidden=16, alpha=1)",500,validation,par_8,8.906606616691086,44
+models,"MLP (hidden=16, alpha=1)",500,validation,par_9,18.78303989879401,53
+models,"MLP (hidden=16, alpha=1)",501,test,own_oura,14.03071635483919,103
+models,"MLP (hidden=16, alpha=1)",501,test,par_1,16.15821659205636,59
+models,"MLP (hidden=16, alpha=1)",501,test,par_10,12.55367139051592,2
+models,"MLP (hidden=16, alpha=1)",501,test,par_12,33.64536002751538,23
+models,"MLP (hidden=16, alpha=1)",501,test,par_13,61.59872069877445,25
+models,"MLP (hidden=16, alpha=1)",501,test,par_19,16.297340759548455,35
+models,"MLP (hidden=16, alpha=1)",501,test,par_5,14.213005358536309,34
+models,"MLP (hidden=16, alpha=1)",501,test,par_6,11.206199802946802,30
+models,"MLP (hidden=16, alpha=1)",501,test,par_7,19.119404491492777,11
+models,"MLP (hidden=16, alpha=1)",501,test,par_8,9.176151337958737,59
+models,"MLP (hidden=16, alpha=1)",501,test,par_9,10.310513789706288,69
+models,"MLP (hidden=16, alpha=1)",501,validation,own_oura,27.474481738821233,89
+models,"MLP (hidden=16, alpha=1)",501,validation,par_1,27.845895499378994,45
+models,"MLP (hidden=16, alpha=1)",501,validation,par_12,18.542034270094998,13
+models,"MLP (hidden=16, alpha=1)",501,validation,par_13,22.016820643336416,14
+models,"MLP (hidden=16, alpha=1)",501,validation,par_19,15.163680530678976,28
+models,"MLP (hidden=16, alpha=1)",501,validation,par_5,10.225765674770928,20
+models,"MLP (hidden=16, alpha=1)",501,validation,par_6,10.828248944777037,15
+models,"MLP (hidden=16, alpha=1)",501,validation,par_7,24.566579896644367,54
+models,"MLP (hidden=16, alpha=1)",501,validation,par_8,9.633594413304383,44
+models,"MLP (hidden=16, alpha=1)",501,validation,par_9,20.001505812453594,53
+models,"MLP (hidden=16, alpha=1)",502,test,own_oura,16.182278569173928,103
+models,"MLP (hidden=16, alpha=1)",502,test,par_1,18.29579849637993,59
+models,"MLP (hidden=16, alpha=1)",502,test,par_10,10.499607060959953,2
+models,"MLP (hidden=16, alpha=1)",502,test,par_12,35.7134339279398,23
+models,"MLP (hidden=16, alpha=1)",502,test,par_13,63.08879739993086,25
+models,"MLP (hidden=16, alpha=1)",502,test,par_19,30.078407221620996,35
+models,"MLP (hidden=16, alpha=1)",502,test,par_5,14.876247781197838,34
+models,"MLP (hidden=16, alpha=1)",502,test,par_6,12.629376264315852,30
+models,"MLP (hidden=16, alpha=1)",502,test,par_7,11.864169183642781,11
+models,"MLP (hidden=16, alpha=1)",502,test,par_8,9.149287130026556,59
+models,"MLP (hidden=16, alpha=1)",502,test,par_9,10.895865174816267,69
+models,"MLP (hidden=16, alpha=1)",502,validation,own_oura,28.253409993024967,89
+models,"MLP (hidden=16, alpha=1)",502,validation,par_1,22.918652706175727,45
+models,"MLP (hidden=16, alpha=1)",502,validation,par_12,34.569600859068935,13
+models,"MLP (hidden=16, alpha=1)",502,validation,par_13,15.479339776867127,14
+models,"MLP (hidden=16, alpha=1)",502,validation,par_19,20.950733905499877,28
+models,"MLP (hidden=16, alpha=1)",502,validation,par_5,10.805290762425631,20
+models,"MLP (hidden=16, alpha=1)",502,validation,par_6,13.108992850777097,15
+models,"MLP (hidden=16, alpha=1)",502,validation,par_7,21.18264598468807,54
+models,"MLP (hidden=16, alpha=1)",502,validation,par_8,10.133531597430702,44
+models,"MLP (hidden=16, alpha=1)",502,validation,par_9,17.583415749544386,53
+models,"MLP (hidden=16, alpha=10)",498,test,own_oura,11.521088586070455,103
+models,"MLP (hidden=16, alpha=10)",498,test,par_1,13.283590409126314,59
+models,"MLP (hidden=16, alpha=10)",498,test,par_10,14.719278280447057,2
+models,"MLP (hidden=16, alpha=10)",498,test,par_12,26.151876369819405,23
+models,"MLP (hidden=16, alpha=10)",498,test,par_13,40.997396393126245,25
+models,"MLP (hidden=16, alpha=10)",498,test,par_19,16.01214081904158,35
+models,"MLP (hidden=16, alpha=10)",498,test,par_5,14.715313413150259,34
+models,"MLP (hidden=16, alpha=10)",498,test,par_6,10.922192537024465,30
+models,"MLP (hidden=16, alpha=10)",498,test,par_7,18.499864044132604,11
+models,"MLP (hidden=16, alpha=10)",498,test,par_8,6.884621290587903,59
+models,"MLP (hidden=16, alpha=10)",498,test,par_9,9.63434351423509,69
+models,"MLP (hidden=16, alpha=10)",498,validation,own_oura,24.0722034995212,89
+models,"MLP (hidden=16, alpha=10)",498,validation,par_1,20.418961589851733,45
+models,"MLP (hidden=16, alpha=10)",498,validation,par_12,23.913785812273222,13
+models,"MLP (hidden=16, alpha=10)",498,validation,par_13,15.278990617963663,14
+models,"MLP (hidden=16, alpha=10)",498,validation,par_19,15.130798165637803,28
+models,"MLP (hidden=16, alpha=10)",498,validation,par_5,11.514058614524107,20
+models,"MLP (hidden=16, alpha=10)",498,validation,par_6,8.745483688170824,15
+models,"MLP (hidden=16, alpha=10)",498,validation,par_7,19.018595619710496,54
+models,"MLP (hidden=16, alpha=10)",498,validation,par_8,8.55253202241334,44
+models,"MLP (hidden=16, alpha=10)",498,validation,par_9,22.724511727869864,53
+models,"MLP (hidden=16, alpha=10)",499,test,own_oura,11.558111458168693,103
+models,"MLP (hidden=16, alpha=10)",499,test,par_1,13.320711847710324,59
+models,"MLP (hidden=16, alpha=10)",499,test,par_10,19.167556785809953,2
+models,"MLP (hidden=16, alpha=10)",499,test,par_12,25.6659665271549,23
+models,"MLP (hidden=16, alpha=10)",499,test,par_13,41.56546330486307,25
+models,"MLP (hidden=16, alpha=10)",499,test,par_19,15.618475387713206,35
+models,"MLP (hidden=16, alpha=10)",499,test,par_5,14.945416221031731,34
+models,"MLP (hidden=16, alpha=10)",499,test,par_6,10.536984273133282,30
+models,"MLP (hidden=16, alpha=10)",499,test,par_7,16.922250586775224,11
+models,"MLP (hidden=16, alpha=10)",499,test,par_8,7.031915166617821,59
+models,"MLP (hidden=16, alpha=10)",499,test,par_9,9.743622047807495,69
+models,"MLP (hidden=16, alpha=10)",499,validation,own_oura,22.545892036371654,89
+models,"MLP (hidden=16, alpha=10)",499,validation,par_1,19.853398702546638,45
+models,"MLP (hidden=16, alpha=10)",499,validation,par_12,24.00728735337487,13
+models,"MLP (hidden=16, alpha=10)",499,validation,par_13,13.412951620903572,14
+models,"MLP (hidden=16, alpha=10)",499,validation,par_19,14.478999422724229,28
+models,"MLP (hidden=16, alpha=10)",499,validation,par_5,11.125547421144926,20
+models,"MLP (hidden=16, alpha=10)",499,validation,par_6,8.672565514225791,15
+models,"MLP (hidden=16, alpha=10)",499,validation,par_7,18.25049597172094,54
+models,"MLP (hidden=16, alpha=10)",499,validation,par_8,8.450913459984072,44
+models,"MLP (hidden=16, alpha=10)",499,validation,par_9,22.5375546878547,53
+models,"MLP (hidden=16, alpha=10)",500,test,own_oura,11.495635517682278,103
+models,"MLP (hidden=16, alpha=10)",500,test,par_1,13.11995655172446,59
+models,"MLP (hidden=16, alpha=10)",500,test,par_10,14.91043347455545,2
+models,"MLP (hidden=16, alpha=10)",500,test,par_12,25.83345353139469,23
+models,"MLP (hidden=16, alpha=10)",500,test,par_13,40.216053906092775,25
+models,"MLP (hidden=16, alpha=10)",500,test,par_19,15.574245020369666,35
+models,"MLP (hidden=16, alpha=10)",500,test,par_5,15.084624187377656,34
+models,"MLP (hidden=16, alpha=10)",500,test,par_6,11.340487996402668,30
+models,"MLP (hidden=16, alpha=10)",500,test,par_7,17.85461449858153,11
+models,"MLP (hidden=16, alpha=10)",500,test,par_8,7.016315849490103,59
+models,"MLP (hidden=16, alpha=10)",500,test,par_9,9.284759889794898,69
+models,"MLP (hidden=16, alpha=10)",500,validation,own_oura,24.331823050972734,89
+models,"MLP (hidden=16, alpha=10)",500,validation,par_1,21.91088499330173,45
+models,"MLP (hidden=16, alpha=10)",500,validation,par_12,23.74487254292457,13
+models,"MLP (hidden=16, alpha=10)",500,validation,par_13,14.697977764871956,14
+models,"MLP (hidden=16, alpha=10)",500,validation,par_19,14.407767821393932,28
+models,"MLP (hidden=16, alpha=10)",500,validation,par_5,11.624570379957033,20
+models,"MLP (hidden=16, alpha=10)",500,validation,par_6,8.521563983356378,15
+models,"MLP (hidden=16, alpha=10)",500,validation,par_7,18.28980453104493,54
+models,"MLP (hidden=16, alpha=10)",500,validation,par_8,8.735629992958385,44
+models,"MLP (hidden=16, alpha=10)",500,validation,par_9,23.116746520719644,53
+models,"MLP (hidden=16, alpha=10)",501,test,own_oura,11.656535698096611,103
+models,"MLP (hidden=16, alpha=10)",501,test,par_1,13.403610546032017,59
+models,"MLP (hidden=16, alpha=10)",501,test,par_10,18.424841421087642,2
+models,"MLP (hidden=16, alpha=10)",501,test,par_12,26.044884559359932,23
+models,"MLP (hidden=16, alpha=10)",501,test,par_13,44.810306554518995,25
+models,"MLP (hidden=16, alpha=10)",501,test,par_19,15.17695161314178,35
+models,"MLP (hidden=16, alpha=10)",501,test,par_5,14.951314385215483,34
+models,"MLP (hidden=16, alpha=10)",501,test,par_6,10.858297988372046,30
+models,"MLP (hidden=16, alpha=10)",501,test,par_7,18.278168113957477,11
+models,"MLP (hidden=16, alpha=10)",501,test,par_8,6.9170172645140156,59
+models,"MLP (hidden=16, alpha=10)",501,test,par_9,9.536830171227558,69
+models,"MLP (hidden=16, alpha=10)",501,validation,own_oura,22.356335025974538,89
+models,"MLP (hidden=16, alpha=10)",501,validation,par_1,21.66208748925142,45
+models,"MLP (hidden=16, alpha=10)",501,validation,par_12,22.999668453514687,13
+models,"MLP (hidden=16, alpha=10)",501,validation,par_13,14.248927722072727,14
+models,"MLP (hidden=16, alpha=10)",501,validation,par_19,13.056569720841084,28
+models,"MLP (hidden=16, alpha=10)",501,validation,par_5,11.30866646193496,20
+models,"MLP (hidden=16, alpha=10)",501,validation,par_6,8.681650490961989,15
+models,"MLP (hidden=16, alpha=10)",501,validation,par_7,18.627942413066442,54
+models,"MLP (hidden=16, alpha=10)",501,validation,par_8,8.808014471303643,44
+models,"MLP (hidden=16, alpha=10)",501,validation,par_9,23.25908840664044,53
+models,"MLP (hidden=16, alpha=10)",502,test,own_oura,11.484793116133899,103
+models,"MLP (hidden=16, alpha=10)",502,test,par_1,13.00211121087887,59
+models,"MLP (hidden=16, alpha=10)",502,test,par_10,16.76919095380492,2
+models,"MLP (hidden=16, alpha=10)",502,test,par_12,26.414269481613452,23
+models,"MLP (hidden=16, alpha=10)",502,test,par_13,40.834907489602095,25
+models,"MLP (hidden=16, alpha=10)",502,test,par_19,15.661148008668757,35
+models,"MLP (hidden=16, alpha=10)",502,test,par_5,14.471072161437379,34
+models,"MLP (hidden=16, alpha=10)",502,test,par_6,10.672692511330695,30
+models,"MLP (hidden=16, alpha=10)",502,test,par_7,18.098178267355426,11
+models,"MLP (hidden=16, alpha=10)",502,test,par_8,7.394764728414547,59
+models,"MLP (hidden=16, alpha=10)",502,test,par_9,9.640790639128184,69
+models,"MLP (hidden=16, alpha=10)",502,validation,own_oura,22.95896888978142,89
+models,"MLP (hidden=16, alpha=10)",502,validation,par_1,21.70806838809716,45
+models,"MLP (hidden=16, alpha=10)",502,validation,par_12,24.090983585737824,13
+models,"MLP (hidden=16, alpha=10)",502,validation,par_13,15.432448007758001,14
+models,"MLP (hidden=16, alpha=10)",502,validation,par_19,14.684573887036226,28
+models,"MLP (hidden=16, alpha=10)",502,validation,par_5,11.258007322153908,20
+models,"MLP (hidden=16, alpha=10)",502,validation,par_6,8.91568342527586,15
+models,"MLP (hidden=16, alpha=10)",502,validation,par_7,19.46123782912234,54
+models,"MLP (hidden=16, alpha=10)",502,validation,par_8,8.902925327759924,44
+models,"MLP (hidden=16, alpha=10)",502,validation,par_9,22.802106949096405,53
+models,"MLP (hidden=16, alpha=30)",498,test,own_oura,13.025401080788399,103
+models,"MLP (hidden=16, alpha=30)",498,test,par_1,13.529930641220176,59
+models,"MLP (hidden=16, alpha=30)",498,test,par_10,25.292088624142977,2
+models,"MLP (hidden=16, alpha=30)",498,test,par_12,22.934345783266384,23
+models,"MLP (hidden=16, alpha=30)",498,test,par_13,44.00028655098316,25
+models,"MLP (hidden=16, alpha=30)",498,test,par_19,14.717874970023042,35
+models,"MLP (hidden=16, alpha=30)",498,test,par_5,14.585466436949654,34
+models,"MLP (hidden=16, alpha=30)",498,test,par_6,11.344928961571298,30
+models,"MLP (hidden=16, alpha=30)",498,test,par_7,16.827087266920604,11
+models,"MLP (hidden=16, alpha=30)",498,test,par_8,6.45143966353859,59
+models,"MLP (hidden=16, alpha=30)",498,test,par_9,11.274273497651475,69
+models,"MLP (hidden=16, alpha=30)",498,validation,own_oura,20.632073032552388,89
+models,"MLP (hidden=16, alpha=30)",498,validation,par_1,17.36843165082689,45
+models,"MLP (hidden=16, alpha=30)",498,validation,par_12,18.298510901401315,13
+models,"MLP (hidden=16, alpha=30)",498,validation,par_13,18.090588478080576,14
+models,"MLP (hidden=16, alpha=30)",498,validation,par_19,12.591307248451898,28
+models,"MLP (hidden=16, alpha=30)",498,validation,par_5,11.253552536254459,20
+models,"MLP (hidden=16, alpha=30)",498,validation,par_6,8.660918119276667,15
+models,"MLP (hidden=16, alpha=30)",498,validation,par_7,19.730737337554427,54
+models,"MLP (hidden=16, alpha=30)",498,validation,par_8,8.523602911740808,44
+models,"MLP (hidden=16, alpha=30)",498,validation,par_9,24.26648813795426,53
+models,"MLP (hidden=16, alpha=30)",499,test,own_oura,13.655932516814993,103
+models,"MLP (hidden=16, alpha=30)",499,test,par_1,13.45023183003294,59
+models,"MLP (hidden=16, alpha=30)",499,test,par_10,25.974309846457633,2
+models,"MLP (hidden=16, alpha=30)",499,test,par_12,23.25346912225998,23
+models,"MLP (hidden=16, alpha=30)",499,test,par_13,45.20115765071573,25
+models,"MLP (hidden=16, alpha=30)",499,test,par_19,14.612137325963356,35
+models,"MLP (hidden=16, alpha=30)",499,test,par_5,14.6924533358495,34
+models,"MLP (hidden=16, alpha=30)",499,test,par_6,11.14833795786063,30
+models,"MLP (hidden=16, alpha=30)",499,test,par_7,16.340178491244394,11
+models,"MLP (hidden=16, alpha=30)",499,test,par_8,6.446626488173771,59
+models,"MLP (hidden=16, alpha=30)",499,test,par_9,11.243921038461744,69
+models,"MLP (hidden=16, alpha=30)",499,validation,own_oura,20.322861986216502,89
+models,"MLP (hidden=16, alpha=30)",499,validation,par_1,17.110970270662964,45
+models,"MLP (hidden=16, alpha=30)",499,validation,par_12,17.42800569116222,13
+models,"MLP (hidden=16, alpha=30)",499,validation,par_13,17.275521069982283,14
+models,"MLP (hidden=16, alpha=30)",499,validation,par_19,12.810151847489815,28
+models,"MLP (hidden=16, alpha=30)",499,validation,par_5,11.207781659019515,20
+models,"MLP (hidden=16, alpha=30)",499,validation,par_6,8.698666650837804,15
+models,"MLP (hidden=16, alpha=30)",499,validation,par_7,19.346010111267855,54
+models,"MLP (hidden=16, alpha=30)",499,validation,par_8,8.448183865206243,44
+models,"MLP (hidden=16, alpha=30)",499,validation,par_9,24.098237978853483,53
+models,"MLP (hidden=16, alpha=30)",500,test,own_oura,13.499613623644663,103
+models,"MLP (hidden=16, alpha=30)",500,test,par_1,13.329337615006326,59
+models,"MLP (hidden=16, alpha=30)",500,test,par_10,26.013562149282834,2
+models,"MLP (hidden=16, alpha=30)",500,test,par_12,23.221177110193818,23
+models,"MLP (hidden=16, alpha=30)",500,test,par_13,44.48221685386907,25
+models,"MLP (hidden=16, alpha=30)",500,test,par_19,14.651161837207109,35
+models,"MLP (hidden=16, alpha=30)",500,test,par_5,14.595004609812623,34
+models,"MLP (hidden=16, alpha=30)",500,test,par_6,11.054558354593826,30
+models,"MLP (hidden=16, alpha=30)",500,test,par_7,16.308076834299417,11
+models,"MLP (hidden=16, alpha=30)",500,test,par_8,6.410316740476482,59
+models,"MLP (hidden=16, alpha=30)",500,test,par_9,11.27902995360047,69
+models,"MLP (hidden=16, alpha=30)",500,validation,own_oura,20.36626572103856,89
+models,"MLP (hidden=16, alpha=30)",500,validation,par_1,16.86075816076462,45
+models,"MLP (hidden=16, alpha=30)",500,validation,par_12,18.306673172162434,13
+models,"MLP (hidden=16, alpha=30)",500,validation,par_13,17.563477626768172,14
+models,"MLP (hidden=16, alpha=30)",500,validation,par_19,12.688525560800077,28
+models,"MLP (hidden=16, alpha=30)",500,validation,par_5,11.202914599666055,20
+models,"MLP (hidden=16, alpha=30)",500,validation,par_6,8.798206363326168,15
+models,"MLP (hidden=16, alpha=30)",500,validation,par_7,19.412448579953736,54
+models,"MLP (hidden=16, alpha=30)",500,validation,par_8,8.421647252840076,44
+models,"MLP (hidden=16, alpha=30)",500,validation,par_9,24.097312877498826,53
+models,"MLP (hidden=16, alpha=30)",501,test,own_oura,13.436995417080455,103
+models,"MLP (hidden=16, alpha=30)",501,test,par_1,13.599422951401525,59
+models,"MLP (hidden=16, alpha=30)",501,test,par_10,26.11317023636486,2
+models,"MLP (hidden=16, alpha=30)",501,test,par_12,23.264414710561418,23
+models,"MLP (hidden=16, alpha=30)",501,test,par_13,44.95221260229881,25
+models,"MLP (hidden=16, alpha=30)",501,test,par_19,14.628997381363128,35
+models,"MLP (hidden=16, alpha=30)",501,test,par_5,14.466780115348408,34
+models,"MLP (hidden=16, alpha=30)",501,test,par_6,11.359484222493768,30
+models,"MLP (hidden=16, alpha=30)",501,test,par_7,16.829282615974474,11
+models,"MLP (hidden=16, alpha=30)",501,test,par_8,6.539922746698381,59
+models,"MLP (hidden=16, alpha=30)",501,test,par_9,11.188193901827582,69
+models,"MLP (hidden=16, alpha=30)",501,validation,own_oura,20.265367425366954,89
+models,"MLP (hidden=16, alpha=30)",501,validation,par_1,17.090560065506686,45
+models,"MLP (hidden=16, alpha=30)",501,validation,par_12,18.554461563668948,13
+models,"MLP (hidden=16, alpha=30)",501,validation,par_13,18.279035970205907,14
+models,"MLP (hidden=16, alpha=30)",501,validation,par_19,12.633008499200903,28
+models,"MLP (hidden=16, alpha=30)",501,validation,par_5,11.180256723047744,20
+models,"MLP (hidden=16, alpha=30)",501,validation,par_6,8.763640829334294,15
+models,"MLP (hidden=16, alpha=30)",501,validation,par_7,19.768848028017576,54
+models,"MLP (hidden=16, alpha=30)",501,validation,par_8,8.688448154536625,44
+models,"MLP (hidden=16, alpha=30)",501,validation,par_9,24.20846466944172,53
+models,"MLP (hidden=16, alpha=30)",502,test,own_oura,13.605201564496872,103
+models,"MLP (hidden=16, alpha=30)",502,test,par_1,13.4686183696065,59
+models,"MLP (hidden=16, alpha=30)",502,test,par_10,26.657967426908225,2
+models,"MLP (hidden=16, alpha=30)",502,test,par_12,22.986224389735398,23
+models,"MLP (hidden=16, alpha=30)",502,test,par_13,45.31674795714781,25
+models,"MLP (hidden=16, alpha=30)",502,test,par_19,14.613036703950934,35
+models,"MLP (hidden=16, alpha=30)",502,test,par_5,14.57029106211941,34
+models,"MLP (hidden=16, alpha=30)",502,test,par_6,11.29124667454327,30
+models,"MLP (hidden=16, alpha=30)",502,test,par_7,16.749127834742605,11
+models,"MLP (hidden=16, alpha=30)",502,test,par_8,6.442647522995012,59
+models,"MLP (hidden=16, alpha=30)",502,test,par_9,11.314922389093693,69
+models,"MLP (hidden=16, alpha=30)",502,validation,own_oura,20.233911618644363,89
+models,"MLP (hidden=16, alpha=30)",502,validation,par_1,17.08034005064998,45
+models,"MLP (hidden=16, alpha=30)",502,validation,par_12,18.171553529432494,13
+models,"MLP (hidden=16, alpha=30)",502,validation,par_13,18.23624061496856,14
+models,"MLP (hidden=16, alpha=30)",502,validation,par_19,12.577433341599315,28
+models,"MLP (hidden=16, alpha=30)",502,validation,par_5,11.179796246850314,20
+models,"MLP (hidden=16, alpha=30)",502,validation,par_6,8.67826355750835,15
+models,"MLP (hidden=16, alpha=30)",502,validation,par_7,19.648549304761328,54
+models,"MLP (hidden=16, alpha=30)",502,validation,par_8,8.490425960533285,44
+models,"MLP (hidden=16, alpha=30)",502,validation,par_9,24.160222476619477,53
+models,"MLP (hidden=32-16, alpha=1)",498,test,own_oura,20.147420645203997,103
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_1,15.975875775137236,59
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_10,9.969821167718496,2
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_12,50.323535375244084,23
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_13,81.47922597334626,25
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_19,21.13072078351147,35
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_5,14.371683727067396,34
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_6,13.460928404790545,30
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_7,17.368920728524543,11
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_8,10.542251744440089,59
+models,"MLP (hidden=32-16, alpha=1)",498,test,par_9,11.93487310954776,69
+models,"MLP (hidden=32-16, alpha=1)",498,validation,own_oura,34.45446797864391,89
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_1,41.11514048330968,45
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_12,23.500295775449274,13
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_13,20.794682282311776,14
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_19,15.396767655962602,28
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_5,10.164571224213224,20
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_6,11.21631633893628,15
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_7,41.0840966401302,54
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_8,8.744072328093134,44
+models,"MLP (hidden=32-16, alpha=1)",498,validation,par_9,22.827059307054697,53
+models,"MLP (hidden=32-16, alpha=1)",499,test,own_oura,19.562485136747988,103
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_1,18.81252089021383,59
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_10,27.7790993229847,2
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_12,41.90435709354862,23
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_13,67.36151643695587,25
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_19,24.57056434197388,35
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_5,14.001391797123972,34
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_6,10.496608527343374,30
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_7,25.76184662425014,11
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_8,9.536110881729845,59
+models,"MLP (hidden=32-16, alpha=1)",499,test,par_9,10.946749946086918,69
+models,"MLP (hidden=32-16, alpha=1)",499,validation,own_oura,27.468966415300176,89
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_1,29.678914830490434,45
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_12,27.797340734424683,13
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_13,17.242563652595514,14
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_19,14.908284191114479,28
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_5,10.585375356344123,20
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_6,8.858307168965082,15
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_7,30.749457406114576,54
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_8,7.5312518819901015,44
+models,"MLP (hidden=32-16, alpha=1)",499,validation,par_9,20.416385985667006,53
+models,"MLP (hidden=32-16, alpha=1)",500,test,own_oura,15.436964801272596,103
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_1,18.514239765997573,59
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_10,11.925346254526172,2
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_12,44.2340565590878,23
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_13,71.58315843956326,25
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_19,16.38739866457924,35
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_5,14.86524672234948,34
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_6,9.642629327404052,30
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_7,22.097026526815885,11
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_8,8.18659947253429,59
+models,"MLP (hidden=32-16, alpha=1)",500,test,par_9,11.24275320803716,69
+models,"MLP (hidden=32-16, alpha=1)",500,validation,own_oura,31.94953512707543,89
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_1,36.801667109140325,45
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_12,27.49371194707738,13
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_13,19.763052163768357,14
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_19,29.107924050397408,28
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_5,11.303541331458858,20
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_6,10.135658715656978,15
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_7,26.642931890204835,54
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_8,8.873187965048887,44
+models,"MLP (hidden=32-16, alpha=1)",500,validation,par_9,20.539211212183705,53
+models,"MLP (hidden=32-16, alpha=1)",501,test,own_oura,14.303468240145891,103
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_1,13.717526622883101,59
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_10,25.997516544698144,2
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_12,48.658112845676264,23
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_13,86.10872084616325,25
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_19,23.623959934989195,35
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_5,14.265088067536858,34
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_6,14.39502862083423,30
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_7,31.573360033715264,11
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_8,6.7274161807404536,59
+models,"MLP (hidden=32-16, alpha=1)",501,test,par_9,10.920337139647597,69
+models,"MLP (hidden=32-16, alpha=1)",501,validation,own_oura,21.868507706461592,89
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_1,34.127221941128084,45
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_12,25.95714104021192,13
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_13,19.23329918788367,14
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_19,13.789225118419507,28
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_5,10.403779295219087,20
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_6,9.045454758477407,15
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_7,38.81019991755598,54
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_8,10.028145869782792,44
+models,"MLP (hidden=32-16, alpha=1)",501,validation,par_9,24.627743791291618,53
+models,"MLP (hidden=32-16, alpha=1)",502,test,own_oura,14.338088639616135,103
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_1,15.139975808465728,59
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_10,10.482610166715638,2
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_12,40.593007719440436,23
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_13,65.78183145957685,25
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_19,20.427415907143068,35
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_5,16.063396895640736,34
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_6,10.184770193309083,30
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_7,25.073069106376693,11
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_8,10.424773350929497,59
+models,"MLP (hidden=32-16, alpha=1)",502,test,par_9,15.148744910462268,69
+models,"MLP (hidden=32-16, alpha=1)",502,validation,own_oura,23.573012504425197,89
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_1,39.863838971882885,45
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_12,39.46644264144739,13
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_13,28.22965470545511,14
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_19,15.91146140791629,28
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_5,10.98780456993979,20
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_6,8.22903140559428,15
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_7,38.302900101387834,54
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_8,8.196376218510729,44
+models,"MLP (hidden=32-16, alpha=1)",502,validation,par_9,22.839309122051933,53
+models,"MLP (hidden=32-16, alpha=10)",498,test,own_oura,12.144936121252565,103
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_1,13.28393327223567,59
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_10,22.44829350367086,2
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_12,24.381852481783017,23
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_13,44.32428818828287,25
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_19,14.819196339239424,35
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_5,14.434360759590161,34
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_6,11.368922666763627,30
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_7,17.31040129533596,11
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_8,6.45153835066865,59
+models,"MLP (hidden=32-16, alpha=10)",498,test,par_9,11.188628659333801,69
+models,"MLP (hidden=32-16, alpha=10)",498,validation,own_oura,20.732905527431498,89
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_1,17.395895959850527,45
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_12,22.017535070642893,13
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_13,18.174744750900082,14
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_19,13.10776376373494,28
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_5,11.230528264833582,20
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_6,8.599847595029035,15
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_7,19.973725885650744,54
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_8,8.533068079432413,44
+models,"MLP (hidden=32-16, alpha=10)",498,validation,par_9,24.164106001607113,53
+models,"MLP (hidden=32-16, alpha=10)",499,test,own_oura,11.933407424389594,103
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_1,13.186201622585104,59
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_10,21.30820525570117,2
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_12,24.494270053661747,23
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_13,42.79335752084971,25
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_19,15.052449618101425,35
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_5,14.38253291315847,34
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_6,11.141393450925618,30
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_7,17.57695172976487,11
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_8,6.447678826633854,59
+models,"MLP (hidden=32-16, alpha=10)",499,test,par_9,10.893626746476395,69
+models,"MLP (hidden=32-16, alpha=10)",499,validation,own_oura,21.37130049777948,89
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_1,18.32551973312895,45
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_12,21.356560530445854,13
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_13,17.69929756241623,14
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_19,13.491293611879906,28
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_5,11.346203749035606,20
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_6,8.788377762080216,15
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_7,19.73691700964284,54
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_8,8.489846518131246,44
+models,"MLP (hidden=32-16, alpha=10)",499,validation,par_9,23.790282239028663,53
+models,"MLP (hidden=32-16, alpha=10)",500,test,own_oura,12.083684511098388,103
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_1,13.13495098069832,59
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_10,22.145636013730964,2
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_12,24.948940236557213,23
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_13,44.4638568619556,25
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_19,14.966317442515823,35
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_5,14.425523102568945,34
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_6,11.207629843092768,30
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_7,17.091697601640238,11
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_8,6.469910625536514,59
+models,"MLP (hidden=32-16, alpha=10)",500,test,par_9,10.829106046283908,69
+models,"MLP (hidden=32-16, alpha=10)",500,validation,own_oura,20.90406712591324,89
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_1,17.828924313881995,45
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_12,22.4207918029893,13
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_13,17.996394339686265,14
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_19,13.375366055646312,28
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_5,11.348184290694801,20
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_6,8.731580836995223,15
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_7,19.932304750138478,54
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_8,8.546751835190685,44
+models,"MLP (hidden=32-16, alpha=10)",500,validation,par_9,23.79899558931277,53
+models,"MLP (hidden=32-16, alpha=10)",501,test,own_oura,12.066427323842234,103
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_1,13.312452326932934,59
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_10,20.248818597892672,2
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_12,24.697479320097347,23
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_13,44.60099879726103,25
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_19,14.954775146835498,35
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_5,14.412578073673322,34
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_6,11.178165898595687,30
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_7,17.706174828445477,11
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_8,6.575990437759853,59
+models,"MLP (hidden=32-16, alpha=10)",501,test,par_9,11.09810022276284,69
+models,"MLP (hidden=32-16, alpha=10)",501,validation,own_oura,20.530227879604265,89
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_1,17.775715121064273,45
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_12,22.63046552605177,13
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_13,16.733314853714727,14
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_19,13.422626825341377,28
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_5,11.31715015184106,20
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_6,8.872043276158143,15
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_7,20.36534751508012,54
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_8,8.73872932467417,44
+models,"MLP (hidden=32-16, alpha=10)",501,validation,par_9,24.00277043418892,53
+models,"MLP (hidden=32-16, alpha=10)",502,test,own_oura,12.19221285216513,103
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_1,13.441503779489572,59
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_10,21.997632480286132,2
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_12,24.461270761536245,23
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_13,44.38990600673774,25
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_19,14.910242783090533,35
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_5,14.346039481041192,34
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_6,11.108033670663698,30
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_7,17.031845810036568,11
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_8,6.465723552887315,59
+models,"MLP (hidden=32-16, alpha=10)",502,test,par_9,11.052372690764942,69
+models,"MLP (hidden=32-16, alpha=10)",502,validation,own_oura,20.710252716184506,89
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_1,17.58151871980853,45
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_12,22.118232108408208,13
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_13,17.77621880565871,14
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_19,13.417356601841297,28
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_5,11.302439726558758,20
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_6,8.801974325933235,15
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_7,19.7762022807927,54
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_8,8.533781361029158,44
+models,"MLP (hidden=32-16, alpha=10)",502,validation,par_9,23.922265519264748,53
+models,"MLP (hidden=32-16, alpha=30)",498,test,own_oura,14.147444919124608,103
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_1,13.65918463084121,59
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_10,28.299253463195573,2
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_12,22.659405940596333,23
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_13,47.320000215409046,25
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_19,14.505055291200682,35
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_5,14.69742528061162,34
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_6,11.604853248735798,30
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_7,17.100168291409577,11
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_8,6.553888781104804,59
+models,"MLP (hidden=32-16, alpha=30)",498,test,par_9,11.381762173461459,69
+models,"MLP (hidden=32-16, alpha=30)",498,validation,own_oura,20.024937835542676,89
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_1,17.29248693007421,45
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_12,15.356743665983139,13
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_13,18.116608659680534,14
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_19,12.261278291487972,28
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_5,11.130644321335295,20
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_6,8.464822686912596,15
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_7,19.938553862591153,54
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_8,8.698662119241853,44
+models,"MLP (hidden=32-16, alpha=30)",498,validation,par_9,24.395963799919524,53
+models,"MLP (hidden=32-16, alpha=30)",499,test,own_oura,14.304725701654926,103
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_1,13.509347642209692,59
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_10,28.491109976669726,2
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_12,22.414307801973035,23
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_13,47.349069884640706,25
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_19,14.50187497529582,35
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_5,14.765432535903244,34
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_6,11.563962868650927,30
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_7,16.89068965069897,11
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_8,6.518886040585603,59
+models,"MLP (hidden=32-16, alpha=30)",499,test,par_9,11.4905536690666,69
+models,"MLP (hidden=32-16, alpha=30)",499,validation,own_oura,20.04199734485726,89
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_1,16.97029920916055,45
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_12,15.13312516540224,13
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_13,17.90367196522758,14
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_19,12.237419655320641,28
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_5,11.138351913907407,20
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_6,8.454599905501587,15
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_7,19.760115093191843,54
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_8,8.625185971304868,44
+models,"MLP (hidden=32-16, alpha=30)",499,validation,par_9,24.413393687503397,53
+models,"MLP (hidden=32-16, alpha=30)",500,test,own_oura,14.137726573872103,103
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_1,13.73222299279343,59
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_10,28.182192274040048,2
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_12,22.70795385038017,23
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_13,47.302026283985036,25
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_19,14.505945420122856,35
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_5,14.682113236001367,34
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_6,11.6258211445519,30
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_7,16.958452027959492,11
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_8,6.572861806569328,59
+models,"MLP (hidden=32-16, alpha=30)",500,test,par_9,11.359123803885407,69
+models,"MLP (hidden=32-16, alpha=30)",500,validation,own_oura,20.02388859387122,89
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_1,17.449540862064104,45
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_12,15.402288118088348,13
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_13,18.245099068325697,14
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_19,12.267954111712603,28
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_5,11.12890893062372,20
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_6,8.470065735611978,15
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_7,19.817828574920554,54
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_8,8.738471819130575,44
+models,"MLP (hidden=32-16, alpha=30)",500,validation,par_9,24.39212082322582,53
+models,"MLP (hidden=32-16, alpha=30)",501,test,own_oura,14.025801038613844,103
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_1,13.854527922993519,59
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_10,27.73214952916761,2
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_12,22.841652482047017,23
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_13,47.247388570117856,25
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_19,14.512640373554468,35
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_5,14.54517503303908,34
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_6,11.686349406834255,30
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_7,17.861530489793747,11
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_8,6.630256958267054,59
+models,"MLP (hidden=32-16, alpha=30)",501,test,par_9,11.282246465745049,69
+models,"MLP (hidden=32-16, alpha=30)",501,validation,own_oura,20.01151052344552,89
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_1,17.712262940498345,45
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_12,15.527448904022968,13
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_13,18.61954123039073,14
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_19,12.318149436981292,28
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_5,11.11339117836667,20
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_6,8.485199119492172,15
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_7,20.5871249327854,54
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_8,8.851908782315098,44
+models,"MLP (hidden=32-16, alpha=30)",501,validation,par_9,24.378296447477357,53
+models,"MLP (hidden=32-16, alpha=30)",502,test,own_oura,14.087029840857939,103
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_1,13.7720047373144,59
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_10,28.069284636172007,2
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_12,22.733096008768257,23
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_13,47.30034495605154,25
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_19,14.508784164510255,35
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_5,14.629677331417147,34
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_6,11.64641701287605,30
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_7,17.26880249471537,11
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_8,6.582252406211246,59
+models,"MLP (hidden=32-16, alpha=30)",502,test,par_9,11.347709480720017,69
+models,"MLP (hidden=32-16, alpha=30)",502,validation,own_oura,20.018302632411974,89
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_1,17.534694545637166,45
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_12,15.42576593883233,13
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_13,18.257098691520444,14
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_19,12.289233766026962,28
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_5,11.12296595488031,20
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_6,8.475213217040825,15
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_7,20.08218624376648,54
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_8,8.758180067754255,44
+models,"MLP (hidden=32-16, alpha=30)",502,validation,par_9,24.390177881141838,53
+models,Personal median,498,test,own_oura,14.692165376917858,103
+models,Personal median,498,test,par_1,13.105048573527059,59
+models,Personal median,498,test,par_10,29.508370722739294,2
+models,Personal median,498,test,par_12,21.366720976384293,23
+models,Personal median,498,test,par_13,47.486113219505796,25
+models,Personal median,498,test,par_19,14.479717679490648,35
+models,Personal median,498,test,par_5,15.194635800384773,34
+models,Personal median,498,test,par_6,11.122621076968365,30
+models,Personal median,498,test,par_7,15.359621834095298,11
+models,Personal median,498,test,par_8,6.262778634431859,59
+models,Personal median,498,test,par_9,11.707268301039191,69
+models,Personal median,498,validation,own_oura,20.088444492499384,89
+models,Personal median,498,validation,par_1,16.062055313001107,45
+models,Personal median,498,validation,par_12,14.369915291740794,13
+models,Personal median,498,validation,par_13,16.96060727967783,14
+models,Personal median,498,validation,par_19,12.071246160126268,28
+models,Personal median,498,validation,par_5,11.186994811136866,20
+models,Personal median,498,validation,par_6,8.344264051778994,15
+models,Personal median,498,validation,par_7,18.45586180765046,54
+models,Personal median,498,validation,par_8,8.113070320658027,44
+models,Personal median,498,validation,par_9,24.447271689736187,53
+models,Random Forest,498,test,own_oura,10.686434267508426,103
+models,Random Forest,498,test,par_1,10.429976258975389,59
+models,Random Forest,498,test,par_10,18.169995437899242,2
+models,Random Forest,498,test,par_12,25.68207250252447,23
+models,Random Forest,498,test,par_13,44.41905812134624,25
+models,Random Forest,498,test,par_19,16.02932884002379,35
+models,Random Forest,498,test,par_5,11.750628072665616,34
+models,Random Forest,498,test,par_6,11.496777699106861,30
+models,Random Forest,498,test,par_7,15.872871296622908,11
+models,Random Forest,498,test,par_8,6.092323096746095,59
+models,Random Forest,498,test,par_9,11.236269600414891,69
+models,Random Forest,498,validation,own_oura,20.705928631066925,89
+models,Random Forest,498,validation,par_1,27.522288753839806,45
+models,Random Forest,498,validation,par_12,23.03118176634875,13
+models,Random Forest,498,validation,par_13,22.58853600775484,14
+models,Random Forest,498,validation,par_19,16.1763652631771,28
+models,Random Forest,498,validation,par_5,11.273710914177862,20
+models,Random Forest,498,validation,par_6,8.62735796734946,15
+models,Random Forest,498,validation,par_7,19.057045460058777,54
+models,Random Forest,498,validation,par_8,7.594859450754502,44
+models,Random Forest,498,validation,par_9,23.023734724034984,53
+models,Random Forest,499,test,own_oura,10.44727974982981,103
+models,Random Forest,499,test,par_1,10.370694869892185,59
+models,Random Forest,499,test,par_10,18.393385710272447,2
+models,Random Forest,499,test,par_12,25.286803413750114,23
+models,Random Forest,499,test,par_13,44.29452905259217,25
+models,Random Forest,499,test,par_19,16.178420339902555,35
+models,Random Forest,499,test,par_5,11.877420935650825,34
+models,Random Forest,499,test,par_6,11.530093970227462,30
+models,Random Forest,499,test,par_7,15.268587041397796,11
+models,Random Forest,499,test,par_8,5.996076335025696,59
+models,Random Forest,499,test,par_9,11.385491350326747,69
+models,Random Forest,499,validation,own_oura,20.706018586241886,89
+models,Random Forest,499,validation,par_1,26.72339929747745,45
+models,Random Forest,499,validation,par_12,22.642145300058402,13
+models,Random Forest,499,validation,par_13,22.48841667674016,14
+models,Random Forest,499,validation,par_19,16.660906302865857,28
+models,Random Forest,499,validation,par_5,11.24143396957733,20
+models,Random Forest,499,validation,par_6,8.897050003195892,15
+models,Random Forest,499,validation,par_7,18.62121336994913,54
+models,Random Forest,499,validation,par_8,7.660566851843493,44
+models,Random Forest,499,validation,par_9,23.089753347255638,53
+models,Random Forest,500,test,own_oura,10.333392434386766,103
+models,Random Forest,500,test,par_1,10.497128121269345,59
+models,Random Forest,500,test,par_10,19.003014917589987,2
+models,Random Forest,500,test,par_12,25.319353274592107,23
+models,Random Forest,500,test,par_13,44.44942445320784,25
+models,Random Forest,500,test,par_19,16.046635568757818,35
+models,Random Forest,500,test,par_5,11.937591819670807,34
+models,Random Forest,500,test,par_6,11.558520328878808,30
+models,Random Forest,500,test,par_7,15.806469771258476,11
+models,Random Forest,500,test,par_8,6.115316661722956,59
+models,Random Forest,500,test,par_9,11.204822019456461,69
+models,Random Forest,500,validation,own_oura,20.598518434307856,89
+models,Random Forest,500,validation,par_1,26.478436362795577,45
+models,Random Forest,500,validation,par_12,22.569236944884082,13
+models,Random Forest,500,validation,par_13,22.559524222292364,14
+models,Random Forest,500,validation,par_19,16.41264634200383,28
+models,Random Forest,500,validation,par_5,11.412097720301617,20
+models,Random Forest,500,validation,par_6,8.745273368891613,15
+models,Random Forest,500,validation,par_7,18.4047135952981,54
+models,Random Forest,500,validation,par_8,7.619677729199657,44
+models,Random Forest,500,validation,par_9,23.180060697328702,53
+models,Random Forest,501,test,own_oura,10.491417024504537,103
+models,Random Forest,501,test,par_1,10.31143071024942,59
+models,Random Forest,501,test,par_10,18.812728833495335,2
+models,Random Forest,501,test,par_12,25.191226804550723,23
+models,Random Forest,501,test,par_13,44.53110588034773,25
+models,Random Forest,501,test,par_19,16.246412508518393,35
+models,Random Forest,501,test,par_5,11.98874512253194,34
+models,Random Forest,501,test,par_6,11.580811677015271,30
+models,Random Forest,501,test,par_7,15.617570139838914,11
+models,Random Forest,501,test,par_8,6.0427163177797825,59
+models,Random Forest,501,test,par_9,11.293769143359187,69
+models,Random Forest,501,validation,own_oura,20.68062543417192,89
+models,Random Forest,501,validation,par_1,26.72613042155505,45
+models,Random Forest,501,validation,par_12,23.034192288345455,13
+models,Random Forest,501,validation,par_13,23.220090094466304,14
+models,Random Forest,501,validation,par_19,15.948821329434905,28
+models,Random Forest,501,validation,par_5,11.455427095368256,20
+models,Random Forest,501,validation,par_6,8.742684505527567,15
+models,Random Forest,501,validation,par_7,18.62879279166541,54
+models,Random Forest,501,validation,par_8,7.560026815160123,44
+models,Random Forest,501,validation,par_9,23.00823560501386,53
+models,Random Forest,502,test,own_oura,10.452408983351159,103
+models,Random Forest,502,test,par_1,10.41551607696603,59
+models,Random Forest,502,test,par_10,17.2084505107016,2
+models,Random Forest,502,test,par_12,25.54048571372596,23
+models,Random Forest,502,test,par_13,44.43766284497795,25
+models,Random Forest,502,test,par_19,16.19110390478898,35
+models,Random Forest,502,test,par_5,12.045320146992958,34
+models,Random Forest,502,test,par_6,11.494582394233456,30
+models,Random Forest,502,test,par_7,15.285283722972345,11
+models,Random Forest,502,test,par_8,6.059117026388661,59
+models,Random Forest,502,test,par_9,11.222610148944346,69
+models,Random Forest,502,validation,own_oura,20.67433435122392,89
+models,Random Forest,502,validation,par_1,28.665307456403198,45
+models,Random Forest,502,validation,par_12,23.328878726880518,13
+models,Random Forest,502,validation,par_13,22.662072009164792,14
+models,Random Forest,502,validation,par_19,16.562287398590815,28
+models,Random Forest,502,validation,par_5,11.258216137363508,20
+models,Random Forest,502,validation,par_6,8.912192081281258,15
+models,Random Forest,502,validation,par_7,19.16066913071761,54
+models,Random Forest,502,validation,par_8,7.659095295915205,44
+models,Random Forest,502,validation,par_9,23.04556340765804,53
+models,Recent 4-week median,498,test,own_oura,10.864994094375183,103
+models,Recent 4-week median,498,test,par_1,15.222402945690671,59
+models,Recent 4-week median,498,test,par_10,29.508370722739294,2
+models,Recent 4-week median,498,test,par_12,17.491282535126537,23
+models,Recent 4-week median,498,test,par_13,48.61293221832173,25
+models,Recent 4-week median,498,test,par_19,17.223800497457557,35
+models,Recent 4-week median,498,test,par_5,8.59498802952935,34
+models,Recent 4-week median,498,test,par_6,8.953485961085983,30
+models,Recent 4-week median,498,test,par_7,18.572784794168832,11
+models,Recent 4-week median,498,test,par_8,7.469298654554684,59
+models,Recent 4-week median,498,test,par_9,11.8107406743817,69
+models,Recent 4-week median,498,validation,own_oura,25.220319223446378,89
+models,Recent 4-week median,498,validation,par_1,10.848782928256721,45
+models,Recent 4-week median,498,validation,par_12,18.25895006215181,13
+models,Recent 4-week median,498,validation,par_13,15.213292990790185,14
+models,Recent 4-week median,498,validation,par_19,14.810207119085874,28
+models,Recent 4-week median,498,validation,par_5,12.538032955418887,20
+models,Recent 4-week median,498,validation,par_6,15.233723388623668,15
+models,Recent 4-week median,498,validation,par_7,14.1478317853179,54
+models,Recent 4-week median,498,validation,par_8,7.084716223806973,44
+models,Recent 4-week median,498,validation,par_9,30.474307194905432,53
+models,Reuse last 14-day score,498,test,own_oura,12.203251590181047,103
+models,Reuse last 14-day score,498,test,par_1,19.34417124342121,59
+models,Reuse last 14-day score,498,test,par_10,7.911296368472563,2
+models,Reuse last 14-day score,498,test,par_12,21.759858314283488,23
+models,Reuse last 14-day score,498,test,par_13,42.813400807985815,25
+models,Reuse last 14-day score,498,test,par_19,20.61644853115114,35
+models,Reuse last 14-day score,498,test,par_5,12.476520498450423,34
+models,Reuse last 14-day score,498,test,par_6,7.188750044736634,30
+models,Reuse last 14-day score,498,test,par_7,23.80053510222954,11
+models,Reuse last 14-day score,498,test,par_8,10.856247464651291,59
+models,Reuse last 14-day score,498,test,par_9,11.72321691693257,69
+models,Reuse last 14-day score,498,validation,own_oura,28.613137758123965,89
+models,Reuse last 14-day score,498,validation,par_1,13.481501581833706,45
+models,Reuse last 14-day score,498,validation,par_12,24.639332438447923,13
+models,Reuse last 14-day score,498,validation,par_13,16.226773751624325,14
+models,Reuse last 14-day score,498,validation,par_19,18.78036559813384,28
+models,Reuse last 14-day score,498,validation,par_5,15.22331760897725,20
+models,Reuse last 14-day score,498,validation,par_6,28.430236264488915,15
+models,Reuse last 14-day score,498,validation,par_7,18.68772982510191,54
+models,Reuse last 14-day score,498,validation,par_8,7.440619215527287,44
+models,Reuse last 14-day score,498,validation,par_9,28.920222453125103,53
+models,Reuse last 7-day score,498,test,own_oura,15.029959716339839,103
+models,Reuse last 7-day score,498,test,par_1,21.509134513415113,59
+models,Reuse last 7-day score,498,test,par_10,15.463457444449261,2
+models,Reuse last 7-day score,498,test,par_12,33.76739314870286,23
+models,Reuse last 7-day score,498,test,par_13,52.959511194973004,25
+models,Reuse last 7-day score,498,test,par_19,19.42102708661848,35
+models,Reuse last 7-day score,498,test,par_5,11.682530239078568,34
+models,Reuse last 7-day score,498,test,par_6,7.6304763440715915,30
+models,Reuse last 7-day score,498,test,par_7,25.950150712115995,11
+models,Reuse last 7-day score,498,test,par_8,9.623174431774082,59
+models,Reuse last 7-day score,498,test,par_9,10.902509593886622,69
+models,Reuse last 7-day score,498,validation,own_oura,25.247038509581344,89
+models,Reuse last 7-day score,498,validation,par_1,13.996754484289937,45
+models,Reuse last 7-day score,498,validation,par_12,15.774217608074867,13
+models,Reuse last 7-day score,498,validation,par_13,23.382191015853095,14
+models,Reuse last 7-day score,498,validation,par_19,17.833044292420592,28
+models,Reuse last 7-day score,498,validation,par_5,14.490805959243946,20
+models,Reuse last 7-day score,498,validation,par_6,22.091855302635203,15
+models,Reuse last 7-day score,498,validation,par_7,19.322370467517576,54
+models,Reuse last 7-day score,498,validation,par_8,10.597397248681832,44
+models,Reuse last 7-day score,498,validation,par_9,25.260765724659407,53
+models,Ridge (alpha=1),498,test,own_oura,13.393186964491715,103
+models,Ridge (alpha=1),498,test,par_1,15.321512574705746,59
+models,Ridge (alpha=1),498,test,par_10,18.18643620123485,2
+models,Ridge (alpha=1),498,test,par_12,25.640250007542367,23
+models,Ridge (alpha=1),498,test,par_13,47.997105512095395,25
+models,Ridge (alpha=1),498,test,par_19,14.23188068358369,35
+models,Ridge (alpha=1),498,test,par_5,18.135917434175866,34
+models,Ridge (alpha=1),498,test,par_6,10.116005837565918,30
+models,Ridge (alpha=1),498,test,par_7,12.040485273634907,11
+models,Ridge (alpha=1),498,test,par_8,6.8833864227228325,59
+models,Ridge (alpha=1),498,test,par_9,10.431806937082717,69
+models,Ridge (alpha=1),498,validation,own_oura,21.814608172161286,89
+models,Ridge (alpha=1),498,validation,par_1,25.27442512842287,45
+models,Ridge (alpha=1),498,validation,par_12,23.498482454074868,13
+models,Ridge (alpha=1),498,validation,par_13,14.412987148576848,14
+models,Ridge (alpha=1),498,validation,par_19,14.420277599204573,28
+models,Ridge (alpha=1),498,validation,par_5,12.005120088577286,20
+models,Ridge (alpha=1),498,validation,par_6,9.640589792963484,15
+models,Ridge (alpha=1),498,validation,par_7,16.154923125589466,54
+models,Ridge (alpha=1),498,validation,par_8,9.514408747303612,44
+models,Ridge (alpha=1),498,validation,par_9,23.72705083954701,53
+models,Ridge (alpha=10),498,test,own_oura,12.992753127285122,103
+models,Ridge (alpha=10),498,test,par_1,15.363321473972611,59
+models,Ridge (alpha=10),498,test,par_10,17.998169206290438,2
+models,Ridge (alpha=10),498,test,par_12,25.654465093983678,23
+models,Ridge (alpha=10),498,test,par_13,47.53996771613709,25
+models,Ridge (alpha=10),498,test,par_19,14.22810082914606,35
+models,Ridge (alpha=10),498,test,par_5,17.82516446796597,34
+models,Ridge (alpha=10),498,test,par_6,9.889578171417059,30
+models,Ridge (alpha=10),498,test,par_7,12.116028178768836,11
+models,Ridge (alpha=10),498,test,par_8,6.9140960686291555,59
+models,Ridge (alpha=10),498,test,par_9,10.307535804597837,69
+models,Ridge (alpha=10),498,validation,own_oura,21.967089788429615,89
+models,Ridge (alpha=10),498,validation,par_1,23.696507184606812,45
+models,Ridge (alpha=10),498,validation,par_12,22.881578090456195,13
+models,Ridge (alpha=10),498,validation,par_13,14.336291377057448,14
+models,Ridge (alpha=10),498,validation,par_19,14.253228420998756,28
+models,Ridge (alpha=10),498,validation,par_5,11.88596528210575,20
+models,Ridge (alpha=10),498,validation,par_6,9.525286712742393,15
+models,Ridge (alpha=10),498,validation,par_7,16.372961069381223,54
+models,Ridge (alpha=10),498,validation,par_8,9.548218430454204,44
+models,Ridge (alpha=10),498,validation,par_9,23.615240362006944,53
+models,Ridge (alpha=100),498,test,own_oura,12.890516405658293,103
+models,Ridge (alpha=100),498,test,par_1,15.193477670608072,59
+models,Ridge (alpha=100),498,test,par_10,19.764538038988796,2
+models,Ridge (alpha=100),498,test,par_12,25.551598120577513,23
+models,Ridge (alpha=100),498,test,par_13,46.49253121034712,25
+models,Ridge (alpha=100),498,test,par_19,14.121895590226798,35
+models,Ridge (alpha=100),498,test,par_5,16.310510641222592,34
+models,Ridge (alpha=100),498,test,par_6,9.752182154018072,30
+models,Ridge (alpha=100),498,test,par_7,12.275952160948112,11
+models,Ridge (alpha=100),498,test,par_8,6.882645443173724,59
+models,Ridge (alpha=100),498,test,par_9,10.12899964320402,69
+models,Ridge (alpha=100),498,validation,own_oura,21.827611686213647,89
+models,Ridge (alpha=100),498,validation,par_1,20.6170551347303,45
+models,Ridge (alpha=100),498,validation,par_12,20.887556073507497,13
+models,Ridge (alpha=100),498,validation,par_13,14.742205105927098,14
+models,Ridge (alpha=100),498,validation,par_19,13.300256072738685,28
+models,Ridge (alpha=100),498,validation,par_5,11.433963132526676,20
+models,Ridge (alpha=100),498,validation,par_6,9.30240367459818,15
+models,Ridge (alpha=100),498,validation,par_7,17.083735904809718,54
+models,Ridge (alpha=100),498,validation,par_8,9.441521076932519,44
+models,Ridge (alpha=100),498,validation,par_9,23.443430308656996,53
+models,SVR RBF (C=0.3),498,test,own_oura,11.895309426542129,103
+models,SVR RBF (C=0.3),498,test,par_1,12.903760138432883,59
+models,SVR RBF (C=0.3),498,test,par_10,19.20856589719107,2
+models,SVR RBF (C=0.3),498,test,par_12,27.93000783552246,23
+models,SVR RBF (C=0.3),498,test,par_13,50.233451120915916,25
+models,SVR RBF (C=0.3),498,test,par_19,15.116283452645149,35
+models,SVR RBF (C=0.3),498,test,par_5,14.020995634582267,34
+models,SVR RBF (C=0.3),498,test,par_6,11.89843103052322,30
+models,SVR RBF (C=0.3),498,test,par_7,17.99293454973973,11
+models,SVR RBF (C=0.3),498,test,par_8,7.102041379553315,59
+models,SVR RBF (C=0.3),498,test,par_9,10.06298846833789,69
+models,SVR RBF (C=0.3),498,validation,own_oura,22.08531568987451,89
+models,SVR RBF (C=0.3),498,validation,par_1,20.91196311989897,45
+models,SVR RBF (C=0.3),498,validation,par_12,22.35380080044454,13
+models,SVR RBF (C=0.3),498,validation,par_13,13.059364896970626,14
+models,SVR RBF (C=0.3),498,validation,par_19,12.080574915928892,28
+models,SVR RBF (C=0.3),498,validation,par_5,11.042694400675362,20
+models,SVR RBF (C=0.3),498,validation,par_6,9.373100296909445,15
+models,SVR RBF (C=0.3),498,validation,par_7,23.691729559603118,54
+models,SVR RBF (C=0.3),498,validation,par_8,7.908285527977699,44
+models,SVR RBF (C=0.3),498,validation,par_9,24.031285030892445,53
+models,SVR RBF (C=1),498,test,own_oura,12.473356604755471,103
+models,SVR RBF (C=1),498,test,par_1,13.787529734737241,59
+models,SVR RBF (C=1),498,test,par_10,18.03969565245164,2
+models,SVR RBF (C=1),498,test,par_12,29.029178757408125,23
+models,SVR RBF (C=1),498,test,par_13,54.19050894488897,25
+models,SVR RBF (C=1),498,test,par_19,15.364831373094047,35
+models,SVR RBF (C=1),498,test,par_5,13.32131793427768,34
+models,SVR RBF (C=1),498,test,par_6,10.785513318720609,30
+models,SVR RBF (C=1),498,test,par_7,20.049978640032624,11
+models,SVR RBF (C=1),498,test,par_8,7.518479558484504,59
+models,SVR RBF (C=1),498,test,par_9,10.344884673000928,69
+models,SVR RBF (C=1),498,validation,own_oura,22.780694613875305,89
+models,SVR RBF (C=1),498,validation,par_1,24.754275940904574,45
+models,SVR RBF (C=1),498,validation,par_12,17.053015494096083,13
+models,SVR RBF (C=1),498,validation,par_13,13.253288591395535,14
+models,SVR RBF (C=1),498,validation,par_19,12.647792778995665,28
+models,SVR RBF (C=1),498,validation,par_5,10.971764067855847,20
+models,SVR RBF (C=1),498,validation,par_6,9.381959991360109,15
+models,SVR RBF (C=1),498,validation,par_7,29.249806161775354,54
+models,SVR RBF (C=1),498,validation,par_8,8.834054921320456,44
+models,SVR RBF (C=1),498,validation,par_9,24.97243447035539,53
+models,SVR RBF (C=3),498,test,own_oura,13.694361758685215,103
+models,SVR RBF (C=3),498,test,par_1,15.228937408752635,59
+models,SVR RBF (C=3),498,test,par_10,9.87054712026363,2
+models,SVR RBF (C=3),498,test,par_12,31.60160864568392,23
+models,SVR RBF (C=3),498,test,par_13,56.52318727646388,25
+models,SVR RBF (C=3),498,test,par_19,14.592502027070474,35
+models,SVR RBF (C=3),498,test,par_5,12.749965152810956,34
+models,SVR RBF (C=3),498,test,par_6,8.76427722113374,30
+models,SVR RBF (C=3),498,test,par_7,19.453990954341933,11
+models,SVR RBF (C=3),498,test,par_8,7.882283344791865,59
+models,SVR RBF (C=3),498,test,par_9,10.521143029347442,69
+models,SVR RBF (C=3),498,validation,own_oura,23.14321349093871,89
+models,SVR RBF (C=3),498,validation,par_1,26.141623294327573,45
+models,SVR RBF (C=3),498,validation,par_12,18.410446420496893,13
+models,SVR RBF (C=3),498,validation,par_13,14.205014021989012,14
+models,SVR RBF (C=3),498,validation,par_19,14.216441691490596,28
+models,SVR RBF (C=3),498,validation,par_5,11.077029275644165,20
+models,SVR RBF (C=3),498,validation,par_6,8.712750218015051,15
+models,SVR RBF (C=3),498,validation,par_7,33.88087390846901,54
+models,SVR RBF (C=3),498,validation,par_8,10.081128451406165,44
+models,SVR RBF (C=3),498,validation,par_9,25.78486165484376,53
+models,XGBoost (depth=2),498,test,own_oura,10.652478002944644,103
+models,XGBoost (depth=2),498,test,par_1,10.905115030910036,59
+models,XGBoost (depth=2),498,test,par_10,13.35432069810691,2
+models,XGBoost (depth=2),498,test,par_12,25.820853792580397,23
+models,XGBoost (depth=2),498,test,par_13,44.98033055718328,25
+models,XGBoost (depth=2),498,test,par_19,17.82284691583173,35
+models,XGBoost (depth=2),498,test,par_5,12.904336913176182,34
+models,XGBoost (depth=2),498,test,par_6,13.272716127749636,30
+models,XGBoost (depth=2),498,test,par_7,15.379232414651266,11
+models,XGBoost (depth=2),498,test,par_8,6.872868640679969,59
+models,XGBoost (depth=2),498,test,par_9,11.109678711005536,69
+models,XGBoost (depth=2),498,validation,own_oura,21.680089172550908,89
+models,XGBoost (depth=2),498,validation,par_1,27.347402081222395,45
+models,XGBoost (depth=2),498,validation,par_12,21.049155928564613,13
+models,XGBoost (depth=2),498,validation,par_13,16.438324795622695,14
+models,XGBoost (depth=2),498,validation,par_19,18.58444355781645,28
+models,XGBoost (depth=2),498,validation,par_5,10.877316903579375,20
+models,XGBoost (depth=2),498,validation,par_6,9.263633344372831,15
+models,XGBoost (depth=2),498,validation,par_7,18.924049462369947,54
+models,XGBoost (depth=2),498,validation,par_8,7.4746116668994125,44
+models,XGBoost (depth=2),498,validation,par_9,22.480130794991176,53
+models,XGBoost (depth=4),498,test,own_oura,11.782363308418343,103
+models,XGBoost (depth=4),498,test,par_1,12.049313639368016,59
+models,XGBoost (depth=4),498,test,par_10,14.127754383409645,2
+models,XGBoost (depth=4),498,test,par_12,27.442617957817127,23
+models,XGBoost (depth=4),498,test,par_13,48.459870702469715,25
+models,XGBoost (depth=4),498,test,par_19,18.735027835455483,35
+models,XGBoost (depth=4),498,test,par_5,11.21861916533705,34
+models,XGBoost (depth=4),498,test,par_6,13.52978024291028,30
+models,XGBoost (depth=4),498,test,par_7,18.635736473489157,11
+models,XGBoost (depth=4),498,test,par_8,7.500039612661618,59
+models,XGBoost (depth=4),498,test,par_9,11.143085962098413,69
+models,XGBoost (depth=4),498,validation,own_oura,22.99621279222706,89
+models,XGBoost (depth=4),498,validation,par_1,28.121845304963713,45
+models,XGBoost (depth=4),498,validation,par_12,25.20996402360286,13
+models,XGBoost (depth=4),498,validation,par_13,21.094780220421942,14
+models,XGBoost (depth=4),498,validation,par_19,18.41665205500011,28
+models,XGBoost (depth=4),498,validation,par_5,10.788946699766159,20
+models,XGBoost (depth=4),498,validation,par_6,8.183306246797962,15
+models,XGBoost (depth=4),498,validation,par_7,23.504370679231513,54
+models,XGBoost (depth=4),498,validation,par_8,7.483341371273526,44
+models,XGBoost (depth=4),498,validation,par_9,22.733271222621042,53

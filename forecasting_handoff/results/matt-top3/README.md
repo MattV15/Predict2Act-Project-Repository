@@ -106,4 +106,4 @@ python -m forecasting.summarize --run "$study/expanded/benchmark"
 python -m forecasting.act_replay --data "$study/input" --benchmark "$study/benchmark" --output "$study/act"
 ```
 
-These commands save per-window predictions and reminder decisions under the run directory. The repository results folder holds the aggregate tables used in this report.
+The [full output index](outputs/README.md) links the saved per-window predictions, metrics and reminder decisions. These commands also regenerate them in the local run directory.
