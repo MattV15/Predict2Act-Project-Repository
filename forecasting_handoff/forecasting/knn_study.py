@@ -35,6 +35,9 @@ def main():
     parser.add_argument('--benchmark', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--expanded', action='store_true')
+    parser.add_argument('--save-train', action='store_true',
+                        help='Also score the fitted KNN on its training windows (train) and on each '
+                             'held-out record\'s own fit windows (target_fit).')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     nightly = pd.read_csv(args.data / 'nightly.csv', parse_dates=['day'], float_precision='round_trip')
@@ -45,16 +48,23 @@ def main():
     weekly = {source: make_expanded(raw[source]) for source in donors}
 
     def predict(name=METHOD, *, frames=weekly, columns=X, pool='original', scaling=False, baseline=None,
-                section='models', factory=knn):
+                section='models', factory=knn, train_log=None):
         usable = [source for source in donors if not frames[source].empty
                   and len(split(frames[source], source, manifest)[0]) >= 25]
         if set(targets) - set(usable):
             raise ValueError('Target fit history is insufficient for this comparison.')
         return evaluate(frames, columns, None if baseline else factory, name, section,
                         manifest, targets, usable, pool=pool, baseline=baseline,
-                        personal_scaling=scaling)
+                        personal_scaling=scaling, train_log=train_log)
 
-    reference = predict()
+    train_log = [] if args.save_train else None
+    reference = predict(train_log=train_log)
+    if train_log:
+        train = pd.concat(train_log, ignore_index=True)
+        train.to_csv(args.output / 'train_predictions.csv', index=False)
+        scored = pd.concat([train.drop(columns='donor'), reference], ignore_index=True)
+        aggregate(scored, ['period', 'source']).reset_index().to_csv(
+            args.output / 'train_test.csv', index=False)
     old = pd.read_csv(args.benchmark / 'summary_models.csv')
     baseline_mae = old.loc[old.selected.eq('Personal median'), 'test_mae'].item()
     unscaled_et = predict('ExtraTrees without personal scaling', factory=et)
