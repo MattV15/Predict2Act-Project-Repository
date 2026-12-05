@@ -1,0 +1,7 @@
+method,period,mae,windows
+KNN without personal scaling (k=60),test,10.713154251616693,192
+KNN without personal scaling (k=60),validation,14.29267724732693,149
+Personal median,test,12.973278342471096,192
+Personal median,validation,14.831587952426496,149
+Recent 4-week median,test,11.680294333717278,192
+Recent 4-week median,validation,17.100941846775587,149

@@ -6,6 +6,8 @@ We use Matt’s modeling table as the sole data source and exclude interpolated 
 
 The primary configuration uses 24 schedule features from the prior 7 and 14 days to predict seven-day sleep-midpoint variability. The KNN pipeline imputes missing features with the pooled fit median, standardizes features using the pooled fit data, and averages the raw targets of its 60 nearest windows. Per-person feature and target normalization is disabled. The benchmark weights KNN neighbors equally.
 
+The [prediction and metrics files](outputs/README.md) provide individual validation and test forecasts and split-level MAE for the primary cohort.
+
 ## Model comparison
 
 The [full benchmark](model_comparison.csv) keeps the original model settings and adds KNN and ExtraTrees arms without per-person scaling. On the primary cohort, the fixed KNN variant has the lowest validation MAE in this full-feature benchmark. KNN was selected using the 24-feature benchmark and validation MAE on the primary cohort. Its validation MAE of 14.29 minutes beats the personal median at 14.83 and the per-person-scaled KNN at 15.13. On the expanded cohort, unscaled ExtraTrees scores lower than unscaled KNN. [Expanded model comparison](expanded_model_comparison.csv)

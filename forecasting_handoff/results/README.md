@@ -8,10 +8,10 @@ The [main KNN study](matt-knn/README.md) uses 60 neighbors, 24 schedule features
 | Evaluate method and feature choices | [Ablation](matt-knn/ablation.csv) |
 | Evaluate input history and forecast horizon | [Lookbacks](matt-knn/lookbacks.csv) and [horizons](matt-knn/horizons.csv) |
 | Check donor availability, missing nights, and error uncertainty | [Evaluation conditions](matt-knn/robustness.csv), [masked nights](matt-knn/missing_night_summary.csv), and [block intervals](matt-knn/paired_block_bootstrap.csv) |
-| Reproduce forecasts or plot individual windows | [KNN study commands](matt-knn/README.md#reproduce) |
+| Reproduce forecasts or plot individual windows | [Prediction and metrics files](matt-knn/outputs/README.md) |
 | Review the optional check-in | [Direct replay](matt-knn/act_direct.csv), [validation-tuned replay](matt-knn/act_tuned.csv), and [interactive preview](matt-knn/act-preview.html) |
 
-For forecast curves, open the generated `runs/matt-knn/primary/weekly_predictions.csv`, filter to `period == test` and a single `source`, then plot `target_mid` and `prediction` against `cutoff`. Both values are in minutes.
+For forecast curves, open [predictions.csv](matt-knn/outputs/predictions.csv), filter to `period == test` and a single `source`, then plot `target_mid` and `prediction` against `cutoff`. Both values are in minutes.
 
 ## Earlier studies
 
