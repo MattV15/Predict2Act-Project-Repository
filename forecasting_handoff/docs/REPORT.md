@@ -1,6 +1,6 @@
 # Predict2Act | Forecasting next-week sleep timing variability
 
-The [main ExtraTrees report on Matt’s data](../results/matt-top3/README.md) presents the project’s current method, three-record primary benchmark, 11-record robustness evaluation, and Act prototype. The [KNN study](../results/matt-knn/README.md) provides a comparison on the same primary cohort.
+The [main KNN report](../results/matt-knn/README.md) covers the current method and evaluation cohort. The [ExtraTrees benchmark](../results/matt-top3/README.md) records the previous reference on that cohort.
 
 The [earlier single-seed method validation on Matt’s modeling dataset](../results/method-validation/README.md) provides additional historical context. Sections 1–4 below document the earlier Oura study and its original evaluation protocol.
 

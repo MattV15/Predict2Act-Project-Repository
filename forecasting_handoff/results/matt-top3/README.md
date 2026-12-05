@@ -1,6 +1,6 @@
-# Predict2Act | Main ExtraTrees study on Matt’s data
+# Predict2Act | Earlier ExtraTrees benchmark on Matt’s data
 
-The project’s main method is the fixed, 24-feature ExtraTrees forecast on Matt’s data. It uses 300 trees, depth 5, a minimum of 12 training windows per leaf, per-person scaling, and equal total weight per donor. It predicts future seven-day timing variability from the past 7 and 14 days. The [KNN study](../matt-knn/README.md) provides a comparison, including both models with per-person scaling disabled.
+This benchmark uses the fixed, 24-feature ExtraTrees forecast on Matt’s data. It uses 300 trees, depth 5, a minimum of 12 training windows per leaf, per-person scaling, and equal total weight per donor. It predicts future seven-day timing variability from the past 7 and 14 days. The [current KNN study](../matt-knn/README.md) provides a comparison, including both models with per-person scaling disabled.
 
 Can a model trained on other people’s sleep records forecast next-week sleep timing variability for a user with a nearly complete record? Can that forecast support a weekly schedule check-in?
 
@@ -24,7 +24,7 @@ Settings within each family are chosen by validation MAE. ExtraTrees, Random For
 | Random Forest | 18.89 | 10.81 ± 0.04 |
 | XGBoost (depth 2) | 19.43 | 11.61 |
 
-KNN is the best learned model on validation. The personal historical median ranks first overall on validation. Random Forest has the lowest test MAE. KNN’s test improvement over the personal historical median is 10.9%, with a margin of 0.13 minutes over the recent four-week median. We use the existing 24-feature ExtraTrees specification as the project’s forecasting method and hold it fixed for the method experiments. This choice preserves continuity across the planned comparisons. The ablation, sensitivity and stress tests use seed 498. The expanded-cohort check uses the same five seeds for both cohorts.
+KNN is the best learned model on validation. The personal historical median ranks first overall on validation. Random Forest has the lowest test MAE. KNN’s test improvement over the personal historical median is 10.9%, with a margin of 0.13 minutes over the recent four-week median. We use the existing 24-feature ExtraTrees specification as this benchmark’s reference method and hold it fixed for the method experiments. This choice preserves continuity across the planned comparisons. The ablation, sensitivity and stress tests use seed 498. The expanded-cohort check uses the same five seeds for both cohorts.
 
 ## 2. Ablation
 
@@ -87,7 +87,7 @@ The event is a week whose observed variability exceeded the target’s own 75th 
 | Recent four-week median | 9 of 9 | 14 | 39% |
 | Personal historical median | 9 of 9 | 11 | 45% |
 
-ExtraTrees captures all nine high-variability weeks under the historical-percentile definition and raises 15 false reminders. The personal-median rule captures the same events with fewer false reminders in this replay. The proposed interface is an optional schedule check-in with forecast context. It uses synthetic values and has no production inference connection. [Interactive preview](act-preview.html) · [Weekly test results](weekly_test.csv) · [Validation thresholds](validation_thresholds.csv)
+ExtraTrees captures all nine high-variability weeks under the historical-percentile definition and raises 15 false reminders. The personal-median rule captures the same events with fewer false reminders in this replay. The proposed interface is an optional schedule check-in with forecast context. It uses synthetic values and has no production inference connection. [Current interactive preview](../matt-knn/act-preview.html) · [Weekly test results](weekly_test.csv) · [Validation thresholds](validation_thresholds.csv)
 
 ## Reproduce
 
