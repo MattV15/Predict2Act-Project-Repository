@@ -1,0 +1,19 @@
+method,period,source,mae,windows
+KNN without personal scaling (k=60),test,own_oura,10.444706740767831,103
+KNN without personal scaling (k=60),test,par_1,13.980374715298261,59
+KNN without personal scaling (k=60),test,par_6,7.714381298783985,30
+KNN without personal scaling (k=60),validation,own_oura,24.407694366461424,89
+KNN without personal scaling (k=60),validation,par_1,8.345639756884765,45
+KNN without personal scaling (k=60),validation,par_6,10.124697618634604,15
+Personal median,test,own_oura,14.692165376917858,103
+Personal median,test,par_1,13.105048573527059,59
+Personal median,test,par_6,11.122621076968365,30
+Personal median,validation,own_oura,20.088444492499384,89
+Personal median,validation,par_1,16.062055313001107,45
+Personal median,validation,par_6,8.344264051778994,15
+Recent 4-week median,test,own_oura,10.864994094375183,103
+Recent 4-week median,test,par_1,15.222402945690671,59
+Recent 4-week median,test,par_6,8.953485961085981,30
+Recent 4-week median,validation,own_oura,25.220319223446378,89
+Recent 4-week median,validation,par_1,10.848782928256721,45
+Recent 4-week median,validation,par_6,15.233723388623668,15
