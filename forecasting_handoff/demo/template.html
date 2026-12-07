@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict2Act · Weekly check-in demo</title>
+<style>
+  :root { --ink:#16212b; --sub:#5b6772; --line:#dde3e8; --bg:#f5f7f9; --card:#fff;
+          --blue:#257de0; --blue-soft:#d8e8fa; --warn:#b4540a; --warn-soft:#fdf0e3; --ok:#1f7a45; --ok-soft:#e6f4ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  header h1 { font-size: 28px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--sub); }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin: 24px 0 16px; }
+  .group label { display:block; font-size:13px; font-weight:600; color:var(--sub); margin-bottom:6px; }
+  .seg button, .nav button, .reveal { font: inherit; border:1px solid var(--line); background:var(--card); color:var(--ink);
+          padding:8px 14px; border-radius:8px; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .seg { display:flex; gap:6px; }
+  .nav { display:flex; gap:6px; align-items:center; }
+  .nav select { font: inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .eyebrow { font-size:13px; font-weight:600; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; }
+  .big { font-size:44px; font-weight:700; line-height:1.1; margin:4px 0 2px; }
+  .big small { font-size:18px; font-weight:500; color:var(--sub); }
+  .range { color:var(--sub); }
+  svg { display:block; width:100%; height:auto; margin:18px 0 6px; }
+  .status { margin-top:16px; padding:14px 16px; border-radius:12px; font-weight:600; }
+  .status.flag { background:var(--warn-soft); color:var(--warn); }
+  .status.calm { background:var(--ok-soft); color:var(--ok); }
+  .why { margin-top:16px; display:grid; gap:12px; }
+  .why h3 { margin:0 0 2px; font-size:14px; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; }
+  .why p { margin:0; }
+  .compare { display:flex; gap:12px; margin-top:6px; flex-wrap:wrap; }
+  .compare div { background:var(--bg); border-radius:10px; padding:8px 12px; }
+  .compare b { display:block; font-size:20px; }
+  .tip { background:var(--blue-soft); border-radius:12px; padding:14px 16px; }
+  .reveal { margin-top:18px; }
+  .outcome { margin-top:12px; padding:12px 16px; border-radius:12px; background:var(--bg); display:none; }
+  footer { margin-top:20px; font-size:13px; color:var(--sub); }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--sub); }
+  .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Predict2Act · Weekly check-in</h1>
+    <p>Replay of real held-out Sundays. The KNN forecast (k&nbsp;=&nbsp;60) is trained only on 13 other students.</p>
+  </header>
+
+  <div class="controls">
+    <div class="group"><label>Record</label><div class="seg" id="records"></div></div>
+    <div class="group"><label>Sunday</label>
+      <div class="nav"><button id="prev" aria-label="Previous Sunday">&larr;</button><select id="week"></select><button id="next" aria-label="Next Sunday">&rarr;</button></div>
+    </div>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <div class="eyebrow">Forecast for the week ahead</div>
+    <div class="big" id="forecast"></div>
+    <div class="range" id="range"></div>
+    <svg id="scale" viewBox="0 0 700 92" role="img" aria-label="Forecast range compared with the usual level and the check-in threshold"></svg>
+    <div class="legend">
+      <span style="--c:var(--blue-soft)">Likely range (middle half of the 60 similar weeks)</span>
+      <span style="--c:var(--blue)">Forecast</span>
+      <span style="--c:var(--sub)">Usual / check-in threshold</span>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="why" id="why"></div>
+    <button class="reveal" id="reveal">Show what actually happened</button>
+    <div class="outcome" id="outcome"></div>
+  </section>
+
+  <footer>
+    Each forecast and suggestion uses only data available on that Sunday. Spread = how far a typical night's sleep midpoint falls from that week's average (minutes).
+    A check-in is offered when the forecast is at or above the student's 75th percentile from their early data. Suggestions come from a fixed CBT-I-informed list,
+    chosen by comparing this week with the similar weeks that stayed regular. Retrospective replay only; the effect on behavior has not been tested.
+  </footer>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const NAMES = {own_oura: 'Record A', par_1: 'Record B', par_6: 'Record C'};
+const UNITS = {wake_sd7: ['Wake-time spread', 'min'], duration_sd7: ['Time-in-bed spread', 'min'],
+               mid_drift: ['Shift later vs. previous week', 'min'], n7: ['Nights recorded', 'of 7']};
+const sources = [...new Set(DATA.weeks.map(w => w.source))];
+let current = sources[0], index = 0;
+const $ = id => document.getElementById(id);
+
+function weeks() { return DATA.weeks.filter(w => w.source === current); }
+
+function drawScale(w) {
+  const max = Math.max(100, Math.ceil(Math.max(w.range_high, w.threshold, w.observed) / 20) * 20);
+  const x = v => 20 + (v / max) * 660;
+  let s = `<line x1="20" x2="680" y1="41" y2="41" stroke="var(--line)" stroke-width="2"/>`;
+  s += `<rect x="${x(w.range_low)}" y="30" width="${x(w.range_high) - x(w.range_low)}" height="22" rx="6" fill="var(--blue-soft)" opacity=".9"/>`;
+  for (const [v, label, anchor, dx] of [[w.usual, 'usual ' + Math.round(w.usual), 'end', -4],
+                                         [w.threshold, 'check-in ' + Math.round(w.threshold), 'start', 4]]) {
+    s += `<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="58" stroke="var(--sub)" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s += `<text x="${x(v) + dx}" y="18" text-anchor="${anchor}" font-size="12" fill="var(--sub)">${label}</text>`;
+  }
+  s += `<circle cx="${x(w.forecast)}" cy="41" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/>`;
+  for (let t = 0; t <= max; t += 20) s += `<text x="${x(t)}" y="80" text-anchor="middle" font-size="12" fill="var(--sub)">${t}</text>`;
+  $('scale').innerHTML = s;
+}
+
+function render() {
+  const list = weeks(), w = list[index];
+  $('records').innerHTML = sources.map(s => `<button aria-pressed="${s === current}" data-s="${s}">${NAMES[s] || s}</button>`).join('');
+  $('week').innerHTML = list.map((_, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>Sunday ${i + 1} of ${list.length}</option>`).join('');
+  $('prev').disabled = index === 0; $('next').disabled = index === list.length - 1;
+  $('forecast').innerHTML = `${Math.round(w.forecast)} <small>min spread</small>`;
+  $('range').textContent = `Likely ${Math.round(w.range_low)}–${Math.round(w.range_high)} min · usual for this student ${Math.round(w.usual)} min`;
+  drawScale(w);
+  const st = $('status');
+  if (w.flag) {
+    st.className = 'status flag'; st.textContent = 'Likely less regular than usual: check-in offered';
+    let why = `<div><h3>What stands out</h3><p>${w.driver}</p>`;
+    if (w.driver_feature !== 'none' && w.driver_value !== null) {
+      const [name, unit] = UNITS[w.driver_feature];
+      why += `<div class="compare"><div>${name}, this week<b>${Math.round(w.driver_value)} ${unit}</b></div>` +
+             `<div>Similar weeks that stayed regular<b>${Math.round(w.calm_value)} ${unit}</b></div></div>`;
+    }
+    why += `</div><div class="tip"><h3>Suggestion</h3><p>${w.tip}</p></div>`;
+    $('why').innerHTML = why;
+  } else {
+    st.className = 'status calm'; st.textContent = 'No check-in this week: routine calendar review';
+    $('why').innerHTML = '';
+  }
+  const out = $('outcome'); out.style.display = 'none';
+  const verdict = w.flag ? (w.event ? 'Correct prompt: the week was more irregular than usual.' : 'False prompt: the week turned out close to usual.')
+                         : (w.event ? 'Missed: the week was more irregular than usual.' : 'Correctly quiet: the week stayed close to usual.');
+  out.innerHTML = `<b>Observed spread: ${Math.round(w.observed)} min</b><br>${verdict}`;
+}
+
+$('records').addEventListener('click', e => { if (e.target.dataset.s) { current = e.target.dataset.s; index = 0; render(); } });
+$('week').addEventListener('change', e => { index = +e.target.value; render(); });
+$('prev').addEventListener('click', () => { index--; render(); });
+$('next').addEventListener('click', () => { index++; render(); });
+$('reveal').addEventListener('click', () => { $('outcome').style.display = 'block'; });
+render();
+</script>
+</body>
+</html>

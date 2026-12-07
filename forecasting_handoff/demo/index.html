@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict2Act · Weekly check-in demo</title>
+<style>
+  :root { --ink:#16212b; --sub:#5b6772; --line:#dde3e8; --bg:#f5f7f9; --card:#fff;
+          --blue:#257de0; --blue-soft:#d8e8fa; --warn:#b4540a; --warn-soft:#fdf0e3; --ok:#1f7a45; --ok-soft:#e6f4ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+  header h1 { font-size: 28px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--sub); }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin: 24px 0 16px; }
+  .group label { display:block; font-size:13px; font-weight:600; color:var(--sub); margin-bottom:6px; }
+  .seg button, .nav button, .reveal { font: inherit; border:1px solid var(--line); background:var(--card); color:var(--ink);
+          padding:8px 14px; border-radius:8px; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .seg { display:flex; gap:6px; }
+  .nav { display:flex; gap:6px; align-items:center; }
+  .nav select { font: inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .eyebrow { font-size:13px; font-weight:600; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; }
+  .big { font-size:44px; font-weight:700; line-height:1.1; margin:4px 0 2px; }
+  .big small { font-size:18px; font-weight:500; color:var(--sub); }
+  .range { color:var(--sub); }
+  svg { display:block; width:100%; height:auto; margin:18px 0 6px; }
+  .status { margin-top:16px; padding:14px 16px; border-radius:12px; font-weight:600; }
+  .status.flag { background:var(--warn-soft); color:var(--warn); }
+  .status.calm { background:var(--ok-soft); color:var(--ok); }
+  .why { margin-top:16px; display:grid; gap:12px; }
+  .why h3 { margin:0 0 2px; font-size:14px; color:var(--sub); text-transform:uppercase; letter-spacing:.04em; }
+  .why p { margin:0; }
+  .compare { display:flex; gap:12px; margin-top:6px; flex-wrap:wrap; }
+  .compare div { background:var(--bg); border-radius:10px; padding:8px 12px; }
+  .compare b { display:block; font-size:20px; }
+  .tip { background:var(--blue-soft); border-radius:12px; padding:14px 16px; }
+  .reveal { margin-top:18px; }
+  .outcome { margin-top:12px; padding:12px 16px; border-radius:12px; background:var(--bg); display:none; }
+  footer { margin-top:20px; font-size:13px; color:var(--sub); }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--sub); }
+  .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Predict2Act · Weekly check-in</h1>
+    <p>Replay of real held-out Sundays. The KNN forecast (k&nbsp;=&nbsp;60) is trained only on 13 other students.</p>
+  </header>
+
+  <div class="controls">
+    <div class="group"><label>Record</label><div class="seg" id="records"></div></div>
+    <div class="group"><label>Sunday</label>
+      <div class="nav"><button id="prev" aria-label="Previous Sunday">&larr;</button><select id="week"></select><button id="next" aria-label="Next Sunday">&rarr;</button></div>
+    </div>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <div class="eyebrow">Forecast for the week ahead</div>
+    <div class="big" id="forecast"></div>
+    <div class="range" id="range"></div>
+    <svg id="scale" viewBox="0 0 700 92" role="img" aria-label="Forecast range compared with the usual level and the check-in threshold"></svg>
+    <div class="legend">
+      <span style="--c:var(--blue-soft)">Likely range (middle half of the 60 similar weeks)</span>
+      <span style="--c:var(--blue)">Forecast</span>
+      <span style="--c:var(--sub)">Usual / check-in threshold</span>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="why" id="why"></div>
+    <button class="reveal" id="reveal">Show what actually happened</button>
+    <div class="outcome" id="outcome"></div>
+  </section>
+
+  <footer>
+    Each forecast and suggestion uses only data available on that Sunday. Spread = how far a typical night's sleep midpoint falls from that week's average (minutes).
+    A check-in is offered when the forecast is at or above the student's 75th percentile from their early data. Suggestions come from a fixed CBT-I-informed list,
+    chosen by comparing this week with the similar weeks that stayed regular. Retrospective replay only; the effect on behavior has not been tested.
+  </footer>
+</main>
+
+<script>
+const DATA = {"weeks": [{"source": "own_oura", "forecast": 48.9, "range_low": 37.5, "range_high": 62.2, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 58.0, "event": true, "wake_sd7": 60.7, "mid_drift": -19.2, "duration_sd7": 65.2, "n7": 7}, {"source": "own_oura", "forecast": 53.7, "range_low": 45.3, "range_high": 67.7, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 83.7, "calm_value": 61.0, "observed": 58.8, "event": true, "wake_sd7": 83.7, "mid_drift": 7.0, "duration_sd7": 60.0, "n7": 7}, {"source": "own_oura", "forecast": 51.9, "range_low": 39.2, "range_high": 64.3, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 89.3, "calm_value": 63.5, "observed": 42.6, "event": true, "wake_sd7": 89.3, "mid_drift": 7.3, "duration_sd7": 65.5, "n7": 7}, {"source": "own_oura", "forecast": 49.0, "range_low": 34.1, "range_high": 63.9, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 74.7, "calm_value": 59.9, "observed": 66.2, "event": true, "wake_sd7": 74.7, "mid_drift": 17.6, "duration_sd7": 73.2, "n7": 7}, {"source": "own_oura", "forecast": 49.0, "range_low": 36.0, "range_high": 58.4, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 92.3, "calm_value": 71.5, "observed": 30.4, "event": false, "wake_sd7": 92.3, "mid_drift": 7.4, "duration_sd7": 55.5, "n7": 7}, {"source": "own_oura", "forecast": 47.8, "range_low": 30.2, "range_high": 65.7, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 39.3, "event": false, "wake_sd7": 48.5, "mid_drift": 28.4, "duration_sd7": 42.3, "n7": 6}, {"source": "own_oura", "forecast": 43.6, "range_low": 32.7, "range_high": 54.1, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 68.9, "event": true, "wake_sd7": 59.2, "mid_drift": -53.1, "duration_sd7": 54.1, "n7": 7}, {"source": "own_oura", "forecast": 54.9, "range_low": 45.3, "range_high": 67.7, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 99.8, "calm_value": 69.4, "observed": 29.4, "event": false, "wake_sd7": 99.8, "mid_drift": 0.2, "duration_sd7": 71.9, "n7": 7}, {"source": "own_oura", "forecast": 43.9, "range_low": 33.3, "range_high": 57.0, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 49.9, "event": true, "wake_sd7": 52.7, "mid_drift": 8.6, "duration_sd7": 61.9, "n7": 7}, {"source": "own_oura", "forecast": 50.2, "range_low": 37.2, "range_high": 61.7, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 69.6, "calm_value": 56.5, "observed": 27.9, "event": false, "wake_sd7": 63.9, "mid_drift": 0.3, "duration_sd7": 69.6, "n7": 7}, {"source": "own_oura", "forecast": 45.5, "range_low": 31.6, "range_high": 56.4, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Sleep timing shifted later than in similar weeks that stayed regular", "tip": "Move bedtime back gradually, about 15 minutes at a time.", "driver_feature": "mid_drift", "driver_value": 18.3, "calm_value": 1.4, "observed": 63.3, "event": true, "wake_sd7": 33.5, "mid_drift": 18.3, "duration_sd7": 20.6, "n7": 7}, {"source": "own_oura", "forecast": 49.2, "range_low": 38.0, "range_high": 58.4, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 29.9, "event": false, "wake_sd7": 77.1, "mid_drift": -16.4, "duration_sd7": 59.1, "n7": 7}, {"source": "own_oura", "forecast": 52.7, "range_low": 36.6, "range_high": 62.6, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 65.5, "event": true, "wake_sd7": 53.9, "mid_drift": 28.6, "duration_sd7": 61.0, "n7": 7}, {"source": "own_oura", "forecast": 56.8, "range_low": 45.6, "range_high": 69.8, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 104.9, "calm_value": 77.9, "observed": 44.5, "event": true, "wake_sd7": 90.1, "mid_drift": -52.1, "duration_sd7": 104.9, "n7": 7}, {"source": "own_oura", "forecast": 48.9, "range_low": 33.3, "range_high": 63.2, "usual": 33.5, "threshold": 41.7, "flag": true, "driver": "Sleep timing shifted later than in similar weeks that stayed regular", "tip": "Move bedtime back gradually, about 15 minutes at a time.", "driver_feature": "mid_drift", "driver_value": 24.5, "calm_value": 11.5, "observed": 35.3, "event": false, "wake_sd7": 65.5, "mid_drift": 24.5, "duration_sd7": 48.8, "n7": 7}, {"source": "par_1", "forecast": 35.8, "range_low": 24.7, "range_high": 47.6, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 78.8, "calm_value": 60.7, "observed": 41.3, "event": false, "wake_sd7": 78.8, "mid_drift": -54.7, "duration_sd7": 26.3, "n7": 7}, {"source": "par_1", "forecast": 46.7, "range_low": 30.5, "range_high": 55.9, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 130.2, "calm_value": 75.7, "observed": 25.4, "event": false, "wake_sd7": 34.3, "mid_drift": 34.8, "duration_sd7": 130.2, "n7": 7}, {"source": "par_1", "forecast": 42.8, "range_low": 24.5, "range_high": 56.8, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Sleep timing shifted later than in similar weeks that stayed regular", "tip": "Move bedtime back gradually, about 15 minutes at a time.", "driver_feature": "mid_drift", "driver_value": 36.9, "calm_value": 15.6, "observed": 60.0, "event": false, "wake_sd7": 37.0, "mid_drift": 36.9, "duration_sd7": 63.7, "n7": 6}, {"source": "par_1", "forecast": 57.2, "range_low": 39.1, "range_high": 73.2, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 94.3, "calm_value": 82.7, "observed": 11.5, "event": false, "wake_sd7": 93.8, "mid_drift": -35.0, "duration_sd7": 94.3, "n7": 7}, {"source": "par_1", "forecast": 37.2, "range_low": 25.1, "range_high": 43.3, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Sleep timing shifted later than in similar weeks that stayed regular", "tip": "Move bedtime back gradually, about 15 minutes at a time.", "driver_feature": "mid_drift", "driver_value": 43.9, "calm_value": 22.8, "observed": 30.6, "event": false, "wake_sd7": 23.9, "mid_drift": 43.9, "duration_sd7": 39.7, "n7": 7}, {"source": "par_1", "forecast": 43.1, "range_low": 24.8, "range_high": 60.4, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 71.5, "calm_value": 60.8, "observed": 58.3, "event": false, "wake_sd7": 27.7, "mid_drift": 25.0, "duration_sd7": 71.5, "n7": 7}, {"source": "par_1", "forecast": 45.5, "range_low": 27.7, "range_high": 65.0, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 82.9, "calm_value": 67.3, "observed": 37.7, "event": false, "wake_sd7": 82.9, "mid_drift": -63.1, "duration_sd7": 51.1, "n7": 7}, {"source": "par_1", "forecast": 38.2, "range_low": 22.6, "range_high": 51.2, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 73.2, "calm_value": 60.2, "observed": 44.5, "event": false, "wake_sd7": 63.7, "mid_drift": -10.2, "duration_sd7": 73.2, "n7": 7}, {"source": "par_1", "forecast": 31.5, "range_low": 22.7, "range_high": 38.3, "usual": 49.0, "threshold": 63.2, "flag": false, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 61.9, "calm_value": 50.7, "observed": 35.7, "event": false, "wake_sd7": 61.9, "mid_drift": 1.0, "duration_sd7": 40.0, "n7": 7}, {"source": "par_6", "forecast": 56.2, "range_low": 43.4, "range_high": 72.5, "usual": 52.4, "threshold": 61.3, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 172.5, "calm_value": 137.2, "observed": 29.7, "event": false, "wake_sd7": 103.8, "mid_drift": -45.6, "duration_sd7": 172.5, "n7": 6}, {"source": "par_6", "forecast": 46.0, "range_low": 30.9, "range_high": 62.4, "usual": 52.4, "threshold": 61.3, "flag": false, "driver": "Time in bed was more uneven than in similar weeks that stayed regular", "tip": "Protect a consistent sleep window each night.", "driver_feature": "duration_sd7", "driver_value": 92.9, "calm_value": 82.8, "observed": 41.6, "event": false, "wake_sd7": 59.9, "mid_drift": -12.9, "duration_sd7": 92.9, "n7": 7}, {"source": "par_6", "forecast": 44.0, "range_low": 29.2, "range_high": 58.5, "usual": 52.4, "threshold": 61.3, "flag": false, "driver": "Fewer nights were recorded than in similar weeks that stayed regular", "tip": "Wear the ring more consistently; the forecast is less reliable with missing nights.", "driver_feature": "n7", "driver_value": 6.0, "calm_value": 6.6, "observed": 42.4, "event": false, "wake_sd7": 62.2, "mid_drift": 68.9, "duration_sd7": 53.3, "n7": 6}, {"source": "par_6", "forecast": 48.7, "range_low": 30.7, "range_high": 65.6, "usual": 52.4, "threshold": 61.3, "flag": false, "driver": "No single pattern stands out from similar weeks that stayed regular", "tip": "Keep bedtime and wake time close to your usual schedule this week.", "driver_feature": "none", "driver_value": null, "calm_value": null, "observed": 43.3, "event": false, "wake_sd7": 60.9, "mid_drift": -13.1, "duration_sd7": 44.5, "n7": 7}, {"source": "par_6", "forecast": 43.4, "range_low": 26.7, "range_high": 62.4, "usual": 52.4, "threshold": 61.3, "flag": false, "driver": "Wake time varied more than in similar weeks that stayed regular", "tip": "Keep a consistent wake time every day, including weekends.", "driver_feature": "wake_sd7", "driver_value": 84.3, "calm_value": 65.7, "observed": 45.5, "event": false, "wake_sd7": 84.3, "mid_drift": -15.7, "duration_sd7": 88.4, "n7": 7}]};
+const NAMES = {own_oura: 'Record A', par_1: 'Record B', par_6: 'Record C'};
+const UNITS = {wake_sd7: ['Wake-time spread', 'min'], duration_sd7: ['Time-in-bed spread', 'min'],
+               mid_drift: ['Shift later vs. previous week', 'min'], n7: ['Nights recorded', 'of 7']};
+const sources = [...new Set(DATA.weeks.map(w => w.source))];
+let current = sources[0], index = 0;
+const $ = id => document.getElementById(id);
+
+function weeks() { return DATA.weeks.filter(w => w.source === current); }
+
+function drawScale(w) {
+  const max = Math.max(100, Math.ceil(Math.max(w.range_high, w.threshold, w.observed) / 20) * 20);
+  const x = v => 20 + (v / max) * 660;
+  let s = `<line x1="20" x2="680" y1="41" y2="41" stroke="var(--line)" stroke-width="2"/>`;
+  s += `<rect x="${x(w.range_low)}" y="30" width="${x(w.range_high) - x(w.range_low)}" height="22" rx="6" fill="var(--blue-soft)" opacity=".9"/>`;
+  for (const [v, label, anchor, dx] of [[w.usual, 'usual ' + Math.round(w.usual), 'end', -4],
+                                         [w.threshold, 'check-in ' + Math.round(w.threshold), 'start', 4]]) {
+    s += `<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="58" stroke="var(--sub)" stroke-width="2" stroke-dasharray="4 3"/>`;
+    s += `<text x="${x(v) + dx}" y="18" text-anchor="${anchor}" font-size="12" fill="var(--sub)">${label}</text>`;
+  }
+  s += `<circle cx="${x(w.forecast)}" cy="41" r="8" fill="var(--blue)" stroke="#fff" stroke-width="2"/>`;
+  for (let t = 0; t <= max; t += 20) s += `<text x="${x(t)}" y="80" text-anchor="middle" font-size="12" fill="var(--sub)">${t}</text>`;
+  $('scale').innerHTML = s;
+}
+
+function render() {
+  const list = weeks(), w = list[index];
+  $('records').innerHTML = sources.map(s => `<button aria-pressed="${s === current}" data-s="${s}">${NAMES[s] || s}</button>`).join('');
+  $('week').innerHTML = list.map((_, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>Sunday ${i + 1} of ${list.length}</option>`).join('');
+  $('prev').disabled = index === 0; $('next').disabled = index === list.length - 1;
+  $('forecast').innerHTML = `${Math.round(w.forecast)} <small>min spread</small>`;
+  $('range').textContent = `Likely ${Math.round(w.range_low)}–${Math.round(w.range_high)} min · usual for this student ${Math.round(w.usual)} min`;
+  drawScale(w);
+  const st = $('status');
+  if (w.flag) {
+    st.className = 'status flag'; st.textContent = 'Likely less regular than usual: check-in offered';
+    let why = `<div><h3>What stands out</h3><p>${w.driver}</p>`;
+    if (w.driver_feature !== 'none' && w.driver_value !== null) {
+      const [name, unit] = UNITS[w.driver_feature];
+      why += `<div class="compare"><div>${name}, this week<b>${Math.round(w.driver_value)} ${unit}</b></div>` +
+             `<div>Similar weeks that stayed regular<b>${Math.round(w.calm_value)} ${unit}</b></div></div>`;
+    }
+    why += `</div><div class="tip"><h3>Suggestion</h3><p>${w.tip}</p></div>`;
+    $('why').innerHTML = why;
+  } else {
+    st.className = 'status calm'; st.textContent = 'No check-in this week: routine calendar review';
+    $('why').innerHTML = '';
+  }
+  const out = $('outcome'); out.style.display = 'none';
+  const verdict = w.flag ? (w.event ? 'Correct prompt: the week was more irregular than usual.' : 'False prompt: the week turned out close to usual.')
+                         : (w.event ? 'Missed: the week was more irregular than usual.' : 'Correctly quiet: the week stayed close to usual.');
+  out.innerHTML = `<b>Observed spread: ${Math.round(w.observed)} min</b><br>${verdict}`;
+}
+
+$('records').addEventListener('click', e => { if (e.target.dataset.s) { current = e.target.dataset.s; index = 0; render(); } });
+$('week').addEventListener('change', e => { index = +e.target.value; render(); });
+$('prev').addEventListener('click', () => { index--; render(); });
+$('next').addEventListener('click', () => { index++; render(); });
+$('reveal').addEventListener('click', () => { $('outcome').style.display = 'block'; });
+render();
+</script>
+</body>
+</html>

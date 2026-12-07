@@ -21,6 +21,22 @@ python -m forecasting.knn_study --data "$base/input" --benchmark "$base/benchmar
 
 The first study command rebuilds the observed-night inputs and participant selection. The benchmark supplies the original candidate models and matched baselines. The KNN study adds the pooled-scaling configuration and produces forecasts, ablation, lookback and horizon comparisons, and robustness tables. The [full commands](results/matt-knn/README.md#reproduce) cover the 11-record evaluation and retrospective check-in replay.
 
+## Act stage and demo
+
+The Act stage turns each Sunday forecast into an optional schedule check-in and a suggestion.
+
+```sh
+python -m forecasting.act_knn --data "$base/input" --output "$out/act-knn" \
+    --reference "$out/primary/weekly_predictions.csv" --demo demo/index.html
+```
+
+- **When to act:** a check-in is offered when the KNN forecast is at or above the student's personal 75th percentile from their early data.
+- **What to suggest:** the flagged week is compared with the calmer half of its 60 nearest donor windows. The schedule feature that differs most in the unhelpful direction (wake-time spread, later timing shift, uneven time in bed, or few recorded nights) selects one tip from a fixed CBT-I-informed list. Differences under 0.25 SD give a general tip instead.
+- **Range:** the 25th to 75th percentile of the neighbors' outcomes is shown with the forecast as context.
+- **Tested alternative:** flagging only when a lower neighbor quantile already reaches the 75th percentile cut prompts from 15 to 4 on the 29 test Sundays but missed 6 of 9 high-variability weeks, so the simpler rule is kept.
+
+Saved results are in [results/matt-knn/act-knn](results/matt-knn/act-knn). Open [demo/index.html](demo/index.html) in a browser to step through the held-out Sundays. The page runs offline and shows Sunday numbers rather than calendar dates. This is a retrospective replay; the effect of the suggestions on behavior has not been tested.
+
 ## Inputs and outputs
 
 - [Modeling data](data/study/modeling_dataset.csv) supplies measured Oura records. The study drops interpolated nights and applies the overnight plausibility rule before computing participant coverage.
